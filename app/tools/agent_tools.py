@@ -107,3 +107,16 @@ def optimise_purchasing(
         replenishment_result=replenishment,
         risk_assessment=risk_assessment,
     )
+from app.data_pipeline.hm_inference import predict_article_demand
+
+
+def generate_hm_benchmark_forecast(article_id: str) -> dict[str, Any]:
+    """Generate a historical H&M benchmark prediction for one article."""
+
+    if not article_id or not article_id.strip():
+        return {
+            "status": "error",
+            "message": "A valid H&M article ID is required.",
+        }
+
+    return predict_article_demand(article_id.strip())

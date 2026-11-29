@@ -1,0 +1,73 @@
+
+{
+  "registry_version": "1.0",
+  "project": "Stockline",
+  "models": [
+    {
+      "model_id": "hm_demand_v1",
+      "version": "1.0",
+      "name": "H&M Article-Level Demand Forecasting Benchmark",
+      "algorithm": "LightGBM Regressor",
+      "framework": "LightGBM",
+      "task": "Weekly article-level demand forecasting",
+      "status": "research_only",
+      "production_approved": false,
+      "dataset": {
+        "name": "H&M Personalized Fashion Recommendations",
+        "source": "Kaggle",
+        "period_start": "2018-09-20",
+        "period_end": "2020-09-22",
+        "training_rows": 5877378,
+        "validation_rows": 1285025,
+        "unique_articles_in_source": 104547,
+        "processed_feature_rows": 7266770
+      },
+      "validation": {
+        "method": "Rolling one-week-ahead temporal validation",
+        "period_start": "2020-06-22",
+        "period_end": "2020-09-14",
+        "best_iteration": 292,
+        "metrics": {
+          "mae": 1.5228,
+          "rmse": 8.9249,
+          "wape_percent": 51.1748,
+          "bias_percent": 7.4778
+        }
+      },
+      "baselines": {
+        "previous_week": {
+          "mae": 1.629,
+          "rmse": 10.5848,
+          "wape_percent": 54.7435,
+          "bias_percent": 11.0882
+        },
+        "four_week_average": {
+          "mae": 2.0644,
+          "rmse": 11.6263,
+          "wape_percent": 69.3757,
+          "bias_percent": 19.5012
+        }
+      },
+      "artifacts": {
+        "model": "models/hm/demand_model.joblib",
+        "metrics": "models/hm/evaluation_metrics.json",
+        "feature_importance": "models/hm/feature_importance.csv",
+        "model_card": "docs/models/hm_demand_v1_model_card.md",
+        "inference_module": "app/data_pipeline/hm_inference.py"
+      },
+      "limitations": [
+        "Historical H&M data only",
+        "Not validated for other retailers",
+        "High forecast error remains",
+        "Positive forecast bias",
+        "Not approved for inventory or purchasing decisions",
+        "Commercial dataset usage requires licensing review"
+      ],
+      "integration": {
+        "agent": "demand_forecasting_agent",
+        "tool": "generate_hm_benchmark_forecast",
+        "operational_forecasting_enabled": false
+      }
+    }
+  ]
+}

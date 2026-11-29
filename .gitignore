@@ -39,3 +39,8 @@ app/.adk/
 # Backup files
 *.bak
 app/data/*.db
+# H&M dataset — keep private
+data/raw/hm/
+data/processed/hm/
+data/features/hm/
+models/hm/
