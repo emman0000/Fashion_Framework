@@ -1,4 +1,3 @@
-
 # Python
 __pycache__/
 *.py[cod]
@@ -20,26 +19,31 @@ env/
 .vscode/
 .idea/
 
-# Testing and coverage
+# Testing
 .pytest_cache/
 .coverage
 htmlcov/
 
-# OS files
+# OS
 .DS_Store
 Thumbs.db
-# macOS metadata
-.DS_Store
 ._*
 .AppleDouble
-.LSOverridep
+.LSOverride
+
 # ADK local session data
 app/.adk/
 
-# Backup files
+# Backups
 *.bak
+
+# Generated data and databases
 app/data/*.db
-# H&M dataset — keep private
+app/data/*.sqlite
+app/data/trend_signals.json
+app/data/chroma/
+
+# H&M dataset and generated artifacts
 data/raw/hm/
 data/processed/hm/
 data/features/hm/
