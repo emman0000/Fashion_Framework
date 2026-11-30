@@ -1,0 +1,52 @@
+{
+    "model": {
+        "mae": 1.5228,
+        "rmse": 8.9249,
+        "wape_percent": 51.1748,
+        "bias_percent": 7.4778
+    },
+    "previous_week_baseline": {
+        "mae": 1.629,
+        "rmse": 10.5848,
+        "wape_percent": 54.7435,
+        "bias_percent": 11.0882
+    },
+    "four_week_average_baseline": {
+        "mae": 2.0644,
+        "rmse": 11.6263,
+        "wape_percent": 69.3757,
+        "bias_percent": 19.5012
+    },
+    "validation": {
+        "rows": 1285025,
+        "weeks": 13,
+        "first_target_week": "2020-06-22",
+        "last_target_week": "2020-09-14",
+        "excluded_incomplete_week": "2020-09-21"
+    },
+    "training": {
+        "rows": 5877378,
+        "features": [
+            "product_type_name",
+            "product_group_name",
+            "department_name",
+            "index_group_name",
+            "colour_group_name",
+            "garment_group_name",
+            "demand_current_week",
+            "demand_lag_1",
+            "demand_lag_2",
+            "demand_lag_4",
+            "demand_lag_8",
+            "demand_lag_13",
+            "demand_avg_4w",
+            "demand_avg_8w",
+            "demand_avg_13w",
+            "average_price",
+            "article_age_weeks",
+            "week_of_year",
+            "month"
+        ],
+        "best_iteration": 292
+    }
+}

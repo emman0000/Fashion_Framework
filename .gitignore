@@ -47,4 +47,13 @@ app/data/chroma/
 data/raw/hm/
 data/processed/hm/
 data/features/hm/
-models/hm/
+
+# Keep trained model artifacts in GitHub
+models/hm/*.joblib
+models/hm/*.json
+models/hm/*.csv
+
+# Explicitly track the approved research benchmark artifacts
+!models/hm/demand_model.joblib
+!models/hm/evaluation_metrics.json
+!models/hm/feature_importance.csv

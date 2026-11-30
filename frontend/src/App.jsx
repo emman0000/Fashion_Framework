@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity, ArrowDownRight, ArrowUpRight, ArrowUp,
@@ -69,6 +69,12 @@ function Sidebar({ workspace, setWorkspace, page, setPage, mobileOpen, setMobile
           <>
             <button className={`nav-link ${page === "overview" ? "active" : ""}`} onClick={() => setPage("overview")}><LayoutDashboard /> Overview</button>
             <button className={`nav-link ${page === "products" ? "active" : ""}`} onClick={() => setPage("products")}><Package /> Product intelligence</button>
+            <button
+  className={`nav-link ${page === "trends" ? "active" : ""}`}
+  onClick={() => setPage("trends")}
+>
+  <Sparkles /> Trend intelligence
+</button>
             <button className={`nav-link ${page === "inventory" ? "active" : ""}`} onClick={() => setPage("inventory")}><Boxes /> Inventory & demand</button>
             <button className={`nav-link ${page === "assistant" ? "active" : ""}`} onClick={() => setPage("assistant")}><MessageCircle /> Business agent <span className="live-dot" /></button>
           </>
@@ -205,26 +211,134 @@ function Overview({ setPage, workspace }) {
   );
 }
 
+
 function ProductPage() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [targetMargin, setTargetMargin] = useState(0);
+
+  useEffect(() => {
+    async function loadProducts() {
+      try {
+        const response = await fetch(`${API}/api/products`);
+
+        if (!response.ok) {
+          throw new Error("Unable to load product evaluations.");
+        }
+
+        const data = await response.json();
+
+        setProducts(data.products || []);
+        setTargetMargin(data.target_gross_margin_percent || 0);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadProducts();
+  }, []);
+
+  const topProduct = products[0];
+
   return (
-    <motion.div className="page-content" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
-      <div className="page-heading"><div><div className="eyebrow">THE PRODUCT UNIVERSE</div><h1>Product intelligence.</h1><p>Five products. A clearer picture of opportunity.</p></div><div className="heading-decoration">✳</div></div>
-      <div className="metrics-grid">
-        <Metric label="Products evaluated" value="05" change="Full scoring coverage" icon={Package} tone="lime"/>
-        <Metric label="Top product score" value="96.89" change="Cotton T-shirt" icon={TrendingUp} tone="purple"/>
-        <Metric label="Margin objective" value="50%" change="Business target" icon={ChartNoAxesCombined} tone="orange"/>
-        <Metric label="Dataset status" value="Demo" change="Simulated data" icon={Activity} tone="pink"/>
+    <motion.div
+      className="page-content"
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+    >
+      <div className="page-heading">
+        <div>
+          <div className="eyebrow">THE PRODUCT UNIVERSE</div>
+          <h1>Product intelligence.</h1>
+          <p>Ranked using Stockline's product evaluation engine.</p>
+        </div>
+        <div className="heading-decoration">✳</div>
       </div>
-      <div className="product-list product-list-large">
-        {products.map((p, i) => <motion.div className="product-row" key={p.name} whileHover={{ x: 5 }}>
-          <div className={`product-rank rank-${p.color}`}>0{i + 1}</div>
-          <div className="product-details"><strong>{p.name}</strong><span>{p.category}</span></div>
-          <div className="product-score"><span>OVERALL SCORE</span><strong>{p.score.toFixed(2)}</strong></div>
-          <div className="product-margin"><span>GROSS MARGIN</span><strong>{p.margin}</strong></div>
-          <div className="demand-tag">{p.demand} demand</div>
-        </motion.div>)}
-      </div>
-      <p className="data-note">Scores and margins are drawn from the existing simulated evaluation dataset.</p>
+
+      {loading ? (
+        <p>Loading product intelligence...</p>
+      ) : error ? (
+        <p className="data-note">Product data unavailable: {error}</p>
+      ) : (
+        <>
+          <div className="metrics-grid">
+            <Metric
+              label="Products evaluated"
+              value={String(products.length).padStart(2, "0")}
+              change="Evaluator results"
+              icon={Package}
+              tone="lime"
+            />
+
+            <Metric
+              label="Top product score"
+              value={topProduct?.overall_score?.toFixed(2) ?? "N/A"}
+              change={topProduct?.product ?? "No products"}
+              icon={TrendingUp}
+              tone="purple"
+            />
+
+            <Metric
+              label="Margin objective"
+              value={`${targetMargin}%`}
+              change="Business target"
+              icon={ChartNoAxesCombined}
+              tone="orange"
+            />
+
+            <Metric
+              label="Dataset status"
+              value="Simulated"
+              change="Existing market dataset"
+              icon={Activity}
+              tone="pink"
+            />
+          </div>
+
+          <div className="product-list product-list-large">
+            {products.map((p, i) => (
+              <motion.div
+                className="product-row"
+                key={p.product}
+                whileHover={{ x: 5 }}
+              >
+                <div className={`product-rank rank-${["lime", "purple", "orange", "pink"][i % 4]}`}>
+                  {String(p.rank).padStart(2, "0")}
+                </div>
+
+                <div className="product-details">
+                  <strong>{p.product}</strong>
+                  <span>{p.category}</span>
+                </div>
+
+                <div className="product-score">
+                  <span>OVERALL SCORE</span>
+                  <strong>{p.overall_score?.toFixed(2) ?? "N/A"}</strong>
+                </div>
+
+                <div className="product-margin">
+                  <span>GROSS MARGIN</span>
+                  <strong>
+                    {p.projected_gross_margin_percent.toFixed(2)}%
+                  </strong>
+                </div>
+
+                <div className="demand-tag">
+                  {p.competitor_observed_demand ?? "Unknown"} demand
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <p className="data-note">
+            Rankings generated by the existing Stockline Product Evaluator.
+            Underlying market data is simulated.
+          </p>
+        </>
+      )}
     </motion.div>
   );
 }
@@ -297,6 +411,255 @@ function ChatPage({ workspace }) {
   );
 }
 
+function TrendPage() {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState("");
+
+  async function loadTrends() {
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch(`${API}/api/trends`);
+      if (!response.ok) throw new Error("Unable to load trend intelligence.");
+
+      setData(await response.json());
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function refreshTrends() {
+    setRefreshing(true);
+    setError("");
+
+    try {
+      const response = await fetch(`${API}/api/trends/refresh`, {
+        method: "POST",
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.detail || "Trend refresh failed.");
+      }
+
+      await loadTrends();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setRefreshing(false);
+    }
+  }
+
+  useEffect(() => {
+    loadTrends();
+  }, []);
+
+  return (
+    <motion.div
+      className="page-content"
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+    >
+      <div className="page-heading">
+        <div>
+          <div className="eyebrow">FASHION MARKET INTELLIGENCE</div>
+          <h1>Trend intelligence.</h1>
+          <p>Discover fashion signals and emerging commercial opportunities.</p>
+        </div>
+        <div className="heading-decoration">✳</div>
+      </div>
+
+      <div className="section-heading">
+        <div>
+          <div className="eyebrow">TREND RESEARCH ENGINE</div>
+          <h2>Fashion signals.</h2>
+        </div>
+
+        <button
+          className="text-button"
+          onClick={refreshTrends}
+          disabled={refreshing}
+        >
+          {refreshing ? "Collecting..." : "Refresh trends"}
+          <ArrowUpRight size={15} />
+        </button>
+      </div>
+
+      {loading ? (
+        <p>Loading fashion intelligence...</p>
+      ) : error ? (
+        <p className="data-note">{error}</p>
+      ) : (
+        <>
+          <div className="metrics-grid">
+            <Metric
+              label="Stored signals"
+              value={String(data?.total_signals ?? 0)}
+              change="Collected observations"
+              icon={Activity}
+              tone="lime"
+            />
+
+            <Metric
+              label="Classified signals"
+              value={String(data?.classified_signals ?? 0)}
+              change="Fashion concepts identified"
+              icon={Sparkles}
+              tone="purple"
+            />
+
+            <Metric
+              label="Identified trends"
+              value={String(data?.trends?.length ?? 0)}
+              change="Existing scoring engine"
+              icon={TrendingUp}
+              tone="orange"
+            />
+
+            <Metric
+              label="Pipeline status"
+              value={data?.status === "success" ? "Ready" : "No data"}
+              change="Persisted intelligence"
+              icon={Activity}
+              tone="pink"
+            />
+          </div>
+
+          <section className="section-block">
+            <div className="section-heading">
+              <div>
+                <div className="eyebrow">CLASSIFIED RESEARCH</div>
+                <h2>Collected fashion signals.</h2>
+              </div>
+            </div>
+
+            {data?.signals?.length ? (
+              <div className="product-list">
+                {data.signals.map((signal, index) => (
+                  <div className="product-row" key={signal.signal_id || index}>
+                    <div className="product-rank rank-lime">
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
+
+                    <div className="product-details">
+                      <strong>{signal.title || "Untitled fashion article"}</strong>
+                      <span>{signal.source_name || "Unknown source"}</span>
+                    </div>
+
+                    <div className="demand-tag">
+                      {signal.classification_status || "Unknown"}
+                    </div>
+
+                    {signal.url && (
+                      <a href={signal.url} target="_blank" rel="noreferrer">
+                        <ArrowUpRight size={17} />
+                      </a>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="data-note">
+                No fashion observations have been collected yet.
+                Use Refresh trends to start the pipeline.
+              </p>
+            )}
+          </section>
+
+
+<section className="section-block">
+  <div className="eyebrow">SCORING ENGINE OUTPUT</div>
+  <h2>Trend scoring results.</h2>
+
+  {data?.trends?.length ? (
+    <div className="trend-results-grid">
+      {data.trends.map((trend, index) => (
+        <motion.div
+          className="trend-result-card"
+          key={trend.trend}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: index * 0.04 }}
+        >
+          <div className="trend-card-top">
+            <span className="trend-rank">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="trend-score-label">
+              EDITORIAL MOMENTUM
+            </span>
+          </div>
+
+          <h3>{trend.trend}</h3>
+
+          <div className="trend-momentum">
+            <strong>{trend.momentum_score}</strong>
+            <span>/100 momentum</span>
+          </div>
+
+          <div className="trend-score-track">
+            <div
+              className="trend-score-fill"
+              style={{
+                width: `${Math.max(0, Math.min(100, trend.momentum_score || 0))}%`
+              }}
+            />
+          </div>
+
+          <div className="trend-card-metrics">
+            <div>
+              <strong>{trend.mention_count}</strong>
+              <span>Mentions</span>
+            </div>
+            <div>
+              <strong>{trend.source_count}</strong>
+              <span>Sources</span>
+            </div>
+            <div>
+              <strong>{Math.round((trend.confidence || 0) * 100)}%</strong>
+              <span>Confidence</span>
+            </div>
+          </div>
+
+          <div className="trend-card-sources">
+            <span>OBSERVED IN</span>
+            <p>
+              {trend.sources?.join(" · ") || "No sources available"}
+            </p>
+          </div>
+
+          <div className="trend-card-footer">
+            <span>{trend.score_type}</span>
+            <span>
+              {trend.growth_status?.replaceAll("_", " ")}
+            </span>
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  ) : (
+    <p className="data-note">
+      No scored trends are available yet.
+    </p>
+  )}
+</section>
+
+          <p className="data-note">
+            Editorial attention is not proof of consumer demand.
+            Trend scores are heuristic rather than trained predictions.
+          </p>
+        </>
+      )}
+    </motion.div>
+  );
+}
+
 function InventoryPage() {
   return (
     <motion.div className="page-content" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
@@ -326,13 +689,14 @@ function App() {
         <AnimatePresence mode="wait">
           {page === "assistant" ? <ChatPage key={workspace + page} workspace={workspace}/> :
            page === "products" ? <ProductPage key={workspace + page}/> :
-           page === "inventory" ? <InventoryPage key={page}/> :
-           <Overview key={workspace + page} workspace={workspace} setPage={setPage}/>}
-        </AnimatePresence>
+          page === "trends" ? <TrendPage key={page}/> :
+page === "inventory" ? <InventoryPage key={page}/> :
+<Overview key={workspace + page} workspace={workspace} setPage={setPage}/>
+        }</AnimatePresence>
         <footer className="app-footer"><span>STOCKLINE® · FASHION INTELLIGENCE</span><span>BUILT TO MOVE DIFFERENTLY <span className="footer-star">✳</span></span></footer>
       </main>
     </div>
   );
-}
+};
 
 export default App;
