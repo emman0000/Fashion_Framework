@@ -57,18 +57,18 @@ The following progress is established from the project development history.
 | GitHub repository and collaboration setup | Completed |
 | Python backend environment | Established |
 | Existing backend foundation | Implemented |
-| Product evaluator | Implemented and successfully executed |
+| Product evaluator | Existing scoring preserved; structured explanations, generic competitor matching and scored-trend opportunity integration implemented |
 | Product ranking output | Working |
 | Component-level scoring | Working |
 | Gross-margin calculations | Working |
 | Trend Intelligence | Currently being developed |
-| ADK multi-agent architecture | Pending implementation/completion |
-| Customer Agent | Pending |
-| Business Agent | Pending |
-| Background specialist agents | Pending |
-| Full backend orchestration | Pending |
+| ADK multi-agent architecture | Implemented with a router, separate customer/business experiences and persistent session namespaces |
+| Customer Agent | Implemented with deterministic product recommendations, editorial search and customer research delegation |
+| Business Agent | Implemented with product, trend, demand, inventory, risk, supplier and purchasing specialists |
+| Background specialist agents | Implemented for customer research, product intelligence, trend research, forecasting, inventory, risk, suppliers and purchasing |
+| Full backend orchestration | Customer/business routes and automatic `/api/chat` routing implemented; database-backed startup requires the ADK `db` extra |
 | Frontend integration | Excluded from current sprint |
-| Formal testing phase | Excluded from current sprint |
+| Formal testing phase | Follow-up phase; current project suite passes locally (11 tests) |
 
 **Important:** The existing product evaluator must be preserved and extended. Do not rebuild it from scratch.
 
@@ -147,6 +147,10 @@ A product evaluation pipeline that can consume available product data and trend 
 - Ranking.
 - Explanation of the evaluation.
 
+See [Product Intelligence Interface](docs/product_intelligence.md) for the
+implemented entry points, output fields, missing-evidence handling and trend
+signal semantics.
+
 Definition of done:
 
 The evaluator must accept structured input and return structured rankings without requiring manual intervention.
@@ -215,6 +219,9 @@ Avoid creating agents that simply duplicate another agent's responsibilities.
 Definition of done:
 
 The customer and business agents must be able to invoke the relevant specialist functionality and return meaningful responses using actual backend intelligence.
+
+See [Agent Architecture](docs/agent_architecture.md) for the implemented
+agent roles, tools, API routes and session handling.
 
 ## Phase 4 — Backend Integration
 
@@ -384,18 +391,18 @@ Frontend integration and formal testing will follow separately.
 
 The backend implementation can be considered feature-complete when:
 
-- [ ] Trend Intelligence produces structured outputs.
-- [ ] Product Evaluation consumes trend intelligence.
-- [ ] Existing product scoring remains functional.
-- [ ] Product rankings are generated successfully.
-- [ ] ADK customer-facing agent is implemented.
-- [ ] ADK business-facing agent is implemented.
-- [ ] Specialist agents are accessible through the primary agents.
-- [ ] Agents can invoke actual Python tools.
-- [ ] Shared context and delegation are implemented.
+- [x] Trend Intelligence produces structured outputs.
+- [x] Product Evaluation consumes scored trend intelligence.
+- [x] Existing product scoring remains functional.
+- [x] Product rankings are generated successfully.
+- [x] ADK customer-facing agent is implemented.
+- [x] ADK business-facing agent is implemented.
+- [x] Specialist agents are accessible through the primary agents.
+- [x] Agents can invoke actual Python tools.
+- [x] Shared context and delegation are implemented.
 - [ ] Backend modules communicate through agreed interfaces.
 - [ ] An end-to-end request produces a coherent response.
-- [ ] Implementation documentation is updated.
+- [x] Implementation documentation is updated.
 
 Frontend integration and formal testing are subsequent phases.
 

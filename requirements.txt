@@ -1,5 +1,5 @@
 # Core application
-google-adk==2.15.1
+google-adk[db]==2.15.1
 fastapi==0.165.0
 uvicorn==0.54.0
 python-dotenv==1.2.4

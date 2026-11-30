@@ -11,6 +11,7 @@ from app.trend_intelligence.opportunity_scorer import (
     score_commercial_opportunities,
 )
 from app.trend_intelligence.storage import load_signals
+from app.trend_intelligence.trend_scorer import score_trends
 
 
 def analyse_commercial_opportunities(
@@ -36,6 +37,15 @@ def analyse_commercial_opportunities(
             if signal.get("classification_status") == "classified"
             and isinstance(signal.get("classifications"), dict)
         ]
+        trend_data = {
+            "status": "success" if classified_signals else "no_data",
+            "trends": score_trends(
+                classified_signals=classified_signals,
+                # The store has no collection-window metadata, so do not
+                # claim historical growth from the same observations.
+                historical_signals=[],
+            ),
+        }
 
         opportunities = score_commercial_opportunities(
             ranked_products=ranked_products,
@@ -44,6 +54,7 @@ def analyse_commercial_opportunities(
                 "customer_insights", []
             ),
             classified_signals=classified_signals,
+            trend_data=trend_data,
         )
 
         return {
@@ -52,9 +63,11 @@ def analyse_commercial_opportunities(
                 "metadata", {}
             ).get("dataset_type", "unknown"),
             "forecast_horizon_days": horizon_days,
+            "trend_data_status": trend_data["status"],
             "editorial_signals_considered": len(
                 classified_signals
             ),
+            "trend_count": len(trend_data["trends"]),
             "opportunity_count": len(opportunities),
             "opportunities": opportunities,
             "limitations": [

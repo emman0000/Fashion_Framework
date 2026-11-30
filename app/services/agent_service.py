@@ -5,6 +5,7 @@ from google.genai import types
 from app.config import APP_NAME, DATABASE_URL
 from app.agents.customer_agent import customer_agent
 from app.agents.business_agent import business_agent
+from app.agents.stockline_router import stockline_router
 
 
 # One persistent session database shared by both experiences.
@@ -22,6 +23,11 @@ runners = {
         app_name=f"{APP_NAME}_business",
         session_service=session_service,
     ),
+    "stockline": Runner(
+        agent=stockline_router,
+        app_name=APP_NAME,
+        session_service=session_service,
+    ),
 }
 
 
@@ -34,7 +40,9 @@ async def send_message(
     """Send a message to the selected Stockline experience."""
 
     if experience not in runners:
-        raise ValueError("Experience must be 'customer' or 'business'.")
+        raise ValueError(
+            "Experience must be 'customer', 'business', or 'stockline'."
+        )
 
     if not user_id.strip():
         raise ValueError("A user ID is required.")
