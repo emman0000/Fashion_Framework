@@ -1,5 +1,4 @@
 # Core application
-google-adk==2.15.1
 fastapi==0.165.0
 uvicorn==0.54.0
 python-dotenv==1.2.4
@@ -17,11 +16,13 @@ lightgbm==4.7.0
 joblib==1.6.0
 duckdb==2.0.1
 pyarrow==26.0.1
+catboost==1.2.10
+xgboost>=3.2,<4
+torch>=2.11,<3
 
 # Fashion trend collection
 feedparser==6.0.14
 
 # H&M dataset acquisition
 kaggle==2.2.5
-chromadb==1.5.9
 chromadb==1.5.9

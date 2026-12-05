@@ -1,0 +1,8 @@
+{
+  "mae": 2.7511280145809587,
+  "rmse": 12.366084880291822,
+  "train_rows": 1500000,
+  "validation_rows": 390000,
+  "top_articles": 30000,
+  "validation_start": "2020-06-22"
+}

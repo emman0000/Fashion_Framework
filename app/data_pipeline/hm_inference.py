@@ -9,7 +9,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_FILE = ROOT / "data/processed/hm/weekly_article_features.parquet"
-MODEL_FILE = ROOT / "models/hm/demand_model.joblib"
+MODEL_FILE = ROOT / "models/demand_model.joblib"
 
 CATEGORICAL_FEATURES = [
     "product_type_name",
@@ -67,7 +67,7 @@ def predict_article_demand(article_id: str) -> dict:
         return {
             "status": "not_found",
             "article_id": article_id,
-            "message": "Article not found in H&M dataset.",
+            "message": "Article not found in the historical fashion dataset.",
         }
 
     as_of_week = pd.Timestamp(row.iloc[0]["week_start"])
@@ -94,7 +94,7 @@ def predict_article_demand(article_id: str) -> dict:
 
     return {
         "status": "success",
-        "forecast_type": "hm_historical_benchmark",
+        "forecast_type": "trained_article_demand_model",
         "article_id": str(article_id),
         "as_of_week": str(as_of_week.date()),
         "forecast_week": str(target_week.date()),
@@ -103,12 +103,12 @@ def predict_article_demand(article_id: str) -> dict:
         "observed_current_week_units": float(
             row.iloc[0]["demand_current_week"]
         ),
-        "model": "LightGBM",
-        "model_version": "hm_demand_v1",
+        "model": "LightGBM article-demand forecaster",
+        "model_version": "historical_fashion_demand_v1",
         "limitations": [
-            "Historical H&M benchmark only.",
+            "Historical fashion research data only.",
             "One article and one week per prediction.",
-            "Not a forecast for another retailer's products.",
+            "Not a live availability, inventory, or purchasing forecast.",
         ],
     }
 

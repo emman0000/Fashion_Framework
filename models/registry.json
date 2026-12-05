@@ -1,73 +1,110 @@
-
 {
-  "registry_version": "1.0",
+  "registry_version": "2.0",
   "project": "Stockline",
   "models": [
     {
-      "model_id": "hm_demand_v1",
-      "version": "1.0",
-      "name": "H&M Article-Level Demand Forecasting Benchmark",
-      "algorithm": "LightGBM Regressor",
+      "model_id": "hm_legacy_lightgbm",
+      "name": "H&M article-level demand benchmark",
       "framework": "LightGBM",
-      "task": "Weekly article-level demand forecasting",
+      "task": "next-week article demand forecasting",
       "status": "research_only",
-      "production_approved": false,
-      "dataset": {
-        "name": "H&M Personalized Fashion Recommendations",
-        "source": "Kaggle",
-        "period_start": "2018-09-20",
-        "period_end": "2020-09-22",
-        "training_rows": 5877378,
-        "validation_rows": 1285025,
-        "unique_articles_in_source": 104547,
-        "processed_feature_rows": 7266770
-      },
-      "validation": {
-        "method": "Rolling one-week-ahead temporal validation",
-        "period_start": "2020-06-22",
-        "period_end": "2020-09-14",
-        "best_iteration": 292,
-        "metrics": {
-          "mae": 1.5228,
-          "rmse": 8.9249,
-          "wape_percent": 51.1748,
-          "bias_percent": 7.4778
-        }
-      },
-      "baselines": {
-        "previous_week": {
-          "mae": 1.629,
-          "rmse": 10.5848,
-          "wape_percent": 54.7435,
-          "bias_percent": 11.0882
-        },
-        "four_week_average": {
-          "mae": 2.0644,
-          "rmse": 11.6263,
-          "wape_percent": 69.3757,
-          "bias_percent": 19.5012
-        }
-      },
-      "artifacts": {
-        "model": "models/hm/demand_model.joblib",
-        "metrics": "models/hm/evaluation_metrics.json",
-        "feature_importance": "models/hm/feature_importance.csv",
-        "model_card": "docs/models/hm_demand_v1_model_card.md",
-        "inference_module": "app/data_pipeline/hm_inference.py"
-      },
-      "limitations": [
-        "Historical H&M data only",
-        "Not validated for other retailers",
-        "High forecast error remains",
-        "Positive forecast bias",
-        "Not approved for inventory or purchasing decisions",
-        "Commercial dataset usage requires licensing review"
-      ],
-      "integration": {
-        "agent": "demand_forecasting_agent",
-        "tool": "generate_hm_benchmark_forecast",
-        "operational_forecasting_enabled": false
-      }
+      "artifact": "models/demand_model.joblib",
+      "input_schema": "embedded in the LightGBM artifact",
+      "metrics": {"mae": 1.5228, "rmse": 8.9249, "wape_percent": 51.1748},
+      "source": "H&M Personalized Fashion Recommendations",
+      "production_approved": false
+    },
+    {
+      "model_id": "hm_demand_catboost",
+      "name": "H&M GPU demand model",
+      "framework": "CatBoost",
+      "task": "next-week article demand forecasting",
+      "status": "research_only",
+      "artifact": "models/artifacts/hm/hm_demand_catboost.cbm",
+      "metrics_file": "models/artifacts/hm/hm_demand_metrics.json",
+      "metadata_file": "models/artifacts/hm/README.json",
+      "source": "H&M Personalized Fashion Recommendations",
+      "production_approved": false
+    },
+    {
+      "model_id": "hm_demand_lapse_proxy",
+      "name": "H&M next-week zero-demand proxy",
+      "framework": "CatBoost",
+      "task": "next-week zero-demand classification proxy",
+      "status": "research_only",
+      "artifact": "models/artifacts/hm/hm_demand_lapse_proxy_catboost.cbm",
+      "metrics_file": "models/artifacts/hm/hm_demand_lapse_proxy_metrics.json",
+      "metadata_file": "models/artifacts/hm/README.json",
+      "source": "H&M Personalized Fashion Recommendations",
+      "production_approved": false
+    },
+    {
+      "model_id": "hm_bpr_recommender",
+      "name": "H&M BPR recommender",
+      "framework": "PyTorch",
+      "task": "customer/article ranking",
+      "status": "research_only",
+      "artifact": "models/artifacts/hm/hm_bpr_recommender.pt",
+      "user_map": "models/artifacts/hm/hm_bpr_user_map.parquet",
+      "item_map": "models/artifacts/hm/hm_bpr_item_map.parquet",
+      "source": "H&M Personalized Fashion Recommendations",
+      "production_approved": false
+    },
+    {
+      "model_id": "m2_inventory_risk",
+      "name": "M2 inventory-pressure risk benchmark",
+      "framework": "CatBoost",
+      "task": "potential next-day stockout classification",
+      "status": "research_only",
+      "artifact": "models/artifacts/m2_inventory_risk/stockline_m2_inventory_risk.cbm",
+      "schema_file": "models/artifacts/m2_inventory_risk/schema.json",
+      "metrics_file": "models/artifacts/m2_inventory_risk/metrics.json",
+      "source": "Kaggle retail-store-inventory-and-demand-forecasting (synthetic)",
+      "production_approved": false
+    },
+    {
+      "model_id": "m5_walmart_demand_benchmark",
+      "name": "M5 demand benchmark",
+      "framework": "XGBoost",
+      "task": "daily item/store demand forecasting",
+      "status": "research_only",
+      "artifact": "models/artifacts/m5_benchmark/m5_xgboost_demand.json",
+      "encoder": "models/artifacts/m5_benchmark/m5_encoder.joblib",
+      "schema_file": "models/artifacts/m5_benchmark/m5_feature_columns.json",
+      "preprocessing_file": "models/artifacts/m5_benchmark/m5_preprocessing.json",
+      "metrics_file": "models/artifacts/m5_benchmark/m5_metrics.json",
+      "source": "M5 Forecasting Accuracy / Walmart",
+      "production_approved": false
+    },
+    {
+      "model_id": "m6_price_promotion_response",
+      "name": "M6 price/promotion response benchmark",
+      "framework": "CatBoost",
+      "task": "next-week demand response",
+      "status": "research_only",
+      "artifact": "models/artifacts/complete_journey/complete_journey_price_promo_response.cbm",
+      "schema_file": "models/artifacts/complete_journey/complete_journey_price_promo_schema.json",
+      "metrics_file": "models/artifacts/complete_journey/complete_journey_price_promo_metrics.json",
+      "source": "dunnhumby Complete Journey",
+      "production_approved": false
+    },
+    {
+      "model_id": "m4_editorial_trend_classifier",
+      "name": "M4 editorial trend classifier",
+      "framework": "Transformers",
+      "task": "labelled fashion editorial classification",
+      "status": "awaiting_training",
+      "source": "labelled fashion editorial CSV",
+      "production_approved": false
+    },
+    {
+      "model_id": "m7_visual_fashion_classifier",
+      "name": "M7 Fashionpedia visual classifier",
+      "framework": "PyTorch",
+      "task": "fashion category image classification",
+      "status": "awaiting_training",
+      "source": "Fashionpedia",
+      "production_approved": false
     }
   ]
 }

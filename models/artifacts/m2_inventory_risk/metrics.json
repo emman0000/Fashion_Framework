@@ -1,0 +1,9 @@
+{
+  "roc_auc": 0.9131770245431773,
+  "average_precision": 0.5588218082437054,
+  "target": "potential_stockout_next_day",
+  "target_definition": "next_day_demand_gt_inventory_and_next_day_units_sold_gte_inventory",
+  "source": "Kaggle atomicd/retail-store-inventory-and-demand-forecasting (synthetic benchmark)",
+  "train_rows": 66700,
+  "validation_rows": 9100
+}

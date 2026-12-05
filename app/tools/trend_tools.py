@@ -2,7 +2,6 @@
 
 from typing import Any
 
-from app.rag.vector_store import add_documents, search_documents
 from app.trend_intelligence.pipeline import run_trend_intelligence
 from app.trend_intelligence.storage import load_signals
 
@@ -82,6 +81,10 @@ def refresh_fashion_knowledge(
             "pipeline": pipeline_result,
         }
 
+    # Import only for an explicit indexing request.  Chat must remain usable
+    # when optional local Chroma dependencies are not installed.
+    from app.rag.vector_store import add_documents
+
     vector_result = add_documents(
         documents=documents,
         ids=ids,
@@ -114,6 +117,17 @@ def search_fashion_knowledge(
             "status": "error",
             "message": "Please provide a fashion research query.",
             "results": [],
+        }
+
+    try:
+        from app.rag.vector_store import search_documents
+    except ImportError:
+        return {
+            "status": "unavailable",
+            "query": query,
+            "result_count": 0,
+            "results": [],
+            "message": "Editorial semantic search is unavailable in this runtime.",
         }
 
     results = search_documents(

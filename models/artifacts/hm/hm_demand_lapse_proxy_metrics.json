@@ -1,0 +1,6 @@
+{
+  "roc_auc": 0.962198730734872,
+  "label": "next_week_zero_sales_proxy",
+  "train_rows": 1500000,
+  "validation_rows": 390000
+}

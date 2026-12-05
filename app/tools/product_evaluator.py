@@ -1,4 +1,5 @@
 
+import re
 from typing import Any
 
 
@@ -19,39 +20,83 @@ def find_competitor_match(
     sale: dict[str, Any],
     competitors: list[dict[str, Any]],
 ) -> dict[str, Any] | None:
-    """Find the most relevant competitor product."""
+    """Find the strongest same-category competitor name match.
 
-    product_name = sale["product"].lower()
-    category = sale["category"].lower()
-
-    category_matches = [
-        item for item in competitors
-        if item["category"].lower() == category
-    ]
-
-    keywords = {
-        "cotton t-shirt": ["cotton t-shirt"],
-        "linen shirt": ["linen", "shirt"],
-        "wide-leg trousers": ["wide-leg", "trousers"],
-        "summer dress": ["summer dress", "dress"],
-        "co-ord set": ["co-ord", "set"],
+    Matching uses explicit product-name terms rather than inferred attributes.
+    Generic garment words are excluded because the category is checked
+    separately and they provide little evidence of a product-level match.
+    """
+    category_aliases = {
+        "top": "tops",
+        "tops": "tops",
+        "shirts": "tops",
+        "blouses": "tops",
+        "bottom": "bottoms",
+        "bottoms": "bottoms",
+        "trouser": "bottoms",
+        "trousers": "bottoms",
+        "pants": "bottoms",
+        "dress": "dresses",
+        "dresses": "dresses",
+        "set": "sets",
+        "sets": "sets",
+    }
+    ignored_terms = {
+        "a", "an", "the", "and", "for", "with", "of",
+        "oversized", "relaxed", "regular", "printed", "print",
+        "matching", "blend", "shirt", "tshirt", "tee", "top",
+        "blouse", "trouser", "trousers", "pant", "pants", "dress",
+        "set",
     }
 
-    product_keywords = keywords.get(product_name)
+    def normalise_category(value: Any) -> str:
+        category = str(value or "").strip().lower()
+        return category_aliases.get(category, category)
 
-    if not product_keywords:
+    def product_terms(value: Any) -> set[str]:
+        text = str(value or "").lower()
+        text = re.sub(r"\bt\s*[- ]\s*shirt\b", "tshirt", text)
+        text = re.sub(r"\bco\s*[- ]\s*ord\b", "coord", text)
+        text = text.replace("-", " ")
+        return {
+            token
+            for token in re.findall(r"[a-z0-9]+", text)
+            if token not in ignored_terms
+        }
+
+    target_category = normalise_category(sale.get("category"))
+    target_terms = product_terms(sale.get("product"))
+    if not target_category or not target_terms:
         return None
 
-    for competitor in category_matches:
-        competitor_name = competitor["product"].lower()
+    matches = []
+    for competitor in competitors:
+        if normalise_category(competitor.get("category")) != target_category:
+            continue
 
-        if all(
-            keyword in competitor_name
-            for keyword in product_keywords
-        ):
-            return competitor
+        candidate_terms = product_terms(competitor.get("product"))
+        if not candidate_terms:
+            continue
 
-    return None
+        overlap = target_terms.intersection(candidate_terms)
+        # Require most of the distinctive target terms to be present. This
+        # avoids matching unrelated products based on one generic word.
+        similarity = len(overlap) / len(target_terms)
+        if overlap and similarity >= 0.6:
+            matches.append((similarity, len(overlap), competitor))
+
+    if not matches:
+        return None
+
+    matches.sort(
+        key=lambda item: (
+            item[0],
+            item[1],
+            str(item[2].get("product", "")).lower(),
+        ),
+        reverse=True,
+    )
+    return matches[0][2]
 
 
 def evaluate_products(data: dict[str, Any]) -> list[dict[str, Any]]:
@@ -117,6 +162,9 @@ def evaluate_products(data: dict[str, Any]) -> list[dict[str, Any]]:
         )
 
         results.append({
+            # The sample dataset has no separate SKU field, so the product
+            # name is the stable identifier until a source ID is supplied.
+            "product_id": str(sale.get("product_id") or product_name),
             "product": product_name,
             "category": sale["category"],
             "historical_units_sold": int(sale["units_sold"]),
@@ -136,6 +184,9 @@ def evaluate_products(data: dict[str, Any]) -> list[dict[str, Any]]:
             ),
             "supplier_lead_time_days": int(
                 supplier["lead_time_days"]
+            ),
+            "competitor_product": (
+                competitor["product"] if competitor else None
             ),
             "competitor_price": competitor_price,
             "price_difference_vs_competitor": (
@@ -185,6 +236,12 @@ def rank_products(
     }
 
     ranked_products = []
+
+    component_labels = {
+        "historical_demand": "historical demand",
+        "gross_margin": "gross margin",
+        "competitor_demand": "competitor demand",
+    }
 
     for product in evaluations:
 
@@ -236,20 +293,60 @@ def rank_products(
                 if score is not None
             ) / available_weight
 
+        rounded_components = {
+            key: round(score, 2) if score is not None else None
+            for key, score in component_scores.items()
+        }
+        rounded_overall = (
+            round(overall_score, 2)
+            if overall_score is not None else None
+        )
+        available_components = sorted(
+            (
+                (component_labels[key], score)
+                for key, score in component_scores.items()
+                if score is not None
+            ),
+            key=lambda item: item[1],
+            reverse=True,
+        )
+        if rounded_overall is None:
+            explanation = "No component evidence was available to calculate an overall score."
+        else:
+            strongest = ", ".join(
+                f"{label} ({score:.1f}/100)"
+                for label, score in available_components[:2]
+            )
+            explanation = (
+                f"Overall score {rounded_overall:.1f}/100. "
+                f"Strongest available evidence: {strongest}."
+            )
+            missing = [
+                component_labels[key]
+                for key, score in component_scores.items()
+                if score is None
+            ]
+            if missing:
+                explanation += " No score was available for " + ", ".join(missing) + "."
+            explanation += (
+                " Projected gross margin is "
+                f"{product['projected_gross_margin_percent']:.2f}%"
+                + (
+                    ", meeting the target."
+                    if product["meets_target_margin"]
+                    else ", below the target."
+                )
+            )
+
         ranked_products.append({
             **product,
-            "component_scores": {
-                key: round(score, 2) if score is not None else None
-                for key, score in component_scores.items()
-            },
-            "overall_score": (
-                round(overall_score, 2)
-                if overall_score is not None else None
-            ),
+            "component_scores": rounded_components,
+            "overall_score": rounded_overall,
             "scoring_coverage_percent": round(
                 available_weight / sum(weights.values()) * 100,
                 2,
             ),
+            "explanation": explanation,
         })
 
     ranked_products.sort(

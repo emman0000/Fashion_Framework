@@ -1,0 +1,18 @@
+[
+  "item_id",
+  "dept_id",
+  "cat_id",
+  "store_id",
+  "state_id",
+  "weekday",
+  "event_name_1",
+  "month",
+  "year",
+  "snap_CA",
+  "snap_TX",
+  "snap_WI",
+  "lag_1",
+  "lag_7",
+  "lag_28",
+  "rolling_mean_28"
+]

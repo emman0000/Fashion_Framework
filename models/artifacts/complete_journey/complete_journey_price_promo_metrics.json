@@ -1,0 +1,10 @@
+{
+  "mae": 161.45940450508058,
+  "rmse": 2354.4656113691995,
+  "training_rows": 492351,
+  "validation_rows": 84548,
+  "best_iteration": 114,
+  "dataset": "dunnhumby Complete Journey",
+  "task": "next-week demand response",
+  "limitation": "Observational grocery data; not causal fashion elasticity"
+}

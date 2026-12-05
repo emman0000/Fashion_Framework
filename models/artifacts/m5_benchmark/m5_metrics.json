@@ -1,0 +1,19 @@
+{
+  "mae": 1.0152841806411743,
+  "rmse": 2.1533115654938557,
+  "seasonal_naive": {
+    "mae": 1.2219713926315308,
+    "rmse": 2.7512361175866267
+  },
+  "series_used": 5000,
+  "train_rows": 1720000,
+  "validation_rows": 140000,
+  "validation_days": 28,
+  "validation_start": "d_1886",
+  "validation_end": "d_1913",
+  "best_trees": 100,
+  "dataset": "M5 Forecasting Accuracy",
+  "seed": 42,
+  "evaluation": "Fixed-origin recursive forecast; sampled bottom-level MAE/RMSE, not official WRMSSE",
+  "limitation": "Walmart benchmark; not a fashion production model"
+}

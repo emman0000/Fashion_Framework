@@ -33,6 +33,7 @@ Thumbs.db
 
 # ADK local session data
 app/.adk/
+.runtime/
 
 # Backups
 *.bak
@@ -45,15 +46,8 @@ app/data/chroma/
 
 # H&M dataset and generated artifacts
 data/raw/hm/
+data/raw/retail_inventory/
 data/processed/hm/
 data/features/hm/
-
-# Keep trained model artifacts in GitHub
-models/hm/*.joblib
-models/hm/*.json
-models/hm/*.csv
-
-# Explicitly track the approved research benchmark artifacts
-!models/hm/demand_model.joblib
-!models/hm/evaluation_metrics.json
-!models/hm/feature_importance.csv
+models/hm/
+models/retail_inventory/

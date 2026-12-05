@@ -1,0 +1,1 @@
+Stockline H&M trend models. Install lightgbm, pandas, numpy and pyarrow. Use trend_inference.predict_trends(1), (2), or (4). Forecasts refer to the historical reference week in metadata.json. To update forecasts, rebuild features from new data using the training pipeline. Missing artifacts raise errors, not synthetic predictions. Check held-out metrics before deployment.

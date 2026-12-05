@@ -1,0 +1,32 @@
+{
+  "features": [
+    "PRODUCT_ID",
+    "STORE_ID",
+    "DEPARTMENT",
+    "COMMODITY_DESC",
+    "SUB_COMMODITY_DESC",
+    "mailer",
+    "WEEK_NO",
+    "unit_price",
+    "discount_rate",
+    "display",
+    "lag_1",
+    "lag_4"
+  ],
+  "categorical_features": [
+    "PRODUCT_ID",
+    "STORE_ID",
+    "DEPARTMENT",
+    "COMMODITY_DESC",
+    "SUB_COMMODITY_DESC",
+    "mailer",
+    "display"
+  ],
+  "numerical_features": [
+    "WEEK_NO",
+    "unit_price",
+    "discount_rate",
+    "lag_1",
+    "lag_4"
+  ]
+}

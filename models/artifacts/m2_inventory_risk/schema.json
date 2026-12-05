@@ -1,0 +1,29 @@
+{
+  "features": [
+    "store_id",
+    "product_id",
+    "category",
+    "region",
+    "weather",
+    "seasonality",
+    "inventory_level",
+    "units_sold",
+    "units_ordered",
+    "unit_price",
+    "discount",
+    "promotion",
+    "competitor_price",
+    "demand",
+    "lag_units_sold_1",
+    "lag_demand_1",
+    "epidemic"
+  ],
+  "categorical_features": [
+    "store_id",
+    "product_id",
+    "category",
+    "region",
+    "weather",
+    "seasonality"
+  ]
+}

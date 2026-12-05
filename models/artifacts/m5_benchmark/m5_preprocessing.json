@@ -1,0 +1,24 @@
+{
+  "categorical_columns": [
+    "item_id",
+    "dept_id",
+    "cat_id",
+    "store_id",
+    "state_id",
+    "weekday",
+    "event_name_1"
+  ],
+  "missing_event": "NoEvent",
+  "unknown_category": -1,
+  "lag_days": [
+    1,
+    7,
+    28
+  ],
+  "rolling_mean_days": 28,
+  "feature_dtype": "float32",
+  "inference": "Encode raw categorical strings; supply calendar features and at least 28 preceding daily sales values per series; recursively append predictions for future days.",
+  "training_last_day": "d_1885",
+  "xgboost_version": "3.4.1",
+  "sklearn_version": "1.6.1"
+}

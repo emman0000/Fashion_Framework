@@ -1,0 +1,41 @@
+{
+  "source": "H&M Personalized Fashion Recommendations",
+  "purpose": "research only",
+  "models": [
+    "hm_demand_catboost",
+    "hm_demand_lapse_proxy_catboost",
+    "hm_bpr_recommender"
+  ],
+  "validation_start": "2020-06-22",
+  "top_articles": 30000,
+  "feature_columns": [
+    "demand_current_week",
+    "demand_lag_1",
+    "demand_lag_4",
+    "demand_lag_13",
+    "demand_avg_4w",
+    "demand_avg_13w",
+    "average_price",
+    "article_age_weeks",
+    "week_of_year",
+    "month",
+    "product_type_name",
+    "product_group_name",
+    "department_name",
+    "index_group_name",
+    "colour_group_name",
+    "garment_group_name"
+  ],
+  "categorical_columns": [
+    "product_type_name",
+    "product_group_name",
+    "department_name",
+    "index_group_name",
+    "colour_group_name",
+    "garment_group_name"
+  ],
+  "target": "next-week sales count",
+  "split_column": "target_week_start",
+  "bpr_evaluation": "training loss only; no held-out recommendation evaluation",
+  "note": "User/item mappings contain source-derived identifiers; do not redistribute."
+}
