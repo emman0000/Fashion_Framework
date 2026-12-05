@@ -1,0 +1,5 @@
+WARNING: Connection interrupted while downloading.
+WARNING: Attempting to resume incomplete download (16.3 MB/17.1 MB, attempt 1)
+  WARNING: Failed to write executable - trying to use .deleteme logic
+ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device
+
