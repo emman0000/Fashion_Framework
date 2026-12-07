@@ -31,7 +31,7 @@ def test_customer_chat_exposes_the_trained_recommender():
 
 def test_router_configuration_and_registry_are_valid():
     system, tools = _experience_configuration("stockline")
-    assert "historical research data" in system
+    assert "unified synthetic research data" in system
     assert "recommend_customer_products" in _tool_names(tools)
     assert set(TOOL_REGISTRY) >= {
         "generate_demand_forecast",

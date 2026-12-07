@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 from collections import defaultdict
 from collections.abc import Callable
@@ -21,6 +22,9 @@ from app.tools.agent_tools import (
     generate_demand_forecast,
 )
 from app.tools.customer_tools import recommend_customer_products
+
+
+logger = logging.getLogger("stockline.agent")
 
 
 class LlmConfigurationError(RuntimeError):
@@ -50,9 +54,9 @@ def search_fashion_knowledge(query: str, n_results: int = 5) -> dict[str, Any]:
 _sessions: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
 _MAX_SESSION_MESSAGES = 24
 
-BUSINESS_SYSTEM = """You are Stockline's business operations assistant. A model-backed business-context tool is always called before you answer. Use only its returned products, stores, suppliers, dates, and numbers; never invent an example, metric, product, or stock fact. Explain the two sources accurately: historical fashion catalogue demand predictions and a separate retail inventory dataset with stockout-risk predictions. They have different IDs and cannot be joined. Treat lowercase, upper-case, casual phrasing, abbreviations, minor spelling errors and missing punctuation exactly like normal user language. Be concise: use at most 250 words and no more than five products unless asked otherwise."""
-CUSTOMER_SYSTEM = """You are Stockline's warm fashion assistant. A trained BPR catalogue-recommendation tool is always called before you answer. When naming products, name only products present in that tool result; never invent examples such as generic linen shirts, cotton skirts, or silk dresses. Use the returned name, colour, and description to explain why each item may fit the request. The recommender uses an anonymised historical research profile, not the current user's personal history; say this limitation. The catalogue and prices are historical, and stock, sizes, current offers and availability are unavailable. Treat lowercase, upper-case, casual phrasing, abbreviations, minor spelling errors and missing punctuation exactly like normal user language. Be concise: use at most 200 words and no more than five products."""
-ROUTER_SYSTEM = """You are Stockline's assistant for both fashion customers and retail-business users. For customer product recommendations call recommend_customer_products. For business demand forecasts call generate_demand_forecast or generate_article_demand_forecast; for product priorities call evaluate_and_rank_products; for stock questions call analyse_inventory. Never invent live inventory, supplier, price, margin, or availability information. Explain that prediction and recommendation data is historical research data. Treat lowercase, upper-case, casual phrasing, abbreviations, minor spelling errors and missing punctuation exactly like normal user language; infer intent semantically. Be concise: use at most 250 words."""
+BUSINESS_SYSTEM = """You are Stockline's business operations assistant. A model-backed business-context tool is always called before you answer. Use only its returned products, distribution centres, dates, and numbers; never invent an example, metric, product, or stock fact. The unified TheLook synthetic research dataset uses the same product IDs for catalogue demand and inventory-risk predictions, so you may relate them. Never claim information about live retail operations, suppliers, lead times, purchase orders, or an order quantity. Treat lowercase, upper-case, casual phrasing, abbreviations, minor spelling errors and missing punctuation exactly like normal user language. Be concise: use at most 250 words and no more than five products unless asked otherwise."""
+CUSTOMER_SYSTEM = """You are Stockline's warm fashion assistant. A trained BPR catalogue-recommendation tool is always called before you answer. When naming products, name only products present in that tool result; never invent generic products. Use the returned name, category, brand and description to explain why each item may fit the request. The recommender uses an anonymised synthetic research profile, not the current user's personal history; say this limitation. The catalogue is synthetic research data, and stock, sizes, current offers and availability are unavailable. Treat lowercase, upper-case, casual phrasing, abbreviations, minor spelling errors and missing punctuation exactly like normal user language. Be concise: use at most 200 words and no more than five products."""
+ROUTER_SYSTEM = """You are Stockline's assistant for both fashion customers and retail-business users. For customer product recommendations call recommend_customer_products. For business demand forecasts call generate_demand_forecast or generate_article_demand_forecast; for product priorities call evaluate_and_rank_products; for stock questions call analyse_inventory. Never invent live inventory, supplier, price, margin, availability, lead time, or purchase-order information. Explain that prediction and recommendation data comes from unified synthetic research data. Treat lowercase, upper-case, casual phrasing, abbreviations, minor spelling errors and missing punctuation exactly like normal user language; infer intent semantically. Be concise: use at most 250 words."""
 
 
 def _schema(name: str, description: str, properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
@@ -70,11 +74,11 @@ TOOL_REGISTRY: dict[str, Callable[..., Any]] = {
 }
 
 BUSINESS_TOOLS = [
-    _schema("get_business_context", "Get current model-backed catalogue-demand and separate retail-inventory evidence before answering any business question.", {}),
-    _schema("generate_demand_forecast", "Get the trained LightGBM seven-day demand forecast.", {"horizon_days": {"type": "integer", "enum": [7]}}),
-    _schema("generate_article_demand_forecast", "Get one article's trained LightGBM next-week demand prediction.", {"article_id": {"type": "string"}}, ["article_id"]),
-    _schema("evaluate_and_rank_products", "Rank catalogue articles only by trained next-week demand predictions.", {}),
-    _schema("analyse_inventory", "Explain the real inventory-data boundary; it does not provide fake stock quantities.", {"horizon_days": {"type": "integer", "enum": [7]}}),
+    _schema("get_business_context", "Get unified model-backed catalogue-demand and inventory-risk evidence before answering any business question.", {}),
+    _schema("generate_demand_forecast", "Get the trained LightGBM seven-day product-demand forecast.", {"horizon_days": {"type": "integer", "enum": [7]}}),
+    _schema("generate_article_demand_forecast", "Get one product's trained LightGBM next-week demand prediction.", {"article_id": {"type": "string"}}, ["article_id"]),
+    _schema("evaluate_and_rank_products", "Rank catalogue products only by trained next-week demand predictions.", {}),
+    _schema("analyse_inventory", "Get unified stockout-risk evidence; it does not provide a fabricated order quantity.", {"horizon_days": {"type": "integer", "enum": [7]}}),
     _schema("search_fashion_knowledge", "Search stored editorial fashion evidence.", {"query": {"type": "string"}, "n_results": {"type": "integer", "minimum": 1, "maximum": 10}}, ["query"]),
 ]
 CUSTOMER_TOOLS = [
@@ -99,15 +103,15 @@ def _tool_result(name: str, arguments: str) -> str:
         if not isinstance(parsed, dict):
             raise ValueError("Tool arguments must be a JSON object.")
         result = TOOL_REGISTRY[name](**parsed)
-        # Product ranking is intentionally 5,000 records for the dashboard,
+        # Product ranking is intentionally large for the dashboard,
         # but sending all of it back to the chat model wastes context and can
         # cause provider failures.  The assistant only needs the leading
         # model-ranked articles to answer a conversation.
         if name == "evaluate_and_rank_products" and isinstance(result, list):
             result = {
                 "status": "success",
-                "ranking_method": "trained LightGBM next-week demand prediction",
-                "total_ranked_articles": len(result),
+                "ranking_method": "trained LightGBM next-week product-demand prediction",
+                "total_ranked_products": len(result),
                 "top_ranked_articles": result[:20],
             }
     except (TypeError, ValueError, KeyError, json.JSONDecodeError) as exc:
@@ -145,7 +149,11 @@ async def _groq_chat(
     if response.status_code in {429, 500, 502, 503, 504}:
         raise LlmProviderUnavailableError("The AI provider is temporarily busy. Please try your message again.")
     if response.status_code >= 400:
-        raise RuntimeError(f"The AI provider rejected the request ({response.status_code}).")
+        # Preserve the provider's non-secret validation detail for local
+        # diagnosis; API routes still return a safe generic message.
+        detail = response.text[:800].replace("\n", " ")
+        logger.warning("Groq rejected a chat request (%s): %s", response.status_code, detail)
+        raise RuntimeError(f"The AI provider rejected the request ({response.status_code}): {detail}")
     return response.json()["choices"][0]["message"]
 
 

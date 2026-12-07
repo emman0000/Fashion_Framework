@@ -89,6 +89,46 @@
       "production_approved": false
     },
     {
+      "model_id": "thelook_demand_forecaster",
+      "name": "TheLook unified product-demand forecaster",
+      "framework": "LightGBM",
+      "task": "next-week product demand forecasting",
+      "status": "research_only",
+      "artifact": "models/thelook/demand_model.joblib",
+      "source": "TheLook synthetic ecommerce dataset",
+      "production_approved": false
+    },
+    {
+      "model_id": "thelook_bpr_recommender",
+      "name": "TheLook unified BPR recommender",
+      "framework": "PyTorch",
+      "task": "synthetic customer/product ranking",
+      "status": "research_only",
+      "artifact": "models/thelook/bpr_recommender.pt",
+      "source": "TheLook synthetic ecommerce dataset",
+      "production_approved": false
+    },
+    {
+      "model_id": "thelook_trend_forecasters",
+      "name": "TheLook unified category trend forecasters",
+      "framework": "LightGBM",
+      "task": "1/2/4-week category purchase-share forecasting",
+      "status": "research_only",
+      "artifact": "models/thelook/trend_1w.joblib",
+      "source": "TheLook synthetic ecommerce dataset",
+      "production_approved": false
+    },
+    {
+      "model_id": "thelook_inventory_models",
+      "name": "TheLook unified inventory demand and stockout models",
+      "framework": "LightGBM",
+      "task": "next-week product-centre demand and stockout risk",
+      "status": "research_only",
+      "artifact": "models/thelook/inventory_models.joblib",
+      "source": "TheLook synthetic ecommerce dataset",
+      "production_approved": false
+    },
+    {
       "model_id": "m4_editorial_trend_classifier",
       "name": "M4 editorial trend classifier",
       "framework": "Transformers",

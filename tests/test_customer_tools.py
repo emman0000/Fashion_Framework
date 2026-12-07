@@ -9,7 +9,7 @@ def test_customer_recommendations_use_the_trained_recommender_service():
     model_result = {
         "status": "success",
         "profile_id": "profile-02",
-        "recommendation_model": "trained_customer_article_recommender",
+        "recommendation_model": "trained_bpr_customer_product_recommender",
         "recommendations": [{"product": "Article A"}],
         "limitations": ["Historical profile only."],
     }
@@ -31,7 +31,7 @@ def test_customer_recommendations_use_the_trained_recommender_service():
         limit=4,
         category="Dresses",
     )
-    assert result["recommendation_model"] == "trained_customer_article_recommender"
+    assert result["recommendation_model"] == "trained_bpr_customer_product_recommender"
     assert result["recommendations"] == [{"product": "Article A"}]
     assert result["research_profile"] == "profile-02"
 

@@ -47,7 +47,10 @@ app/data/chroma/
 # H&M dataset and generated artifacts
 data/raw/hm/
 data/raw/retail_inventory/
+data/raw/thelook/
 data/processed/hm/
+data/processed/thelook/
 data/features/hm/
 models/hm/
 models/retail_inventory/
+models/thelook/

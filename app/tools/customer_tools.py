@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from app.services.fashion_data_service import get_recommendations, get_research_profiles
+from app.services.thelook_data_service import get_recommendations, get_research_profiles
 
 
 def recommend_customer_products(
@@ -12,9 +12,9 @@ def recommend_customer_products(
     limit: int = 5,
     research_profile: str = "profile-01",
 ) -> dict:
-    """Rank catalogue articles with the trained customer/article recommender.
+    """Rank catalogue products with the trained customer/product recommender.
 
-    The trained model represents anonymised historical shopper profiles. It
+    The trained model represents anonymised synthetic shopper profiles. It
     must not be represented as personalisation for a newly created app user.
     """
 
@@ -32,7 +32,7 @@ def recommend_customer_products(
     )
     return {
         "status": result["status"],
-        "dataset_type": "historical_fashion_research",
+        "dataset_type": "unified_synthetic_ecommerce_research",
         "filters": {
             "preferences": preferences,
             "category": category,
@@ -43,6 +43,6 @@ def recommend_customer_products(
         "recommendation_count": len(result["recommendations"]),
         "recommendations": result["recommendations"],
         "limitations": result["limitations"] + [
-            "Stated preferences and budget are conversation context; the current trained recommender ranks historical-profile interactions and can only apply a supplied category filter.",
+            "Stated preferences and budget are conversation context; the current trained recommender ranks synthetic-profile interactions and can only apply a supplied category filter.",
         ],
     }

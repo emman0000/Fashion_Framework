@@ -1,331 +1,237 @@
 # Stockline
 
-## AI and Agentic Retail Intelligence Platform
+## Unified AI and agentic retail intelligence platform
 
-Stockline is a full-stack AI engineering project for fashion and retail decision support. It combines trained machine-learning models, historical product data, inventory data, and a tool-using LLM assistant into two experiences:
+Stockline is a full-stack AI engineering project for fashion-retail research.
+It combines trained machine-learning models with a tool-using Groq Qwen agent.
+The current product is built on **one connected dataset**, TheLook, so the
+catalogue, customer behaviour, demand history, inventory units and distribution
+centres use the same product IDs.
 
-- **Customer Studio** helps a shopper explore real historical catalogue items and receive model-ranked recommendations.
-- **Business Studio** helps an operator inspect predicted demand, product priorities, and model-ranked stockout risk.
+> TheLook is synthetic research data. Stockline demonstrates a real ML and
+> agentic workflow, but it is not a live retailer system.
 
-The project deliberately distinguishes between **model output**, **raw historical facts**, and **information that the data does not provide**. It does not invent stock, suppliers, order quantities, margins, or live availability.
+## What the product does
 
----
-
-## 1. Problem We Solve
-
-Retail teams need answers to questions such as:
-
-- Which products are likely to have higher demand next week?
-- Which items should a business analyse first?
-- Which store-product records have high stockout risk?
-- What products can be recommended to a fashion customer?
-
-A normal dashboard often uses static mock values. Stockline instead uses trained models and backend APIs to generate its visible predictions.
-
----
-
-## 2. Product Overview
-
-```text
-                     ┌─────────────────────┐
-                     │    React / Vite UI  │
-                     └──────────┬──────────┘
-                                │
-                     ┌──────────▼──────────┐
-                     │   FastAPI Backend   │
-                     └───────┬──────┬──────┘
-                             │      │
-             ┌───────────────▼─┐  ┌─▼────────────────┐
-             │ Trained ML      │  │ Groq Qwen LLM    │
-             │ model services  │  │ with local tools │
-             └───────┬─────────┘  └────────┬─────────┘
-                     │                     │
-        ┌────────────▼────────────┐   ┌────▼──────────────────┐
-        │ Historical fashion data │   │ Grounded chat answers │
-        │ + retail stock data     │   │ from approved tools   │
-        └─────────────────────────┘   └───────────────────────┘
-```
-
-### Main technologies
-
-| Layer | Technology |
-|---|---|
-| Frontend | React, Vite, Framer Motion, Lucide |
-| Backend | FastAPI, Pydantic, Uvicorn |
-| ML | LightGBM, PyTorch BPR recommender, pandas, scikit-learn |
-| Data processing | DuckDB, PyArrow |
-| LLM | Groq OpenAI-compatible API using `qwen/qwen3.8-27b` |
-| Persistence | Local model artifacts and bounded in-memory chat sessions |
-
----
-
-## 3. User Experiences
-
-### Customer Studio
-
-| Tab | What it does | Source of truth |
+| Area | User experience | Model-backed result |
 |---|---|---|
-| Your Stylist | Answers styling questions and gives real catalogue recommendations. | Groq Qwen + trained BPR recommender |
-| Collection | Shows historical catalogue articles and model-ranked research-profile recommendations. | Catalogue data + BPR |
-| Discover | Shows 1-, 2-, or 4-week historical trend forecasts. | Trained LightGBM trend models |
+| Business Studio → Overview | Management summary | Product demand forecasts and top products |
+| Business Studio → Product Intelligence | Product ranking and catalogue search | Runtime LightGBM demand predictions |
+| Business Studio → Demand Planning | Demand plus stockout-risk view | Product-centre demand and stockout-risk predictions |
+| Business Studio → Business Agent | Ask operational questions | Qwen explains mandatory local model-tool results |
+| Customer Studio → Collection | Browse products and recommendations | BPR-ranked products for a synthetic research profile |
+| Customer Studio → Discover | Compare 1/2/4-week category movement | LightGBM purchase-share predictions |
+| Customer Studio → Your Stylist | Ask style questions | Qwen explains BPR recommendations from the catalogue |
 
-The customer assistant is grounded: before it names products, the backend retrieves trained recommender results. It is instructed not to invent product names.
+## Architecture
 
-### Business Studio
+```text
+React / Vite frontend
+        │
+        ▼
+FastAPI routes ──► unified TheLook serving service ──► trained artifacts
+        │                         │
+        │                         ├─ LightGBM demand model
+        │                         ├─ PyTorch BPR recommender
+        │                         ├─ LightGBM trends: 1, 2, 4 weeks
+        │                         └─ LightGBM inventory demand + stockout risk
+        │
+        └──────────────► Groq Qwen agent ──► approved local tools only
+```
 
-| Tab | What it does | Source of truth |
+The frontend does not calculate forecasts or recommendation scores. It calls
+FastAPI endpoints. The backend reads point-in-time feature snapshots and calls
+the trained artifacts at request time.
+
+## The unified dataset
+
+TheLook files are downloaded to `data/raw/thelook/` (ignored by Git):
+
+```text
+products.csv              29,120 products
+order_items.csv           order/product/customer transactions
+inventory_items.csv       inventory-unit creation and sale timestamps
+events.csv                product views, carts and purchases
+distribution_centers.csv  inventory locations
+users.csv                 synthetic customer profiles
+```
+
+The shared `product_id` joins these records. This fixes the old prototype
+boundary where catalogue demand and inventory risk came from unrelated
+datasets with incompatible product IDs.
+
+## Active trained models
+
+| Artifact | Task | Used by |
 |---|---|---|
-| Overview | Summarises forecasted article demand and leading products. | LightGBM article-demand model |
-| Product Intelligence | Ranks catalogue articles by predicted next-week demand. | LightGBM article-demand model |
-| Demand Planning | Shows historical catalogue demand forecasts and a separate stockout-risk research panel. | Demand model + retail inventory models |
-| Business Agent | Answers business questions from a mandatory model-backed business context. | Groq Qwen + local data tools |
+| `models/thelook/demand_model.joblib` | Next-7-day product demand | Overview, Product Intelligence, Demand Planning, Business Agent |
+| `models/thelook/bpr_recommender.pt` | Product ranking for synthetic research profiles | Collection, Stylist |
+| `models/thelook/trend_1w.joblib` | 1-week category purchase-share forecast | Discover |
+| `models/thelook/trend_2w.joblib` | 2-week category purchase-share forecast | Discover |
+| `models/thelook/trend_4w.joblib` | 4-week category purchase-share forecast | Discover |
+| `models/thelook/inventory_models.joblib` — regressor | Next-7-day product-centre demand | Demand Planning, Business Agent |
+| `models/thelook/inventory_models.joblib` — classifier | End-of-next-week stockout risk | Demand Planning, Business Agent |
 
----
+All model outputs visible in the main product routes are generated by these
+artifacts. Old H&M, M5 and standalone retail artifacts remain locally as
+**legacy research artifacts**; they are not used by the dashboard, catalogue,
+inventory, trends, recommendations, or chat tools.
 
-## 4. Data Sources
+### Latest reproducible evaluation
 
-Stockline uses two separate datasets. They must not be falsely joined because their product IDs belong to different retailers.
+Run the training script to regenerate the values below from local TheLook CSVs.
 
-### A. Historical fashion dataset
-
-Files:
-
-```text
-articles.csv
-customers.csv
-transactions_train.csv
-```
-
-It provides article metadata, customer metadata, and purchase history from September 2018 to September 2020.
-
-It powers:
-
-- fashion product demand forecasting;
-- catalogue search;
-- customer recommendations;
-- trend forecasting.
-
-It does **not** contain warehouse stock, store stock, supplier delivery dates, or purchase orders.
-
-### B. Retail Transactions and Stocks dataset
-
-Files:
-
-```text
-retail_sales_ml_apl.csv
-retail_inventory_ml_apl.csv
-```
-
-It contains 2,326 products across 40 stores, with matching sales and stock records from June 2025 to April 2026.
-
-It provides:
-
-- product/store sales;
-- quantity on hand;
-- supplier;
-- cost and selling price;
-- returns;
-- product hierarchy.
-
-It powers the separate stockout-risk panel in Demand Planning.
-
-It does **not** contain purchase-order quantities or supplier lead times, so Stockline does not claim to generate an exact purchase order.
-
----
-
-## 5. Active Trained Models
-
-| Model | Task | Inputs | Output used in product |
-|---|---|---|---|
-| Article-demand LightGBM | Forecast next-week article demand | Historical weekly sales and article attributes | Dashboard, Product Intelligence, Demand Planning |
-| BPR recommender | Rank articles for a historical research profile | Customer/article interaction embeddings | Collection and Customer Stylist |
-| Trend LightGBM: 1 week | Predict future purchase-share movement | Product, colour, garment and lagged trend signals | Discover |
-| Trend LightGBM: 2 weeks | Same task at 2-week horizon | Same feature family | Discover |
-| Trend LightGBM: 4 weeks | Same task at 4-week horizon | Same feature family | Discover |
-| Retail demand LightGBM | Predict store-product demand for next 7 days | Stock snapshot, product/store fields, past sales | Replenishment panel |
-| Retail stockout-risk LightGBM | Predict stockout condition within next 7 days | Stock snapshot, product/store fields, past sales | Replenishment panel |
-
-### Retail inventory model evaluation
-
-The retail models were evaluated using a temporal holdout: training uses earlier snapshots and testing uses later snapshots.
-
-| Metric | Result |
+| Model | Temporal holdout result |
 |---|---:|
-| Training rows | 247,925 |
-| Later-date test rows | 36,830 |
-| 7-day demand MAE | 0.566 units |
-| 7-day demand RMSE | 0.790 units |
-| Stockout-risk ROC-AUC | 0.960 |
+| Product demand LightGBM | MAE 0.0563; persistence MAE 0.9812 |
+| Trend LightGBM, 1 week | purchase-share MAE 0.00472 |
+| Trend LightGBM, 2 weeks | purchase-share MAE 0.00468 |
+| Trend LightGBM, 4 weeks | purchase-share MAE 0.00461 |
+| Inventory demand LightGBM | MAE 0.0182 |
+| Inventory stockout classifier | AUC 1.000* |
 
-### Trend-model evaluation note
+`*` Stockout events are extremely rare in this synthetic test data, so the AUC
+must be interpreted cautiously. The BPR artifact is trained and served, but
+the synthetic behavioural data has weak repeat-preference signal; it should be
+presented as a research demonstrator, not a quality claim about personalisation.
 
-The trend models are integrated and run real LightGBM inference. However, their held-out WAPE did not beat the persistence baseline. The UI therefore labels them as **historical research signals**, not a standalone live decision system.
+## Training from scratch
 
----
+### 1. Download TheLook to `D:` project storage
 
-## 6. End-to-End Workflows
+The project already expects the extracted CSV files at `data/raw/thelook/`.
+With a Kaggle credential in `C:\Users\HUAWEI\Downloads\kaggle.json`:
 
-### Business demand question
-
-```text
-Business user asks a question
-        ↓
-Backend forces retrieval of business context
-        ↓
-LightGBM demand forecast + retail stockout-risk results
-        ↓
-Qwen explains only returned products, stores, and values
+```powershell
+$env:KAGGLE_CONFIG_DIR = "C:\Users\HUAWEI\Downloads"
+.\.venv\Scripts\python.exe -m kaggle datasets download `
+  mustafakeser4/looker-ecommerce-bigquery-dataset `
+  -p data\raw\thelook --unzip
 ```
 
-### Customer recommendation question
+### 2. Train all models supported by this dataset
 
-```text
-Customer asks for clothing advice
-        ↓
-Backend forces BPR recommender retrieval
-        ↓
-Real historical catalogue products are returned
-        ↓
-Qwen explains those products in natural language
+```powershell
+.\.venv\Scripts\python.exe scripts\train_thelook_models.py
 ```
 
-### Catalogue search
+It writes these ignored local runtime assets:
 
 ```text
-User types: "jadd skiny denim"
-        ↓
-Case-insensitive search + typo-tolerant vocabulary matching
-        ↓
-Real catalogue records are ranked
-        ↓
-Jade Skinny Denim products are displayed
+models/thelook/
+data/processed/thelook/
 ```
 
-Search ranking is derived from real catalogue text; it does not return a hardcoded product list.
+No API key is used for training. The script is deterministic (`random_state=42`).
 
----
+## What is deliberately not claimed
 
-## 7. API Surface
+| Statement | Supported? | Reason |
+|---|---|---|
+| “This product has high predicted demand next week.” | Yes | Trained LightGBM demand prediction |
+| “This product-centre snapshot has stockout risk.” | Yes, with caution | Trained classifier over inventory-unit history |
+| “Demand and inventory refer to the same product.” | Yes | Shared TheLook product IDs |
+| “Order exactly 40 units from supplier X.” | No | No supplier, lead-time, or purchase-order labels |
+| “This is the live stock of a retailer.” | No | The dataset is synthetic and historical |
+| “These recommendations know the current user.” | No | BPR uses anonymised synthetic research profiles |
+| “The system has a trained Fashionpedia vision model.” | No | TheLook has no image labels; that requires Fashionpedia separately |
+
+## Agent workflow
+
+### Business question
+
+```text
+Question: “Which products have high demand and stockout risk?”
+        ↓
+Business Agent must call get_business_context
+        ↓
+Demand model + inventory demand/risk model score unified product data
+        ↓
+Qwen explains only the returned products, locations and values
+```
+
+### Customer question
+
+```text
+Question: “what should i wear this seuhsummer”
+        ↓
+Stylist must call recommend_customer_products
+        ↓
+PyTorch BPR ranks real TheLook catalogue products for a research profile
+        ↓
+Qwen explains returned products and the profile limitation
+```
+
+The search route is also case-insensitive and typo-tolerant. For example,
+`calvin klien` can retrieve catalogue records for Calvin Klein.
+
+## API surface
 
 | Endpoint | Purpose |
 |---|---|
 | `GET /api/status` | Backend and chat capability status |
-| `GET /api/dashboard` | Model-backed business summary |
-| `GET /api/products` | LightGBM-ranked products |
-| `GET /api/inventory` | Historical catalogue demand-planning data |
-| `GET /api/replenishment` | Retail demand and stockout-risk model outputs |
-| `GET /api/trends?horizon_weeks=1` | Trained trend forecast, with 1/2/4-week options |
+| `GET /api/dashboard` | Unified demand dashboard |
+| `GET /api/products` | Model-ranked catalogue products |
+| `GET /api/catalogue/search?q=...` | Case-insensitive, typo-tolerant catalogue search |
+| `GET /api/inventory` | Unified demand-planning summary |
+| `GET /api/replenishment` | Unified product-centre inventory predictions |
+| `GET /api/trends?horizon_weeks=1` | Trend forecast, supporting 1/2/4 weeks |
 | `GET /api/collection` | Catalogue plus BPR recommendations |
-| `GET /api/catalogue/search?q=...` | Case-insensitive, typo-tolerant real catalogue search |
-| `POST /api/chat/customer` | Grounded customer assistant |
-| `POST /api/chat/business` | Grounded business assistant |
+| `POST /api/chat/customer` | Grounded stylist chat |
+| `POST /api/chat/business` | Grounded business chat |
 
----
-
-## 8. Honest Data Boundaries
-
-This is an important presentation point.
-
-| Claim | Is it valid? | Why |
-|---|---|---|
-| “This article has high predicted next-week demand.” | Yes | LightGBM demand prediction |
-| “This retail store-product has high stockout risk.” | Yes | Retail stockout-risk model |
-| “This exact historical-fashion article is out of stock.” | No | Fashion data has no stock field |
-| “Order exactly 40 units from supplier X.” | No | No purchase-order or lead-time labels |
-| “These are personal recommendations for the current user.” | No | BPR uses anonymised historical research profiles |
-| “Current price, size, and availability are known.” | No | Catalogue is historical research data |
-
-This boundary is a design strength: the system reports what its data can support instead of generating believable but false business claims.
-
----
-
-## 9. Running the Project
+## Run the full project
 
 ### Prerequisites
 
-- Python 3.11+ recommended
+- Python 3.11+ (the supplied environment is already configured)
 - Node.js 20+
-- A Groq API key for live chat
-- Trained artifacts and data files in their documented local folders
+- TheLook data plus artifacts trained as above
+- A Groq key only for live chat
 
-### Environment configuration
-
-Create a local `.env` file. It is ignored by Git.
+Create `.env` in the project root:
 
 ```env
-GROQ_API_KEY=your_groq_key_here
+GROQ_API_KEY=your_key_here
 GROQ_API_BASE_URL=https://api.groq.com/openai/v1
 STOCKLINE_MODEL=qwen/qwen3.8-27b
 STOCKLINE_MODEL_TIMEOUT_SECONDS=45
 ```
 
-### Start backend
+Start the backend in one PowerShell terminal:
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-### Start frontend
+Start the frontend in a second terminal:
 
 ```powershell
 npm --prefix frontend run dev
 ```
 
-Open the Vite URL shown in the terminal, normally `http://localhost:5173`.
+Open the Vite address, normally `http://localhost:5173`.
 
----
-
-## 10. Verification Commands
+## Verification
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests\test_api_integration.py tests\test_agent_architecture.py -q
+.\.venv\Scripts\python.exe -m pytest -q
 npm --prefix frontend run lint
 npm --prefix frontend run build
 ```
 
-Useful live checks:
+Useful live API checks:
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/api/dashboard
-Invoke-RestMethod "http://127.0.0.1:8000/api/catalogue/search?q=jadd%20skiny%20denim"
+Invoke-RestMethod "http://127.0.0.1:8000/api/catalogue/search?q=calvin%20klien"
 Invoke-RestMethod http://127.0.0.1:8000/api/replenishment
 ```
 
----
+## Class presentation summary
 
-## 11. Suggested Class Presentation Demo
-
-1. Open **Business Studio → Overview** and explain that the demand numbers are LightGBM predictions.
-2. Open **Product Intelligence** and show that articles are ranked by predicted next-week units.
-3. Open **Demand Planning** and explain the two separate data sources:
-   - historical fashion demand;
-   - retail stockout-risk research.
-4. Open **Customer Studio → Discover** and switch between 1, 2, and 4-week trend forecasts.
-5. Open **Collection**, search `jadd skiny denim`, and show typo-tolerant matching.
-6. Ask the Stylist: `what should i wear this seuhsummer`.
-7. Ask the Business Agent: `which products have the greatest demand and which stores have stockout risk?`
-8. Finish by explaining the data limitations and why Stockline does not invent unavailable information.
-
----
-
-## 12. Project Structure
-
-```text
-app/
-  api/                  FastAPI endpoints
-  services/             Model-serving and intelligence services
-  tools/                Approved local tools used by chat
-  data_pipeline/        Historical fashion feature/inference pipeline
-  trend_intelligence/   Trend evidence components
-frontend/               React/Vite application
-models/                 Trained model artifacts
-data/raw/               Local source datasets (ignored by Git)
-scripts/                Training scripts
-tests/                  API and architecture tests
-```
-
----
-
-## Team Presentation Summary
-
-> Stockline is not just a chatbot or static dashboard. It is a full-stack retail intelligence system where trained models generate demand, recommendation, trend, and stockout-risk outputs; the LLM explains only approved data-tool results; and the interface clearly marks what cannot be claimed from the available data.
+> Stockline is a full-stack agentic retail research platform. Its visible
+> forecasts, recommendations, trends and inventory-risk results are produced by
+> trained models from one connected synthetic dataset. The LLM does not make up
+> business facts: it retrieves local model evidence first and explains those
+> results in natural language.

@@ -17,7 +17,7 @@ def test_dashboard_product_inventory_and_collection_interfaces_align():
         inventory = client.get("/api/inventory?horizon_days=7")
         collection = client.get("/api/collection")
         trends = client.get("/api/trends")
-        catalogue_search = client.get("/api/catalogue/search?q=jadd%20skiny%20denim")
+        catalogue_search = client.get("/api/catalogue/search?q=calvin%20klien")
 
     assert health.status_code == 200
     assert health.json()["status"] == "healthy"
@@ -54,12 +54,12 @@ def test_dashboard_product_inventory_and_collection_interfaces_align():
     assert all("predicted_next_week_units" in product for product in rankings)
     assert (
         collection_payload["personalised_recommendations"]["recommendation_model"]
-        == "trained_customer_article_recommender"
+        == "trained_bpr_customer_product_recommender"
     )
     assert collection_payload["personalised_recommendations"]["recommendations"]
     search_payload = catalogue_search.json()["payload"]
     assert search_payload["results"]
-    assert "Jade" in search_payload["results"][0]["product"]
+    assert "Calvin" in search_payload["results"][0]["product"]
 
 
 def test_chat_reports_missing_credential_without_attempting_a_model_call(monkeypatch):

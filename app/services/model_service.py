@@ -143,6 +143,24 @@ def model_schema(model_id: str) -> dict[str, Any]:
     """Return the exact request contract for a model without predicting."""
 
     definition = _definition(model_id)
+    if model_id in {
+        "thelook_demand_forecaster",
+        "thelook_bpr_recommender",
+        "thelook_trend_forecasters",
+        "thelook_inventory_models",
+    }:
+        routes = {
+            "thelook_demand_forecaster": ["GET /api/dashboard", "GET /api/products", "GET /api/inventory"],
+            "thelook_bpr_recommender": ["GET /api/collection", "POST /api/chat/customer"],
+            "thelook_trend_forecasters": ["GET /api/trends?horizon_weeks=1|2|4"],
+            "thelook_inventory_models": ["GET /api/replenishment", "POST /api/chat/business"],
+        }
+        return {
+            "model_id": model_id,
+            "input_type": "server_managed_point_in_time_features",
+            "message": "This model is served through its product route so feature timestamps and catalogue joins remain consistent.",
+            "serving_routes": routes[model_id],
+        }
     if model_id == "hm_bpr_recommender":
         return {
             "model_id": model_id,

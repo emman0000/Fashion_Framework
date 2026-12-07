@@ -17,7 +17,7 @@ from app.services.intelligence_service import (
     get_product_intelligence,
     get_trend_intelligence,
 )
-from app.services.fashion_data_service import search_catalogue
+from app.services.thelook_data_service import search_catalogue
 from app.services.model_service import (
     ModelInputError,
     ModelNotFoundError,
@@ -171,7 +171,7 @@ async def catalogue_search(
     q: str = Query(min_length=2, max_length=200),
     limit: int = Query(default=20, ge=1, le=50),
 ) -> IntelligenceResponse:
-    """Search real historical catalogue records with typo tolerance."""
+    """Search unified catalogue records with typo tolerance."""
 
     try:
         return _intelligence_response(search_catalogue(q, limit))
@@ -205,7 +205,7 @@ async def trend_intelligence(
 
 @router.get("/replenishment", response_model=IntelligenceResponse)
 async def replenishment_intelligence() -> IntelligenceResponse:
-    """Return trained retail-inventory model outputs without false catalogue alignment."""
+    """Return trained inventory outputs sharing the catalogue product IDs."""
 
     try:
         return _intelligence_response(get_replenishment_intelligence())
