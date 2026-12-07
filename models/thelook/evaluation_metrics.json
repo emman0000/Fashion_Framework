@@ -1,0 +1,55 @@
+{
+  "dataset": "TheLook synthetic ecommerce dataset",
+  "source_rows": {
+    "products": 29120,
+    "transacted_order_items": 115410,
+    "inventory_items": 490705
+  },
+  "demand": {
+    "training_rows": 55026,
+    "test_rows": 58732,
+    "temporal_test_start": "2023-01-16",
+    "mae": 0.05633486374531467,
+    "rmse": 0.21030033423348615,
+    "persistence_mae": 0.9812368044677519
+  },
+  "recommender": {
+    "training_interactions": 60849,
+    "held_out_interactions": 15195,
+    "users": 15195,
+    "products": 26898,
+    "recall_at_10": 0.0,
+    "interaction_sources": [
+      "completed orders",
+      "product views",
+      "cart events",
+      "purchase events"
+    ]
+  },
+  "trends": {
+    "1": {
+      "mae": 0.004721978403409413,
+      "test_rows": 1352
+    },
+    "2": {
+      "mae": 0.004675885683659328,
+      "test_rows": 1326
+    },
+    "4": {
+      "mae": 0.00461472632365225,
+      "test_rows": 1274
+    }
+  },
+  "inventory": {
+    "training_rows": 376464,
+    "test_rows": 236441,
+    "temporal_test_start": "2023-01-02",
+    "demand_mae": 0.018204510184967777,
+    "stockout_auc": 0.9999666729219029,
+    "positive_rate": 0.00013956970237818315
+  },
+  "limitations": [
+    "TheLook is synthetic research data, not live retailer data.",
+    "It has inventory units and distribution centres but no supplier purchase orders or lead-time labels, so it cannot truthfully output an order quantity."
+  ]
+}
