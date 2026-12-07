@@ -7,7 +7,6 @@ from google.genai import types
 
 TRANSCRIPTION_MODEL = "gemini-3.5-transcribe"
 TTS_MODEL = "gemini-3.8-flash-tts"
-DEFAULT_VOICE = "Kore"
 
 
 @lru_cache(maxsize=1)
@@ -54,17 +53,24 @@ def synthesize_speech(text: str, experience: str) -> dict:
 
     if not text.strip():
         raise ValueError("Cannot generate speech from empty text.")
+        if experience == "customer":
+            voice_name = "Kore"
+        speaking_style = (
+            "Speak in polished British English. "
+            "Use a confident, intelligent, charismatic female voice. "
+            "Sound warm, expressive, perceptive and fashion-conscious. "
+            "Speak naturally, with an engaging editorial rhythm."
+        )
 
-    if experience == "customer":
-        speaking_style = (
-            "Warm, expressive, perceptive, creative and editorial. "
-            "Speak naturally, with an engaging conversational rhythm."
-        )
     elif experience == "business":
+        voice_name = "Algenib"
         speaking_style = (
-            "Composed, authoritative, precise and strategic. "
-            "Speak with calm confidence and executive clarity."
+            "Speak in polished British English. "
+            "Use a deep, composed, authoritative male voice. "
+            "Sound sophisticated, measured and commercially astute. "
+            "Speak with executive gravitas, calm confidence and precision."
         )
+
     else:
         raise ValueError(
             "Experience must be customer or business."
@@ -88,7 +94,7 @@ def synthesize_speech(text: str, experience: str) -> dict:
         response_format={"type": "audio"},
         generation_config={
             "speech_config": [{
-                "voice": DEFAULT_VOICE,
+                "voice": voice_name,
             }]
         },
     )

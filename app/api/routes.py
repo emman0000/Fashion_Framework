@@ -3,6 +3,7 @@ from fastapi import APIRouter, HTTPException, File, Form, UploadFile
 from app.services.voice_service import (
     transcribe_audio,
     synthesize_speech,
+
 )
 from pydantic import BaseModel, Field
 
@@ -137,6 +138,7 @@ async def voice_turn(
     session_id: str | None = Form(None),
 ):
     """Transcribe speech, run the appropriate agent and generate audio."""
+    print(f"VOICE DEBUG: experience={experience!r}")
 
     if experience not in ("customer", "business"):
         raise HTTPException(
@@ -188,6 +190,7 @@ async def voice_turn(
             audio_data,
             mime_type,
         )
+        print("VOICE DEBUG: Transcription successful")
 
         agent_result = await send_message(
             experience=experience,
@@ -197,11 +200,12 @@ async def voice_turn(
         )
 
         speech = await run_in_threadpool(
+            print("VOICE DEBUG: Starting speech generation")
             synthesize_speech,
             agent_result["response"],
             experience,
         )
-
+        print("VOICE DEBUG: Agent response successful")
         return {
             "experience": experience,
             "session_id": agent_result["session_id"],

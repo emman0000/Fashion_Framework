@@ -21,13 +21,29 @@ const products = [
 ];
 
 function Avatar({ type = "stylist", size = "large", active = false }) {
+  const image =
+    type === "stylist" ? "/agents/Anna.png" : "/agents/Ralph.png";
+
+  const label =
+    type === "stylist"
+      ? "Anna, Stockline stylist"
+      : "Ralph, Stockline business operator";
+
   return (
-    <div className={`avatar avatar-${type} avatar-${size} ${active ? "avatar-active" : ""}`}>
+    <div
+      className={`avatar avatar-${type} avatar-${size} ${
+        active ? "avatar-active" : ""
+      }`}
+    >
       <div className="avatar-orbit orbit-one" />
       <div className="avatar-orbit orbit-two" />
-      <div className="avatar-core">
-        <span>{type === "stylist" ? "✦" : "◈"}</span>
-      </div>
+
+      <img
+        className="avatar-character"
+        src={image}
+        alt={label}
+      />
+
       <div className="avatar-spark spark-one">✧</div>
       <div className="avatar-spark spark-two">·</div>
     </div>
@@ -622,7 +638,7 @@ function ChatPage({ workspace }) {
       <div className="chat-main">
 
         <div className="chat-welcome">
-          <Avatar type={type} size="medium" active />
+          <Avatar type={type} size="hero" active />
           <div className="eyebrow">
             <span className="live-dot" />
             YOUR AI {isCustomer ? "STYLIST" : "OPERATIONS PARTNER"}

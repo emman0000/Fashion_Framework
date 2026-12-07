@@ -518,3 +518,80 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outl
     transition: none !important;
   }
 }
+/* STOCKLINE — illustrated agent characters */
+
+.avatar {
+  position: relative;
+  overflow: visible;
+}
+
+.avatar-character {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.35));
+  transform-origin: 50% 80%;
+  animation: avatarCharacterFloat 4.5s ease-in-out infinite;
+}
+
+.avatar-operator .avatar-character {
+  animation-duration: 5.2s;
+}
+
+.avatar-small .avatar-character {
+  animation: none;
+}
+
+.avatar-small .avatar-spark {
+  display: none;
+}
+
+.avatar-orbit {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.avatar-spark {
+  z-index: 4;
+  pointer-events: none;
+}
+
+@keyframes avatarCharacterFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-character {
+    animation: none;
+  }
+}
+/* Larger illustrated agent portrait */
+.chat-page .avatar-medium {
+  width: 210px;
+  height: 210px;
+}
+
+.chat-page .avatar-medium .avatar-character {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.avatar-hero {
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 20px;
+}
+
+.avatar-hero .avatar-character {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
