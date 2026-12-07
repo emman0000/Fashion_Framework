@@ -382,3 +382,139 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outl
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   STOCKLINE VOICE EXPERIENCE
+========================================= */
+
+.chat-composer .voice-button {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c8f16945;
+  border-radius: 6px;
+  background: #c8f16912;
+  color: var(--lime);
+  cursor: pointer;
+  touch-action: none;
+  transition: all 0.2s ease;
+}
+
+.chat-composer .voice-button:hover {
+  background: #c8f16925;
+  border-color: var(--lime);
+}
+
+.chat-composer .voice-button.listening {
+  background: var(--lime);
+  color: #151a10;
+  border-color: var(--lime);
+  box-shadow: 0 0 0 5px #c8f16920, 0 0 25px #c8f16955;
+  animation: voice-pulse 1.2s infinite;
+}
+
+.chat-composer .voice-button.thinking {
+  opacity: 0.5;
+}
+
+.chat-composer .voice-button.speaking {
+  background: #b99af622;
+  color: var(--purple);
+  border-color: var(--purple);
+}
+.chat-composer .voice-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.voice-status {
+  min-height: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 9px;
+  color: #777f72;
+  font: 8px var(--mono);
+  letter-spacing: 1px;
+}
+
+.voice-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #777f72;
+}
+
+.voice-status.listening {
+  color: var(--lime);
+}
+
+.voice-status.listening .voice-status-dot {
+  background: var(--lime);
+  animation: voice-pulse 1s infinite;
+}
+
+.voice-status.thinking {
+  color: var(--purple);
+}
+
+.voice-status.thinking .voice-status-dot {
+  background: var(--purple);
+  animation: voice-pulse 0.8s infinite;
+}
+
+.voice-status.speaking {
+  color: var(--orange);
+}
+
+.voice-status.speaking .voice-status-dot {
+  background: var(--orange);
+  animation: voice-pulse 0.6s infinite;
+}
+
+.voice-error {
+  color: #ffac78;
+  font-size: 10px;
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.voice-audio-player {
+  width: 100%;
+  height: 36px;
+  margin-top: 10px;
+  accent-color: var(--lime);
+}
+
+@keyframes voice-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.65;
+  }
+}
+
+@media (max-width: 760px) {
+  .chat-composer .voice-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .voice-status {
+    margin-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-composer .voice-button,
+  .voice-status-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+}

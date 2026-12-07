@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity, ArrowDownRight, ArrowUpRight, ArrowUp,
@@ -7,7 +7,7 @@ import {
   Check, ChevronDown, CircleHelp, Command, Compass,
   LayoutDashboard, Menu, MessageCircle, Package,
   Search, Send, Settings2, ShoppingBag, Sparkles,
-  TrendingUp, Users, WandSparkles, X
+  TrendingUp, Users, WandSparkles, X , Mic
 } from "lucide-react";
 import "./App.css";
 
@@ -343,73 +343,433 @@ function ProductPage() {
   );
 }
 
+
 function ChatPage({ workspace }) {
   const isCustomer = workspace === "customer";
   const type = isCustomer ? "stylist" : "operator";
   const name = isCustomer ? "The Stylist" : "The Operator";
+
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [sessionId, setSessionId] = useState(null);
 
+  const [voiceState, setVoiceState] = useState("idle");
+  const [voiceError, setVoiceError] = useState("");
+  const [audioUrl, setAudioUrl] = useState(null);
+
+  const recorderRef = useRef(null);
+  const streamRef = useRef(null);
+  const audioRef = useRef(null);
+  const pressActiveRef = useRef(false);
+
   async function send(text = input) {
     const value = text.trim();
     if (!value || loading) return;
+
     setMessages(prev => [...prev, { role: "user", text: value }]);
     setInput("");
     setLoading(true);
+
     try {
       const response = await fetch(`${API}/api/chat/${workspace}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_id: "stockline_demo_user", message: value, session_id: sessionId })
+        body: JSON.stringify({
+          user_id: "stockline_demo_user",
+          message: value,
+          session_id: sessionId
+        })
       });
+
       const data = await response.json();
-      if (!response.ok) throw new Error(data.detail || "The assistant could not respond.");
+      if (!response.ok) {
+        throw new Error(data.detail || "The assistant could not respond.");
+      }
+
       setSessionId(data.session_id);
-      setMessages(prev => [...prev, { role: "assistant", text: data.response }]);
+      setMessages(prev => [
+        ...prev,
+        { role: "assistant", text: data.response }
+      ]);
     } catch (error) {
-      setMessages(prev => [...prev, { role: "assistant", text: `I couldn't connect just now: ${error.message}. Please check that the Stockline backend is running.` }]);
+      setMessages(prev => [
+        ...prev,
+        {
+          role: "assistant",
+          text: `I couldn't connect just now: ${error.message}. Please check that the Stockline backend is running.`
+        }
+      ]);
     } finally {
       setLoading(false);
     }
   }
 
+  async function sendVoice(blob, mimeType) {
+    setVoiceState("thinking");
+    setVoiceError("");
+    setLoading(true);
+
+    try {
+      const formData = new FormData();
+
+      const extension = mimeType.includes("mp4")
+        ? "mp4"
+        : mimeType.includes("ogg")
+          ? "ogg"
+          : "webm";
+
+      formData.append("audio", blob, `stockline-voice.${extension}`);
+      formData.append("user_id", "stockline_demo_user");
+
+      if (sessionId) {
+        formData.append("session_id", sessionId);
+      }
+
+      const response = await fetch(
+        `${API}/api/voice/turn/${workspace}`,
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || "Voice request failed.");
+      }
+
+      setSessionId(data.session_id);
+
+      setMessages(prev => [
+        ...prev,
+        { role: "user", text: data.transcript },
+        { role: "assistant", text: data.response }
+      ]);
+
+      if (data.audio_base64) {
+        const binary = window.atob(data.audio_base64);
+        const bytes = new Uint8Array(binary.length);
+
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+
+        const audioBlob = new Blob([bytes], {
+          type: data.audio_mime_type || "audio/wav"
+        });
+
+        setAudioUrl(URL.createObjectURL(audioBlob));
+        setVoiceState("speaking");
+      } else {
+        setVoiceState("idle");
+      }
+    } catch (error) {
+      setVoiceError(error.message);
+      setVoiceState("idle");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function startRecording() {
+    if (loading || voiceState !== "idle") return;
+
+    setVoiceError("");
+
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error(
+          "Microphone access requires HTTPS or localhost and a supported browser."
+        );
+      }
+
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
+
+      if (!pressActiveRef.current) {
+        stream.getTracks().forEach(track => track.stop());
+        return;
+      }
+
+      streamRef.current = stream;
+
+      const mimeCandidates = [
+        "audio/webm;codecs=opus",
+        "audio/mp4",
+        "audio/webm",
+        "audio/ogg;codecs=opus"
+      ];
+
+      const selectedMime = mimeCandidates.find(mime =>
+        MediaRecorder.isTypeSupported(mime)
+      );
+
+      const recorder = selectedMime
+        ? new MediaRecorder(stream, { mimeType: selectedMime })
+        : new MediaRecorder(stream);
+
+      recorderRef.current = recorder;
+
+      const chunks = [];
+
+      recorder.ondataavailable = event => {
+        if (event.data.size > 0) {
+          chunks.push(event.data);
+        }
+      };
+
+      recorder.onstop = () => {
+        const actualMime = recorder.mimeType || selectedMime || "audio/webm";
+
+        const blob = new Blob(chunks, {
+          type: actualMime
+        });
+
+        stream.getTracks().forEach(track => track.stop());
+        streamRef.current = null;
+        recorderRef.current = null;
+
+        if (blob.size > 0) {
+          sendVoice(blob, actualMime);
+        } else {
+          setVoiceState("idle");
+          setVoiceError("No audio was captured. Please try again.");
+        }
+      };
+
+      recorder.start();
+      setVoiceState("listening");
+
+    } catch (error) {
+      pressActiveRef.current = false;
+      setVoiceState("idle");
+      setVoiceError(error.message);
+    }
+  }
+
+  function stopRecording() {
+    pressActiveRef.current = false;
+
+    const recorder = recorderRef.current;
+
+    if (recorder && recorder.state === "recording") {
+      recorder.stop();
+    }
+  }
+
+  useEffect(() => {
+    if (!audioUrl) return;
+
+    const audio = audioRef.current;
+
+    if (audio) {
+      audio.play().catch(() => {
+        setVoiceState("idle");
+      });
+    }
+
+    return () => {
+      if (audio) audio.pause();
+      URL.revokeObjectURL(audioUrl);
+    };
+  }, [audioUrl]);
+
+  useEffect(() => {
+    return () => {
+      pressActiveRef.current = false;
+
+      if (recorderRef.current?.state === "recording") {
+        recorderRef.current.stop();
+      }
+
+      streamRef.current?.getTracks().forEach(track => track.stop());
+
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+    };
+  }, []);
+
   const suggestions = isCustomer
-    ? ["Help me find summer essentials", "I like relaxed, neutral styles", "What would suit everyday wear?"]
-    : ["Give me a business overview", "Analyse my product rankings", "Prepare a purchasing recommendation"];
+    ? [
+        "Help me find summer essentials",
+        "I like relaxed, neutral styles",
+        "What would suit everyday wear?"
+      ]
+    : [
+        "Give me a business overview",
+        "Analyse my product rankings",
+        "Prepare a purchasing recommendation"
+      ];
+
+  const voiceLabel = {
+    idle: "HOLD TO SPEAK",
+    listening: "LISTENING · RELEASE TO SEND",
+    thinking: "PROCESSING YOUR REQUEST",
+    speaking: "STOCKLINE IS SPEAKING"
+  }[voiceState];
 
   return (
-    <motion.div className="chat-layout" key={workspace} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
+    <motion.div
+      className="chat-layout"
+      key={workspace}
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+    >
       <div className="chat-main">
+
         <div className="chat-welcome">
-          <Avatar type={type} size="medium" active/>
-          <div className="eyebrow"><span className="live-dot"/> YOUR AI {isCustomer ? "STYLIST" : "OPERATIONS PARTNER"}</div>
-          <h1>{isCustomer ? <>Let's find your<br/><em>kind of style.</em></> : <>Let's make<br/><em>smarter moves.</em></>}</h1>
-          <p>{isCustomer ? "Tell me what you're drawn to. We'll find something that feels like you." : "Your business intelligence partner is ready. What should we look at first?"}</p>
+          <Avatar type={type} size="medium" active />
+          <div className="eyebrow">
+            <span className="live-dot" />
+            YOUR AI {isCustomer ? "STYLIST" : "OPERATIONS PARTNER"}
+          </div>
+
+          <h1>
+            {isCustomer
+              ? <>Let's find your<br /><em>kind of style.</em></>
+              : <>Let's make<br /><em>smarter moves.</em></>}
+          </h1>
+
+          <p>
+            {isCustomer
+              ? "Tell me what you're drawn to. We'll find something that feels like you."
+              : "Your business intelligence partner is ready. What should we look at first?"}
+          </p>
         </div>
+
         <div className="chat-messages">
-          {messages.map((m, i) => <motion.div className={`chat-message ${m.role}`} key={i} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-            {m.role === "assistant" && <Avatar type={type} size="small"/>}
-            <div className="message-bubble">{m.text}</div>
-          </motion.div>)}
-          {loading && <div className="chat-message assistant"><Avatar type={type} size="small" active/><div className="message-bubble typing"><i/><i/><i/></div></div>}
+          {messages.map((m, i) => (
+            <motion.div
+              className={`chat-message ${m.role}`}
+              key={i}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              {m.role === "assistant" && (
+                <Avatar type={type} size="small" />
+              )}
+              <div className="message-bubble">{m.text}</div>
+            </motion.div>
+          ))}
+
+          {loading && voiceState !== "thinking" && (
+            <div className="chat-message assistant">
+              <Avatar type={type} size="small" active />
+              <div className="message-bubble typing">
+                <i /><i /><i />
+              </div>
+            </div>
+          )}
         </div>
-        {messages.length === 0 && <div className="suggestion-list">{suggestions.map(s => <button key={s} onClick={() => send(s)}>{s}<ArrowUpRight size={14}/></button>)}</div>}
-        <form className="chat-composer" onSubmit={e => { e.preventDefault(); send(); }}>
-          <input value={input} onChange={e => setInput(e.target.value)} placeholder={isCustomer ? "Tell your stylist what you're looking for..." : "Ask Stockline about your business..."} />
-          <button type="submit" disabled={!input.trim() || loading}><ArrowUp size={19}/></button>
+
+        {messages.length === 0 && (
+          <div className="suggestion-list">
+            {suggestions.map(s => (
+              <button key={s} onClick={() => send(s)}>
+                {s}<ArrowUpRight size={14} />
+              </button>
+            ))}
+          </div>
+        )}
+
+        <form
+          className="chat-composer"
+          onSubmit={e => {
+            e.preventDefault();
+            send();
+          }}
+        >
+          <input
+            value={input}
+            onChange={e => setInput(e.target.value)}
+            placeholder={
+              isCustomer
+                ? "Tell your stylist what you're looking for..."
+                : "Ask Stockline about your business..."
+            }
+          />
+
+          <button
+            type="button"
+            className={`voice-button ${voiceState}`}
+            disabled={loading && voiceState !== "listening"}
+            aria-label="Hold to speak"
+            title={voiceLabel}
+            onPointerDown={event => {
+              event.preventDefault();
+              event.currentTarget.setPointerCapture(event.pointerId);
+              pressActiveRef.current = true;
+              startRecording();
+            }}
+            onPointerUp={stopRecording}
+            onPointerCancel={stopRecording}
+            onLostPointerCapture={stopRecording}
+          >
+            <Mic size={18} />
+          </button>
+
+          <button
+            type="submit"
+            disabled={!input.trim() || loading}
+          >
+            <ArrowUp size={19} />
+          </button>
         </form>
-        <div className="chat-disclaimer">STOCKLINE AI · RESPONSES MAY NEED VERIFICATION · DEMO DATA</div>
+
+        <div className={`voice-status ${voiceState}`}>
+          <span className="voice-status-dot" />
+          {voiceLabel}
+        </div>
+
+        {voiceError && (
+          <div className="voice-error">{voiceError}</div>
+        )}
+
+        {audioUrl && (
+          <audio
+            ref={audioRef}
+            className="voice-audio-player"
+            src={audioUrl}
+            controls
+            onEnded={() => setVoiceState("idle")}
+          />
+        )}
+
+        <div className="chat-disclaimer">
+          STOCKLINE AI · RESPONSES MAY NEED VERIFICATION · DEMO DATA
+        </div>
       </div>
+
       <aside className="chat-side">
-        <div className="chat-side-art"><div className="art-ring"/><Avatar type={type} active/><span className="art-star">✳</span></div>
-        <div className="chat-side-copy"><div className="eyebrow">YOUR COMPANION</div><h3>{name}</h3><p>{isCustomer ? "A creative eye for your everyday. Here to make fashion feel more personal." : "A sharp mind for your business. Here to turn information into action."}</p></div>
-        <div className="chat-side-status"><span className="live-dot"/> CONNECTED TO STOCKLINE</div>
+        <div className="chat-side-art">
+          <div className="art-ring" />
+          <Avatar type={type} active />
+          <span className="art-star">✳</span>
+        </div>
+
+        <div className="chat-side-copy">
+          <div className="eyebrow">YOUR COMPANION</div>
+          <h3>{name}</h3>
+          <p>
+            {isCustomer
+              ? "A creative eye for your everyday. Here to make fashion feel more personal."
+              : "A sharp mind for your business. Here to turn information into action."}
+          </p>
+        </div>
+
+        <div className="chat-side-status">
+          <span className="live-dot" />
+          CONNECTED TO STOCKLINE
+        </div>
       </aside>
     </motion.div>
   );
 }
+
 
 function TrendPage() {
   const [data, setData] = useState(null);

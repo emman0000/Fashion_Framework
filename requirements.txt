@@ -25,3 +25,4 @@ feedparser==6.0.14
 kaggle==2.2.5
 chromadb==1.5.9
 chromadb==1.5.9
+google-genai==2.34.0

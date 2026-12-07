@@ -1,5 +1,9 @@
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, File, Form, UploadFile
+from app.services.voice_service import (
+    transcribe_audio,
+    synthesize_speech,
+)
 from pydantic import BaseModel, Field
 
 from app.services.agent_service import send_message
@@ -124,3 +128,103 @@ async def business_chat(request: ChatRequest):
             status_code=500,
             detail="The business assistant encountered an error.",
         )
+
+@router.post("/voice/turn/{experience}")
+async def voice_turn(
+    experience: str,
+    audio: UploadFile = File(...),
+    user_id: str = Form(...),
+    session_id: str | None = Form(None),
+):
+    """Transcribe speech, run the appropriate agent and generate audio."""
+
+    if experience not in ("customer", "business"):
+        raise HTTPException(
+            status_code=400,
+            detail="Experience must be customer or business.",
+        )
+
+    if not user_id.strip() or len(user_id) > 128:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid user ID.",
+        )
+
+    allowed_types = {
+        "audio/webm",
+        "audio/wav",
+        "audio/ogg",
+        "audio/mp4",
+        "audio/mpeg",
+        "audio/aac",
+        "audio/flac",
+    }
+
+    mime_type = (audio.content_type or "").split(";")[0].strip().lower()
+
+    if mime_type not in allowed_types:
+        raise HTTPException(
+            status_code=415,
+            detail=f"Unsupported audio format: {mime_type}",
+        )
+
+    try:
+        audio_data = await audio.read(10 * 1024 * 1024 + 1)
+
+        if not audio_data:
+            raise HTTPException(
+                status_code=400,
+                detail="The uploaded audio is empty.",
+            )
+
+        if len(audio_data) > 10 * 1024 * 1024:
+            raise HTTPException(
+                status_code=413,
+                detail="Audio exceeds the 10 MB limit.",
+            )
+
+        transcript = await run_in_threadpool(
+            transcribe_audio,
+            audio_data,
+            mime_type,
+        )
+
+        agent_result = await send_message(
+            experience=experience,
+            user_id=user_id,
+            message=transcript,
+            session_id=session_id,
+        )
+
+        speech = await run_in_threadpool(
+            synthesize_speech,
+            agent_result["response"],
+            experience,
+        )
+
+        return {
+            "experience": experience,
+            "session_id": agent_result["session_id"],
+            "transcript": transcript,
+            "response": agent_result["response"],
+            "audio_base64": speech["audio_base64"],
+            "audio_mime_type": speech["audio_mime_type"],
+        }
+
+    except HTTPException:
+        raise
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc),
+        )
+
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="The voice assistant encountered an error.",
+        )
+
+    finally:
+        await audio.close()
