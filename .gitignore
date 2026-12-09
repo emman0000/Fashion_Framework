@@ -44,13 +44,15 @@ app/data/*.sqlite
 app/data/trend_signals.json
 app/data/chroma/
 
-# H&M dataset and generated artifacts
-data/raw/hm/
-data/raw/retail_inventory/
-data/raw/thelook/
+# Training-only source datasets and legacy/generated artifacts.
+# The small processed TheLook snapshots and `models/thelook/` are deliberately
+# versioned because the live product needs them for offline model inference.
+data/raw/
 data/processed/hm/
-data/processed/thelook/
 data/features/hm/
 models/hm/
 models/retail_inventory/
-models/thelook/
+# PyKokoro's duplicate blob cache and lock files are regenerated.  Its checked
+# install manifest, vocabulary, voices and ONNX model are retained via Git LFS.
+models/kokoro/blobs/
+models/kokoro/locks/

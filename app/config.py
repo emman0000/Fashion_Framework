@@ -21,6 +21,11 @@ DATA_DIR = Path(
 ).expanduser()
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
+# Local Kokoro weights and voice packs are downloaded once here, then served
+# entirely on this machine without a TTS API key or per-character billing.
+KOKORO_CACHE_DIR = BASE_DIR / "models" / "kokoro"
+KOKORO_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
 DATABASE_URL = os.getenv(
     "STOCKLINE_DATABASE_URL",
     "sqlite+aiosqlite:///"
@@ -37,10 +42,25 @@ CORS_ORIGINS = [
 ]
 
 
-def llm_is_configured() -> bool:
-    """Return whether a Groq-compatible chat credential is configured.
+def groq_api_keys() -> tuple[str, ...]:
+    """Return the configured Groq keys without ever exposing their values.
 
-    This deliberately exposes only configuration state, never credentials.
+    ``GROQ_API_KEY`` remains the primary key for backwards compatibility.
+    ``GROQ_API_KEYS`` accepts a comma-separated fallback pool. Duplicate or
+    blank values are removed while retaining the configured order.
     """
 
-    return bool(os.getenv("GROQ_API_KEY"))
+    candidates = [os.getenv("GROQ_API_KEY", "")]
+    candidates.extend(os.getenv("GROQ_API_KEYS", "").split(","))
+    result: list[str] = []
+    for candidate in candidates:
+        value = candidate.strip()
+        if value and value not in result:
+            result.append(value)
+    return tuple(result)
+
+
+def llm_is_configured() -> bool:
+    """Return whether at least one Groq credential is configured safely."""
+
+    return bool(groq_api_keys())

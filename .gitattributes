@@ -1,0 +1,5 @@
+# The local Kokoro neural-voice weights exceed GitHub's ordinary 100 MB file
+# limit.  Git LFS keeps a normal clone portable without storing the large
+# binary in regular Git history.
+models/kokoro/installs/kokoro/**/*.onnx filter=lfs diff=lfs merge=lfs -text
+models/kokoro/installs/kokoro/**/*.npz filter=lfs diff=lfs merge=lfs -text

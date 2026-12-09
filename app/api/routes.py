@@ -1,7 +1,10 @@
+import json
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 
 from app.config import llm_is_configured
 from app.services.agent_service import (
@@ -18,6 +21,13 @@ from app.services.intelligence_service import (
     get_trend_intelligence,
 )
 from app.services.thelook_data_service import search_catalogue
+from app.services.voice_service import (
+    VoiceServiceError,
+    full_speech_chunks,
+    spoken_reply_excerpt,
+    synthesize_speech,
+    transcribe_audio,
+)
 from app.services.model_service import (
     ModelInputError,
     ModelNotFoundError,
@@ -42,6 +52,12 @@ class ChatResponse(BaseModel):
     experience: str
     session_id: str
     response: str
+
+
+class SpeechRequest(BaseModel):
+    """Text to speak after a voice turn has already delivered its answer."""
+
+    text: str = Field(min_length=1, max_length=10_000)
 
 
 class IntelligenceResponse(BaseModel):
@@ -288,3 +304,109 @@ async def business_chat(request: ChatRequest):
             status_code=500,
             detail="The business assistant encountered an error.",
         )
+
+
+@router.post("/voice/turn/{experience}")
+async def voice_turn(
+    experience: str,
+    audio: UploadFile = File(...),
+    user_id: str = Form(...),
+    session_id: str | None = Form(None),
+ ) -> dict[str, Any]:
+    """Transcribe and answer a voice turn without blocking on local speech."""
+
+    if experience not in {"customer", "business"}:
+        raise HTTPException(status_code=400, detail="Experience must be customer or business.")
+    if not user_id.strip() or len(user_id) > 128:
+        raise HTTPException(status_code=400, detail="Invalid user ID.")
+    mime_type = (audio.content_type or "").split(";", 1)[0].strip().lower()
+    allowed_types = {"audio/webm", "audio/wav", "audio/ogg", "audio/mp4", "audio/mpeg", "audio/aac", "audio/flac"}
+    if mime_type not in allowed_types:
+        raise HTTPException(status_code=415, detail=f"Unsupported audio format: {mime_type or 'unknown'}")
+
+    try:
+        audio_data = await audio.read(10 * 1024 * 1024 + 1)
+        if not audio_data:
+            raise HTTPException(status_code=400, detail="The uploaded audio is empty.")
+        if len(audio_data) > 10 * 1024 * 1024:
+            raise HTTPException(status_code=413, detail="Audio exceeds the 10 MB limit.")
+        transcript = await run_in_threadpool(
+            transcribe_audio,
+            audio_data,
+            mime_type,
+            audio.filename or "stockline-voice.webm",
+        )
+        agent_result = await send_message(
+            experience=experience,
+            user_id=user_id,
+            message=transcript,
+            session_id=session_id,
+        )
+        return {
+            "experience": experience,
+            "session_id": agent_result["session_id"],
+            "transcript": transcript,
+            "response": agent_result["response"],
+            "speech_status": "speech_pending",
+            "audio_base64": None,
+            "audio_mime_type": None,
+        }
+    except HTTPException:
+        raise
+    except (LlmConfigurationError, LlmProviderUnavailableError, VoiceServiceError) as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    finally:
+        await audio.close()
+
+
+@router.post("/voice/speech/{experience}")
+async def voice_speech(experience: str, request: SpeechRequest) -> dict[str, Any]:
+    """Render a concise local Kokoro companion voice after the text is visible."""
+
+    if experience not in {"customer", "business"}:
+        raise HTTPException(status_code=400, detail="Experience must be customer or business.")
+    try:
+        speech = await run_in_threadpool(
+            synthesize_speech,
+            spoken_reply_excerpt(request.text),
+            experience,
+        )
+        return {"speech_status": "kokoro_local_tts", **speech}
+    except VoiceServiceError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.post("/voice/speech/stream/{experience}")
+async def stream_voice_speech(experience: str, request: SpeechRequest) -> StreamingResponse:
+    """Stream full local speech in short chunks for synced playback and text."""
+
+    if experience not in {"customer", "business"}:
+        raise HTTPException(status_code=400, detail="Experience must be customer or business.")
+    chunks = full_speech_chunks(request.text)
+    if not chunks:
+        raise HTTPException(status_code=400, detail="Cannot speak an empty response.")
+
+    async def event_stream():
+        for text in chunks:
+            try:
+                speech = await run_in_threadpool(synthesize_speech, text, experience)
+            except VoiceServiceError as exc:
+                yield json.dumps({"type": "error", "detail": str(exc)}) + "\n"
+                return
+            yield json.dumps(
+                {
+                    "type": "segment",
+                    "text": text,
+                    "audio_base64": speech["audio_base64"],
+                    "audio_mime_type": speech["audio_mime_type"],
+                }
+            ) + "\n"
+        yield json.dumps({"type": "done"}) + "\n"
+
+    return StreamingResponse(
+        event_stream(),
+        media_type="application/x-ndjson",
+        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+    )

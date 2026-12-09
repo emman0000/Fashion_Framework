@@ -37,6 +37,8 @@ FastAPI routes ──► unified TheLook serving service ──► trained artif
         │                         └─ LightGBM inventory demand + stockout risk
         │
         └──────────────► Groq Qwen agent ──► approved local tools only
+                                   │
+                                   └─ Groq Whisper transcription + local Kokoro TTS
 ```
 
 The frontend does not calculate forecasts or recommendation scores. It calls
@@ -179,15 +181,55 @@ The search route is also case-insensitive and typo-tolerant. For example,
 | `GET /api/collection` | Catalogue plus BPR recommendations |
 | `POST /api/chat/customer` | Grounded stylist chat |
 | `POST /api/chat/business` | Grounded business chat |
+| `POST /api/voice/turn/customer` | Groq speech-to-text → grounded stylist response |
+| `POST /api/voice/turn/business` | Groq speech-to-text → grounded business response |
+| `POST /api/voice/speech/stream/{experience}` | Full local Kokoro voice streamed in sentence groups for synchronised playback and text reveal |
+
+## Persona and voice interface
+
+The merged frontend keeps the two visual personas from the voice-interface
+version: **Anna** for the customer stylist and **Ralph** for the business
+operator. Both personas use the same current FastAPI routes, trained local
+models and Groq service. Holding the microphone button records a short voice
+turn, transcribes it with Groq Whisper, and sends the text to the grounded
+agent. The full response is then rendered locally by Kokoro in short sentence
+groups: Anna uses `af_bella` and Ralph uses `am_michael`. The matching chat
+text is revealed while each group plays. Kokoro's model assets are stored in
+`models/kokoro/`; synthesis has no TTS API key, token, or per-character charge.
+No Google/Gemini runtime is used by this merged application. If Kokoro cannot
+start, the browser's native speech engine is a fallback rather than an error.
+
+The Google-ADK/Gemini prototype files that arrived inside the persona ZIP have
+been retained only under `archive/legacy_gemini_prototype/` for reference. They
+are not part of the active `app/` package, dependencies, tests, or runtime.
 
 ## Run the full project
 
 ### Prerequisites
 
-- Python 3.11+ (the supplied environment is already configured)
+- Python 3.11+
 - Node.js 20+
-- TheLook data plus artifacts trained as above
 - A Groq key only for live chat
+- eSpeak NG for local Kokoro pronunciation
+- Git LFS when cloning from GitHub (the Kokoro ONNX model is stored through LFS)
+
+The repository includes the active trained TheLook models and their compact
+processed feature snapshots. It deliberately excludes raw multi-gigabyte
+training data, generated virtual environments, `node_modules`, runtime session
+files, and secrets: none is required to run the supplied product.
+
+After cloning, ensure the LFS model file is present (normal Git LFS clones do
+this automatically; run the following if the ONNX file is a small pointer):
+
+```powershell
+git lfs pull
+```
+
+For a fresh Windows machine, install the free local eSpeak NG dependency once:
+
+```powershell
+winget install --id eSpeak-NG.eSpeak-NG --exact
+```
 
 Create `.env` in the project root:
 
@@ -196,6 +238,12 @@ GROQ_API_KEY=your_key_here
 GROQ_API_BASE_URL=https://api.groq.com/openai/v1
 STOCKLINE_MODEL=qwen/qwen3.8-27b
 STOCKLINE_MODEL_TIMEOUT_SECONDS=45
+```
+
+On a fresh clone, install the Python and frontend dependencies once:
+
+```powershell
+.\scripts\bootstrap.ps1
 ```
 
 Start the backend in one PowerShell terminal:

@@ -19,6 +19,7 @@ pyarrow==26.0.1
 catboost==1.2.10
 xgboost>=3.2,<4
 torch>=2.11,<3
+pykokoro[cpu]==0.10.13
 
 # Fashion trend collection
 feedparser==6.0.14

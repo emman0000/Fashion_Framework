@@ -1,0 +1,4308 @@
+{
+  "schema": 1,
+  "runtime_contract": 1,
+  "models": {
+    "v1.0": {
+      "model_version": "1.0",
+      "display_name": "v1.0",
+      "runtime_available": true,
+      "language_codes": [
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "ja",
+        "pt",
+        "zh"
+      ],
+      "frontend": "pykokoro-native-v1",
+      "frontend_display_name": "pykokoro-native-v1",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "af_heart",
+        "voices": [
+          "af_alloy",
+          "af_aoede",
+          "af_bella",
+          "af_heart",
+          "af_jessica",
+          "af_kore",
+          "af_nicole",
+          "af_nova",
+          "af_river",
+          "af_sarah",
+          "af_sky",
+          "am_adam",
+          "am_echo",
+          "am_eric",
+          "am_fenrir",
+          "am_liam",
+          "am_michael",
+          "am_onyx",
+          "am_puck",
+          "am_santa",
+          "bf_alice",
+          "bf_emma",
+          "bf_isabella",
+          "bf_lily",
+          "bm_daniel",
+          "bm_fable",
+          "bm_george",
+          "bm_lewis",
+          "ef_dora",
+          "em_alex",
+          "em_santa",
+          "ff_siwis",
+          "hf_alpha",
+          "hf_beta",
+          "hm_omega",
+          "hm_psi",
+          "if_sara",
+          "im_nicola",
+          "jf_alpha",
+          "jf_gongitsune",
+          "jf_nezumi",
+          "jf_tebukuro",
+          "jm_kumo",
+          "pf_dora",
+          "pm_alex",
+          "pm_santa",
+          "zf_xiaobei",
+          "zf_xiaoni",
+          "zf_xiaoxiao",
+          "zf_xiaoyi",
+          "zm_yunjian",
+          "zm_yunxi",
+          "zm_yunxia",
+          "zm_yunyang",
+          "af_ameliaearhart",
+          "af_libritts5338",
+          "am_libritts1272",
+          "am_libritts6241",
+          "am_vincentprice",
+          "bf_janegoodall",
+          "bm_davidattenborough"
+        ],
+        "voice_metadata": {
+          "af_alloy": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "af_aoede": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "af_bella": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "af_heart": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "af_jessica": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "af_kore": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "af_nicole": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "af_nova": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "af_river": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "af_sarah": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "af_sky": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "am_adam": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "am_echo": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "am_eric": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "am_fenrir": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "am_liam": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "am_michael": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "am_onyx": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "am_puck": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "am_santa": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "bf_alice": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-GB",
+            "language_label": "British English"
+          },
+          "bf_emma": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-GB",
+            "language_label": "British English"
+          },
+          "bf_isabella": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-GB",
+            "language_label": "British English"
+          },
+          "bf_lily": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-GB",
+            "language_label": "British English"
+          },
+          "bm_daniel": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-GB",
+            "language_label": "British English"
+          },
+          "bm_fable": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-GB",
+            "language_label": "British English"
+          },
+          "bm_george": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-GB",
+            "language_label": "British English"
+          },
+          "bm_lewis": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-GB",
+            "language_label": "British English"
+          },
+          "ef_dora": {
+            "gender": "female",
+            "language": "es",
+            "locale": "es",
+            "language_label": "Spanish"
+          },
+          "em_alex": {
+            "gender": "male",
+            "language": "es",
+            "locale": "es",
+            "language_label": "Spanish"
+          },
+          "em_santa": {
+            "gender": "male",
+            "language": "es",
+            "locale": "es",
+            "language_label": "Spanish"
+          },
+          "ff_siwis": {
+            "gender": "female",
+            "language": "fr",
+            "locale": "fr",
+            "language_label": "French"
+          },
+          "hf_alpha": {
+            "gender": "female",
+            "language": "hi",
+            "locale": "hi",
+            "language_label": "Hindi"
+          },
+          "hf_beta": {
+            "gender": "female",
+            "language": "hi",
+            "locale": "hi",
+            "language_label": "Hindi"
+          },
+          "hm_omega": {
+            "gender": "male",
+            "language": "hi",
+            "locale": "hi",
+            "language_label": "Hindi"
+          },
+          "hm_psi": {
+            "gender": "male",
+            "language": "hi",
+            "locale": "hi",
+            "language_label": "Hindi"
+          },
+          "if_sara": {
+            "gender": "female",
+            "language": "it",
+            "locale": "it",
+            "language_label": "Italian"
+          },
+          "im_nicola": {
+            "gender": "male",
+            "language": "it",
+            "locale": "it",
+            "language_label": "Italian"
+          },
+          "jf_alpha": {
+            "gender": "female",
+            "language": "ja",
+            "locale": "ja",
+            "language_label": "Japanese"
+          },
+          "jf_gongitsune": {
+            "gender": "female",
+            "language": "ja",
+            "locale": "ja",
+            "language_label": "Japanese"
+          },
+          "jf_nezumi": {
+            "gender": "female",
+            "language": "ja",
+            "locale": "ja",
+            "language_label": "Japanese"
+          },
+          "jf_tebukuro": {
+            "gender": "female",
+            "language": "ja",
+            "locale": "ja",
+            "language_label": "Japanese"
+          },
+          "jm_kumo": {
+            "gender": "male",
+            "language": "ja",
+            "locale": "ja",
+            "language_label": "Japanese"
+          },
+          "pf_dora": {
+            "gender": "female",
+            "language": "pt",
+            "locale": "pt",
+            "language_label": "Portuguese"
+          },
+          "pm_alex": {
+            "gender": "male",
+            "language": "pt",
+            "locale": "pt",
+            "language_label": "Portuguese"
+          },
+          "pm_santa": {
+            "gender": "male",
+            "language": "pt",
+            "locale": "pt",
+            "language_label": "Portuguese"
+          },
+          "zf_xiaobei": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_xiaoni": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_xiaoxiao": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_xiaoyi": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_yunjian": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_yunxi": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_yunxia": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_yunyang": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "af_ameliaearhart": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "af_libritts5338": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "am_libritts1272": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "am_libritts6241": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "am_vincentprice": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "bf_janegoodall": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-GB",
+            "language_label": "British English"
+          },
+          "bm_davidattenborough": {
+            "gender": "male",
+            "language": "en",
+            "locale": "en-GB",
+            "language_label": "British English"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "input_ids": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "waveform": "float32",
+          "durations": "float32"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "durations",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "onnx-community/Kokoro-82M-v1.0-ONNX-timestamped"
+      },
+      "mirror_policy": "required",
+      "distributions": [
+        {
+          "id": "github-model-files-v1.0-timestamped-r4",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "v1.0",
+          "release_tag": "model-files-v1.0-timestamped-r4",
+          "release_version": 4,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "model-kokoro-v1.0",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.0-timestamped-r4/kokoro-v1.0.onnx",
+              "local_name": "kokoro-v1.0.onnx",
+              "format": "onnx",
+              "size": 325532171,
+              "sha256": "651ea8291843a92276a4a003581a215cb07d15e47dde6fcfb1b768f9a1682054",
+              "quality": "fp32"
+            },
+            {
+              "id": "model-kokoro-v1.0.fp16",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.0-timestamped-r4/kokoro-v1.0.fp16.onnx",
+              "local_name": "kokoro-v1.0.fp16.onnx",
+              "format": "onnx",
+              "size": 163232776,
+              "sha256": "220724d5c5e0cc01be30f38faa6cf0c895a7cde6e7773e91db2973c8c7e5123c",
+              "quality": "fp16"
+            },
+            {
+              "id": "model-kokoro-v1.0.q8",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.0-timestamped-r4/kokoro-v1.0.q8.onnx",
+              "local_name": "kokoro-v1.0.q8.onnx",
+              "format": "onnx",
+              "size": 92361055,
+              "sha256": "c0c02b3299fd97c34ea92a98e6d41eaa1a739c8f77bf685aac34bd7b34c1132c",
+              "quality": "q8"
+            },
+            {
+              "id": "model-kokoro-v1.0.q8f16",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.0-timestamped-r4/kokoro-v1.0.q8f16.onnx",
+              "local_name": "kokoro-v1.0.q8f16.onnx",
+              "format": "onnx",
+              "size": 86072942,
+              "sha256": "db06e3f12daac36b13638ff6f6c4541241705405dac6d23126a7827dadf4c677",
+              "quality": "q8f16"
+            },
+            {
+              "id": "model-kokoro-v1.0.q4",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.0-timestamped-r4/kokoro-v1.0.q4.onnx",
+              "local_name": "kokoro-v1.0.q4.onnx",
+              "format": "onnx",
+              "size": 305215905,
+              "sha256": "08dfea732b1c159378be5711f9f366c1bf99d35f9feade2504c8814117b7211a",
+              "quality": "q4"
+            },
+            {
+              "id": "model-kokoro-v1.0.q4f16",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.0-timestamped-r4/kokoro-v1.0.q4f16.onnx",
+              "local_name": "kokoro-v1.0.q4f16.onnx",
+              "format": "onnx",
+              "size": 154584426,
+              "sha256": "cc96fd126a19f87b06cf19c206a7e1d7599e5f63bd1b0151c9929e523083596b",
+              "quality": "q4f16"
+            },
+            {
+              "id": "model-kokoro-v1.0.uint8",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.0-timestamped-r4/kokoro-v1.0.uint8.onnx",
+              "local_name": "kokoro-v1.0.uint8.onnx",
+              "format": "onnx",
+              "size": 177464571,
+              "sha256": "b44c5c0d90458a8d9175cea933ff6d8a6351b74f1e651060df48672f5a167e4f",
+              "quality": "uint8"
+            },
+            {
+              "id": "model-kokoro-v1.0.uint8f16",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.0-timestamped-r4/kokoro-v1.0.uint8f16.onnx",
+              "local_name": "kokoro-v1.0.uint8f16.onnx",
+              "format": "onnx",
+              "size": 114182909,
+              "sha256": "191cab6b6d0a8d12801a3f8d28ee4429d81200b627d17cd08f9976db65630e2c",
+              "quality": "uint8f16"
+            },
+            {
+              "id": "vocab-vocab-v1.0",
+              "role": "vocab",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.0-timestamped-r4/vocab-v1.0.json",
+              "local_name": "vocab-v1.0.json",
+              "format": "json",
+              "size": 1385,
+              "sha256": "f7fbd75b0e0a176525e3f233a8d21fa9a45f3bbc9dda6205c58a97c9fa0d5b3a"
+            },
+            {
+              "id": "voices-voices-v1.0",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.0-timestamped-r4/voices-v1.0.npz",
+              "local_name": "voices-v1.0.npz",
+              "format": "numpy-npz",
+              "size": 27633375,
+              "sha256": "701e76d5b9164d8ebbfca40c86f7ba4b4f862dfaf41beec2099a7b782f9bdea6",
+              "handling": {
+                "dtype": "float32",
+                "style_width": 256,
+                "rows": 510,
+                "voice_count": 61,
+                "members": [
+                  "af_alloy",
+                  "af_aoede",
+                  "af_bella",
+                  "af_heart",
+                  "af_jessica",
+                  "af_kore",
+                  "af_nicole",
+                  "af_nova",
+                  "af_river",
+                  "af_sarah",
+                  "af_sky",
+                  "am_adam",
+                  "am_echo",
+                  "am_eric",
+                  "am_fenrir",
+                  "am_liam",
+                  "am_michael",
+                  "am_onyx",
+                  "am_puck",
+                  "am_santa",
+                  "bf_alice",
+                  "bf_emma",
+                  "bf_isabella",
+                  "bf_lily",
+                  "bm_daniel",
+                  "bm_fable",
+                  "bm_george",
+                  "bm_lewis",
+                  "ef_dora",
+                  "em_alex",
+                  "em_santa",
+                  "ff_siwis",
+                  "hf_alpha",
+                  "hf_beta",
+                  "hm_omega",
+                  "hm_psi",
+                  "if_sara",
+                  "im_nicola",
+                  "jf_alpha",
+                  "jf_gongitsune",
+                  "jf_nezumi",
+                  "jf_tebukuro",
+                  "jm_kumo",
+                  "pf_dora",
+                  "pm_alex",
+                  "pm_santa",
+                  "zf_xiaobei",
+                  "zf_xiaoni",
+                  "zf_xiaoxiao",
+                  "zf_xiaoyi",
+                  "zm_yunjian",
+                  "zm_yunxi",
+                  "zm_yunxia",
+                  "zm_yunyang",
+                  "af_ameliaearhart",
+                  "af_libritts5338",
+                  "am_libritts1272",
+                  "am_libritts6241",
+                  "am_vincentprice",
+                  "bf_janegoodall",
+                  "bm_davidattenborough"
+                ]
+              }
+            },
+            {
+              "id": "metadata-source-assets",
+              "role": "metadata",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.0-timestamped-r4/source-assets.json",
+              "local_name": "source-assets.json",
+              "format": "json",
+              "size": 25267,
+              "sha256": "55389162982141939bb0ddbe19044a18f421c5258ec93852e6700ca6875bbe27"
+            }
+          ],
+          "provenance": {
+            "source_repository": "onnx-community/Kokoro-82M-v1.0-ONNX-timestamped",
+            "source_revision": "dd4401a9add81ac692d20e240d22ec9dda82cc29",
+            "transform": {
+              "type": "voice-pack",
+              "version": 2,
+              "source_manifest": "source-assets.json"
+            },
+            "source_manifest": "source-assets.json"
+          }
+        }
+      ]
+    },
+    "v1.1-zh": {
+      "model_version": "1.1",
+      "display_name": "v1.1-zh",
+      "runtime_available": true,
+      "language_codes": [
+        "zh"
+      ],
+      "frontend": "pykokoro-native-v1",
+      "frontend_display_name": "pykokoro-native-v1",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "af_maple",
+        "voices": [
+          "af_maple",
+          "af_sol",
+          "bf_vale",
+          "zf_001",
+          "zf_002",
+          "zf_003",
+          "zf_004",
+          "zf_005",
+          "zf_006",
+          "zf_007",
+          "zf_008",
+          "zf_017",
+          "zf_018",
+          "zf_019",
+          "zf_021",
+          "zf_022",
+          "zf_023",
+          "zf_024",
+          "zf_026",
+          "zf_027",
+          "zf_028",
+          "zf_032",
+          "zf_036",
+          "zf_038",
+          "zf_039",
+          "zf_040",
+          "zf_042",
+          "zf_043",
+          "zf_044",
+          "zf_046",
+          "zf_047",
+          "zf_048",
+          "zf_049",
+          "zf_051",
+          "zf_059",
+          "zf_060",
+          "zf_067",
+          "zf_070",
+          "zf_071",
+          "zf_072",
+          "zf_073",
+          "zf_074",
+          "zf_075",
+          "zf_076",
+          "zf_077",
+          "zf_078",
+          "zf_079",
+          "zf_083",
+          "zf_084",
+          "zf_085",
+          "zf_086",
+          "zf_087",
+          "zf_088",
+          "zf_090",
+          "zf_092",
+          "zf_093",
+          "zf_094",
+          "zf_099",
+          "zm_009",
+          "zm_010",
+          "zm_011",
+          "zm_012",
+          "zm_013",
+          "zm_014",
+          "zm_015",
+          "zm_016",
+          "zm_020",
+          "zm_025",
+          "zm_029",
+          "zm_030",
+          "zm_031",
+          "zm_033",
+          "zm_034",
+          "zm_035",
+          "zm_037",
+          "zm_041",
+          "zm_045",
+          "zm_050",
+          "zm_052",
+          "zm_053",
+          "zm_054",
+          "zm_055",
+          "zm_056",
+          "zm_057",
+          "zm_058",
+          "zm_061",
+          "zm_062",
+          "zm_063",
+          "zm_064",
+          "zm_065",
+          "zm_066",
+          "zm_068",
+          "zm_069",
+          "zm_080",
+          "zm_081",
+          "zm_082",
+          "zm_089",
+          "zm_091",
+          "zm_095",
+          "zm_096",
+          "zm_097",
+          "zm_098",
+          "zm_100"
+        ],
+        "voice_metadata": {
+          "af_maple": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "af_sol": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-US",
+            "language_label": "American English"
+          },
+          "bf_vale": {
+            "gender": "female",
+            "language": "en",
+            "locale": "en-GB",
+            "language_label": "British English"
+          },
+          "zf_001": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_002": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_003": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_004": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_005": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_006": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_007": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_008": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_017": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_018": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_019": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_021": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_022": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_023": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_024": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_026": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_027": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_028": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_032": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_036": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_038": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_039": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_040": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_042": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_043": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_044": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_046": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_047": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_048": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_049": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_051": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_059": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_060": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_067": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_070": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_071": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_072": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_073": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_074": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_075": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_076": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_077": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_078": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_079": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_083": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_084": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_085": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_086": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_087": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_088": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_090": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_092": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_093": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_094": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zf_099": {
+            "gender": "female",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_009": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_010": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_011": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_012": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_013": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_014": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_015": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_016": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_020": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_025": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_029": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_030": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_031": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_033": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_034": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_035": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_037": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_041": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_045": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_050": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_052": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_053": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_054": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_055": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_056": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_057": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_058": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_061": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_062": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_063": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_064": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_065": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_066": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_068": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_069": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_080": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_081": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_082": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_089": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_091": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_095": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_096": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_097": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_098": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          },
+          "zm_100": {
+            "gender": "male",
+            "language": "zh",
+            "locale": "zh",
+            "language_label": "Chinese"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "input_ids": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32"
+        },
+        "max_tokens": 510
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "onnx-community/Kokoro-82M-v1.1-zh-ONNX"
+      },
+      "mirror_policy": "required",
+      "distributions": [
+        {
+          "id": "github-model-files-v1.1",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "v1.1-zh",
+          "release_tag": "model-files-v1.1",
+          "release_version": 1,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "model-kokoro-v1.1-zh",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.1/kokoro-v1.1-zh.onnx",
+              "local_name": "kokoro-v1.1-zh.onnx",
+              "format": "onnx",
+              "size": 339369442,
+              "sha256": "94b973941b1852754f979be5d5e20be666d5c81d9bb886b88ae1dc85c9b895ca",
+              "quality": "fp32"
+            },
+            {
+              "id": "model-kokoro-v1.1-zh.fp16",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.1/kokoro-v1.1-zh.fp16.onnx",
+              "local_name": "kokoro-v1.1-zh.fp16.onnx",
+              "format": "onnx",
+              "size": 163630554,
+              "sha256": "d59cb626c885c91acb7ecf7250f26f9915ad0af99b770572000d90b598c3dfbc",
+              "quality": "fp16"
+            },
+            {
+              "id": "model-kokoro-v1.1-zh.q8",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.1/kokoro-v1.1-zh.q8.onnx",
+              "local_name": "kokoro-v1.1-zh.q8.onnx",
+              "format": "onnx",
+              "size": 127356597,
+              "sha256": "a39469be791eeaa3089c1ed5e58b8731d1f2462ea0e7dae2bc44388e58f973d8",
+              "quality": "q8"
+            },
+            {
+              "id": "model-kokoro-v1.1-zh.int8",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.1/kokoro-v1.1-zh.int8.onnx",
+              "local_name": "kokoro-v1.1-zh.int8.onnx",
+              "format": "onnx",
+              "size": 127356504,
+              "sha256": "58b9b997faeaf42b427bac24c8a6246b236b0561311f6b118318cd9d2f47acb1",
+              "quality": "int8"
+            },
+            {
+              "id": "model-kokoro-v1.1-zh.q4",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.1/kokoro-v1.1-zh.q4.onnx",
+              "local_name": "kokoro-v1.1-zh.q4.onnx",
+              "format": "onnx",
+              "size": 341021906,
+              "sha256": "dbf3e5a505c4e453303de84d941d51271f5b460956d9b911dea310a90c88b7c2",
+              "quality": "q4"
+            },
+            {
+              "id": "model-kokoro-v1.1-zh.q4f16",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.1/kokoro-v1.1-zh.q4f16.onnx",
+              "local_name": "kokoro-v1.1-zh.q4f16.onnx",
+              "format": "onnx",
+              "size": 165976977,
+              "sha256": "9ee7ca1ace506c7dc983d0c9a20c7edfcb08c2027645ae4450afa3dbbd8a57ef",
+              "quality": "q4f16"
+            },
+            {
+              "id": "model-kokoro-v1.1-zh.uint8",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.1/kokoro-v1.1-zh.uint8.onnx",
+              "local_name": "kokoro-v1.1-zh.uint8.onnx",
+              "format": "onnx",
+              "size": 127356597,
+              "sha256": "a39469be791eeaa3089c1ed5e58b8731d1f2462ea0e7dae2bc44388e58f973d8",
+              "quality": "uint8"
+            },
+            {
+              "id": "model-kokoro-v1.1-zh.bnb4",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.1/kokoro-v1.1-zh.bnb4.onnx",
+              "local_name": "kokoro-v1.1-zh.bnb4.onnx",
+              "format": "onnx",
+              "size": 340645586,
+              "sha256": "71d417643add4820933a7ae552074eb3dc646e622cf022bcd69dbbfea4332338",
+              "quality": "bnb4"
+            },
+            {
+              "id": "vocab-vocab-v1.1-zh",
+              "role": "vocab",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.1/vocab-v1.1-zh.json",
+              "local_name": "vocab-v1.1-zh.json",
+              "format": "json",
+              "size": 2151,
+              "sha256": "354cbcb7d2d0e184291229dd0d7656256ec3edc004b53e9605ab973a507edd19"
+            },
+            {
+              "id": "voices-voices-v1.1-zh",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-v1.1/voices-v1.1-zh.npz",
+              "local_name": "voices-v1.1-zh.npz",
+              "format": "numpy-npz",
+              "size": 39907317,
+              "sha256": "b79f686255d05397a1c38a4d26cb685fd5d9ee08eda310fbefec33f8f0f2ab08",
+              "handling": {
+                "dtype": "float32",
+                "style_width": 256,
+                "voice_count": 103
+              }
+            }
+          ],
+          "provenance": {
+            "source_repository": "onnx-community/Kokoro-82M-v1.1-zh-ONNX",
+            "source_revision": "6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "v1.2-de-martin": {
+      "model_version": "1.2",
+      "display_name": "v1.2-de-martin",
+      "runtime_available": true,
+      "language_codes": [
+        "de",
+        "de-de",
+        "de-at",
+        "de-ch"
+      ],
+      "frontend": "german-ipa-v1",
+      "frontend_display_name": "german-ipa-v1",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "martin",
+        "voices": [
+          "martin"
+        ],
+        "voice_metadata": {
+          "martin": {
+            "gender": "male",
+            "language": "de",
+            "locale": "de",
+            "language_label": "German"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "input_ids": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32"
+        },
+        "max_tokens": 510
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "Godelaune/Kokoro-82M-ONNX-German-Martin"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-german-martin-v1.2",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "v1.2-de-martin",
+          "release_tag": "model-files-german-martin-v1.2",
+          "release_version": 1,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "model-kokoro-german-martin-v1.2",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-martin-v1.2/kokoro-german-martin-v1.2.onnx",
+              "local_name": "kokoro-german-martin-v1.2.onnx",
+              "format": "onnx",
+              "size": 325512630,
+              "sha256": "c302f1d8bc7adf40a842cb550e18c39a5026bdb1afdd29dbb700b501cb49276b",
+              "quality": "fp32"
+            },
+            {
+              "id": "voices-voices-german-martin-v1.2",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-martin-v1.2/voices-german-martin-v1.2.bin",
+              "local_name": "voices-german-martin-v1.2.bin",
+              "format": "numpy-npz",
+              "size": 522506,
+              "sha256": "5b9c8553398d7abf67498ce500c186cefaa7b68fed3e3d415da5380670105acd"
+            }
+          ],
+          "provenance": {
+            "source_repository": "Godelaune/Kokoro-82M-ONNX-German-Martin",
+            "source_revision": "main",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "vi-contextbox": {
+      "model_version": "1.0",
+      "display_name": "Kokoro Vietnamese (ContextBoxAI)",
+      "runtime_available": true,
+      "language_codes": [
+        "vi"
+      ],
+      "frontend": "vig2p-v1",
+      "frontend_display_name": "vig2p",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "diem_trinh",
+        "voices": [
+          "diem_trinh",
+          "hung_thinh",
+          "mai_linh",
+          "mai_loan",
+          "manh_dung",
+          "my_yen",
+          "ngoc_huyen",
+          "phat_tai",
+          "thanh_dat",
+          "thuc_trinh",
+          "tuan_ngoc",
+          "storyvert",
+          "duc_an",
+          "duc_duy"
+        ]
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "contextboxai/Kokoro-Vietnamese"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-vietnamese-v1.0-r2",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "vi-contextbox",
+          "release_tag": "model-files-vietnamese-v1.0-r2",
+          "release_version": 2,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-v1.0-r2/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 54268,
+              "sha256": "e599fd260684ef92ea956b545370e1581521873086dd0ffc3ce6729497e5e87b"
+            },
+            {
+              "id": "config-config-vietnamese-v1.0",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-v1.0-r2/config-vietnamese-v1.0.json",
+              "local_name": "config-vietnamese-v1.0.json",
+              "format": "json",
+              "size": 2351,
+              "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f"
+            },
+            {
+              "id": "model-kokoro-vietnamese-v1.0",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-v1.0-r2/kokoro-vietnamese-v1.0.onnx",
+              "local_name": "kokoro-vietnamese-v1.0.onnx",
+              "format": "onnx",
+              "size": 325510448,
+              "sha256": "f7ed9e2bb84c02d54273182a61425478fad3326d5ce083382f567b78d20a3562",
+              "quality": "fp32"
+            },
+            {
+              "id": "voices-voices-vietnamese-v1.0",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-v1.0-r2/voices-vietnamese-v1.0.npz",
+              "local_name": "voices-vietnamese-v1.0.npz",
+              "format": "numpy-npz",
+              "size": 7314868,
+              "sha256": "d79ca88727847b831dee386c71d87064759348a5a6e19673452600e7848e2185"
+            },
+            {
+              "id": "voices-voices-vietnamese-v1.0.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-v1.0-r2/voices-vietnamese-v1.0.raw.bin",
+              "local_name": "voices-vietnamese-v1.0.raw.bin",
+              "format": "raw-float32-le",
+              "size": 7311360,
+              "sha256": "81294f38fb6e81a5780e1fbc0301d1425777257dcc6f691e8d52e32fe25180f6",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little"
+              }
+            }
+          ],
+          "provenance": {
+            "source_repository": "contextboxai/Kokoro-Vietnamese",
+            "source_revision": "9f210d622209fcc216fe2ac6159fed2ff381cb8a",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "vi-anphunl": {
+      "model_version": "1.0",
+      "display_name": "Kokoro Vietnamese (anphunl mirror)",
+      "runtime_available": true,
+      "language_codes": [
+        "vi"
+      ],
+      "frontend": "vig2p-v1",
+      "frontend_display_name": "vig2p",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "diem_trinh",
+        "voices": [
+          "diem_trinh",
+          "hung_thinh",
+          "mai_linh",
+          "mai_loan",
+          "manh_dung",
+          "my_yen",
+          "ngoc_huyen",
+          "phat_tai",
+          "thanh_dat",
+          "thuc_trinh",
+          "tuan_ngoc",
+          "storyvert",
+          "duc_an",
+          "duc_duy"
+        ]
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "contextboxai/Kokoro-Vietnamese"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-vietnamese-anphunl-v1.0-r2",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "vi-anphunl",
+          "release_tag": "model-files-vietnamese-anphunl-v1.0-r2",
+          "release_version": 2,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-anphunl-v1.0-r2/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 54366,
+              "sha256": "15b0a49274f0d3f50ed1535b3703d694cee7dadaaf4510b7091884849c973351"
+            },
+            {
+              "id": "config-config-vietnamese-anphunl-v1.0",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-anphunl-v1.0-r2/config-vietnamese-anphunl-v1.0.json",
+              "local_name": "config-vietnamese-anphunl-v1.0.json",
+              "format": "json",
+              "size": 2351,
+              "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f"
+            },
+            {
+              "id": "model-kokoro-vietnamese-anphunl-v1.0",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-anphunl-v1.0-r2/kokoro-vietnamese-anphunl-v1.0.onnx",
+              "local_name": "kokoro-vietnamese-anphunl-v1.0.onnx",
+              "format": "onnx",
+              "size": 325510436,
+              "sha256": "20ca2abcb9812389de661fff39519dadf5a5934cee88a53dc5d34e8b956f5cd2",
+              "quality": "fp32"
+            },
+            {
+              "id": "voices-voices-vietnamese-anphunl-v1.0",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-anphunl-v1.0-r2/voices-vietnamese-anphunl-v1.0.npz",
+              "local_name": "voices-vietnamese-anphunl-v1.0.npz",
+              "format": "numpy-npz",
+              "size": 7314868,
+              "sha256": "d79ca88727847b831dee386c71d87064759348a5a6e19673452600e7848e2185"
+            },
+            {
+              "id": "voices-voices-vietnamese-anphunl-v1.0.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-anphunl-v1.0-r2/voices-vietnamese-anphunl-v1.0.raw.bin",
+              "local_name": "voices-vietnamese-anphunl-v1.0.raw.bin",
+              "format": "raw-float32-le",
+              "size": 7311360,
+              "sha256": "81294f38fb6e81a5780e1fbc0301d1425777257dcc6f691e8d52e32fe25180f6",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little"
+              }
+            }
+          ],
+          "provenance": {
+            "source_repository": "contextboxai/Kokoro-Vietnamese",
+            "source_revision": "9f210d622209fcc216fe2ac6159fed2ff381cb8a",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "vi-ngoc-huyen": {
+      "model_version": "1.0",
+      "display_name": "Kokoro Vietnamese (Ngọc Huyền)",
+      "runtime_available": true,
+      "language_codes": [
+        "vi"
+      ],
+      "frontend": "vig2p-v1",
+      "frontend_display_name": "vig2p Vietnamese",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "ngoc_huyen",
+        "voices": [
+          "ngoc_huyen"
+        ],
+        "voice_metadata": {
+          "ngoc_huyen": {
+            "gender": "female",
+            "language": "vi",
+            "locale": "vi",
+            "language_label": "Vietnamese"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "dinhthuan/kokoro-vi-ngoc-huyen"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-vietnamese-ngoc-huyen-v1.0-r2",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "vi-ngoc-huyen",
+          "release_tag": "model-files-vietnamese-ngoc-huyen-v1.0-r2",
+          "release_version": 2,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-ngoc-huyen-v1.0-r2/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 48481,
+              "sha256": "9686534f64f00437bf45d63e645ce06439c702bb3403345774d3776920489239"
+            },
+            {
+              "id": "config-config-vietnamese-ngoc-huyen-v1.0",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-ngoc-huyen-v1.0-r2/config-vietnamese-ngoc-huyen-v1.0.json",
+              "local_name": "config-vietnamese-ngoc-huyen-v1.0.json",
+              "format": "json",
+              "size": 2351,
+              "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f"
+            },
+            {
+              "id": "model-kokoro-vietnamese-ngoc-huyen-v1.0",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-ngoc-huyen-v1.0-r2/kokoro-vietnamese-ngoc-huyen-v1.0.onnx",
+              "local_name": "kokoro-vietnamese-ngoc-huyen-v1.0.onnx",
+              "format": "onnx",
+              "size": 325510000,
+              "sha256": "3d0cebfd286b905f4a34605b13c7d0c647b03be7624f9cbf2c550f194fb55862",
+              "quality": "fp32"
+            },
+            {
+              "id": "voices-voices-vietnamese-ngoc-huyen-v1.0",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-ngoc-huyen-v1.0-r2/voices-vietnamese-ngoc-huyen-v1.0.npz",
+              "local_name": "voices-vietnamese-ngoc-huyen-v1.0.npz",
+              "format": "numpy-npz",
+              "size": 522514,
+              "sha256": "43fb78982e8d87b478b4aa616aabe85db8d7b3f444e6e318f2cb0e78dfe7bf35"
+            },
+            {
+              "id": "voices-voices-vietnamese-ngoc-huyen-v1.0.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-vietnamese-ngoc-huyen-v1.0-r2/voices-vietnamese-ngoc-huyen-v1.0.raw.bin",
+              "local_name": "voices-vietnamese-ngoc-huyen-v1.0.raw.bin",
+              "format": "raw-float32-le",
+              "size": 522240,
+              "sha256": "f7823e5598a615ad98146bedaa8dc558d254086e25eda1f7894d264ee33619e2",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little"
+              }
+            }
+          ],
+          "provenance": {
+            "source_repository": "dinhthuan/kokoro-vi-ngoc-huyen",
+            "source_revision": "8148f67cdcf732303a24ee8841b8b1817795bafd",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "ar-nabra": {
+      "model_version": "0.1",
+      "display_name": "Nabra-82M Arabic",
+      "runtime_available": true,
+      "language_codes": [
+        "ar"
+      ],
+      "frontend": "nabra-arabic-v1",
+      "frontend_display_name": "Arabic diacritizer + espeak-ng ar + Nabra cleanup",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "default",
+        "voices": [
+          "default"
+        ],
+        "voice_metadata": {
+          "default": {
+            "gender": "female",
+            "language": "ar",
+            "locale": "ar",
+            "language_label": "Arabic"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "input_ids": "int64",
+          "ref_s": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32"
+        },
+        "max_tokens": 510
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "marwanelamami/Nabra-82M-v0.1-ONNX"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-arabic-nabra-v0.1-r2",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "ar-nabra",
+          "release_tag": "model-files-arabic-nabra-v0.1-r2",
+          "release_version": 2,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-arabic-nabra-v0.1-r2/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 1889,
+              "sha256": "6be5831753e0824ff1bfa15630bf4130a4a681302e7632b3716e878808cab348"
+            },
+            {
+              "id": "model-kokoro-arabic-nabra-v0.1",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-arabic-nabra-v0.1-r2/kokoro-arabic-nabra-v0.1.onnx",
+              "local_name": "kokoro-arabic-nabra-v0.1.onnx",
+              "format": "onnx",
+              "size": 325640055,
+              "sha256": "db5f6e0a6ff53efee533eca1b9905690a1e5d789e781dcc8e97fe716e0fa2fe7",
+              "quality": "fp32"
+            },
+            {
+              "id": "vocab-vocab-arabic-nabra-v0.1",
+              "role": "vocab",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-arabic-nabra-v0.1-r2/vocab-arabic-nabra-v0.1.json",
+              "local_name": "vocab-arabic-nabra-v0.1.json",
+              "format": "json",
+              "size": 1513,
+              "sha256": "04fca6a30e124ac7dd3c006cd531af278e4b68f320171e4389adb0cb6e5cf486"
+            },
+            {
+              "id": "voices-voices-arabic-nabra-v0.1",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-arabic-nabra-v0.1-r2/voices-arabic-nabra-v0.1.npz",
+              "local_name": "voices-arabic-nabra-v0.1.npz",
+              "format": "numpy-npz",
+              "size": 522508,
+              "sha256": "cc817643ee2f35a9314365c5d08c6dd0853176c7d06ba9db669567ca719f8334"
+            },
+            {
+              "id": "voices-voices-arabic-nabra-v0.1.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-arabic-nabra-v0.1-r2/voices-arabic-nabra-v0.1.raw.bin",
+              "local_name": "voices-arabic-nabra-v0.1.raw.bin",
+              "format": "raw-float32-le",
+              "size": 522240,
+              "sha256": "129d447a7c9bdce1d5b6cb5ecb789bbfd9f427b7775131a97dfa5638583b3b92",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little",
+                "voice_count": 1
+              }
+            }
+          ],
+          "provenance": {
+            "source_repository": null,
+            "source_revision": null,
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "de-crane": {
+      "model_version": "1.0",
+      "display_name": "Kokoro German Kerstin (Crane)",
+      "runtime_available": true,
+      "language_codes": [
+        "de"
+      ],
+      "frontend": "german-ipa-v1",
+      "frontend_display_name": "German IPA compatible frontend",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "default",
+        "voices": [
+          "default"
+        ],
+        "voice_metadata": {
+          "default": {
+            "gender": "female",
+            "language": "de",
+            "locale": "de",
+            "language_label": "German"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "input_ids": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32"
+        },
+        "max_tokens": 510
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "crane-local-ai/Kokoro-82M-v1.0-German-ONNX"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-german-kerstin-v1.0",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "de-crane",
+          "release_tag": "model-files-german-kerstin-v1.0",
+          "release_version": 1,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "model-kokoro-german-kerstin-v1.0",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-kerstin-v1.0/kokoro-german-kerstin-v1.0.onnx",
+              "local_name": "kokoro-german-kerstin-v1.0.onnx",
+              "format": "onnx",
+              "size": 336987712,
+              "sha256": "98d6d6247ba01a850f5a0cac007c0f603d30256f490dc2b7d16f31dc1502814c",
+              "quality": "fp32"
+            },
+            {
+              "id": "voices-voices-german-kerstin-v1.0",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-kerstin-v1.0/voices-german-kerstin-v1.0.npz",
+              "local_name": "voices-german-kerstin-v1.0.npz",
+              "format": "numpy-npz",
+              "size": 522514,
+              "sha256": "c57f06f9d7f2a44c9682a589502318c4f4838f4e022eaf44728eddb7b58f1ff0"
+            },
+            {
+              "id": "voices-voices-german-kerstin-v1.0.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-kerstin-v1.0/voices-german-kerstin-v1.0.raw.bin",
+              "local_name": "voices-german-kerstin-v1.0.raw.bin",
+              "format": "raw-float32-le",
+              "size": 522240,
+              "sha256": "f96576f656c58221b42ce46c74398dc2a6ffc03b8408abe530d85ebd717ca062",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little",
+                "voice_count": 1
+              }
+            },
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-kerstin-v1.0/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 1589,
+              "sha256": "7ecc13581a29dc5c5464402f0c382a8a6f7e29746c7844218bcd70406315c10c"
+            },
+            {
+              "id": "config-config-german-kerstin-v1.0",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-kerstin-v1.0/config-german-kerstin-v1.0.json",
+              "local_name": "config-german-kerstin-v1.0.json",
+              "format": "json",
+              "size": 44,
+              "sha256": "df34b4f930b23447cd4dc410fabfb42eb3f24e803e6c3f97d618fb359380a36f"
+            }
+          ],
+          "provenance": {
+            "source_repository": null,
+            "source_revision": null,
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "he-hebrew-nc": {
+      "model_version": "1.0",
+      "display_name": "Kokoro Hebrew NC",
+      "runtime_available": false,
+      "language_codes": [
+        "he"
+      ],
+      "frontend": "pykokoro-native-v1",
+      "frontend_display_name": "Hebrew-specific G2P",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "default",
+        "voices": [
+          "default"
+        ]
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32"
+        },
+        "max_tokens": 510
+      },
+      "license": {
+        "declared": "Non-commercial; original gated model/dataset terms apply",
+        "redistribution": "restricted",
+        "source_repository": "thewh1teagle/kokoro-hebrew-nc"
+      },
+      "mirror_policy": "optional",
+      "distributions": []
+    },
+    "sv-joakim": {
+      "model_version": "1.1",
+      "display_name": "Kokoro Swedish (Joakim multi-speaker)",
+      "runtime_available": true,
+      "language_codes": [
+        "sv"
+      ],
+      "frontend": "kokorog2p-sv-v1",
+      "frontend_display_name": "kokorog2p Swedish",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "Alice",
+        "voices": [
+          "Alice",
+          "Anton",
+          "Björn",
+          "Ebba",
+          "Elsa",
+          "Greta",
+          "Lars",
+          "Nils",
+          "Oskar",
+          "Stina"
+        ],
+        "voice_metadata": {
+          "Alice": {
+            "gender": "female",
+            "language": "sv",
+            "locale": "sv",
+            "language_label": "Swedish"
+          },
+          "Anton": {
+            "gender": "male",
+            "language": "sv",
+            "locale": "sv",
+            "language_label": "Swedish"
+          },
+          "Björn": {
+            "gender": "male",
+            "language": "sv",
+            "locale": "sv",
+            "language_label": "Swedish"
+          },
+          "Ebba": {
+            "gender": "female",
+            "language": "sv",
+            "locale": "sv",
+            "language_label": "Swedish"
+          },
+          "Elsa": {
+            "gender": "female",
+            "language": "sv",
+            "locale": "sv",
+            "language_label": "Swedish"
+          },
+          "Greta": {
+            "gender": "female",
+            "language": "sv",
+            "locale": "sv",
+            "language_label": "Swedish"
+          },
+          "Lars": {
+            "gender": "male",
+            "language": "sv",
+            "locale": "sv",
+            "language_label": "Swedish"
+          },
+          "Nils": {
+            "gender": "male",
+            "language": "sv",
+            "locale": "sv",
+            "language_label": "Swedish"
+          },
+          "Oskar": {
+            "gender": "male",
+            "language": "sv",
+            "locale": "sv",
+            "language_label": "Swedish"
+          },
+          "Stina": {
+            "gender": "female",
+            "language": "sv",
+            "locale": "sv",
+            "language_label": "Swedish"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "Joakim/kokoro-sv-voices"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-swedish-v1.1-r2",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "sv-joakim",
+          "release_tag": "model-files-swedish-v1.1-r2",
+          "release_version": 2,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-swedish-v1.1-r2/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 70268,
+              "sha256": "0fa3bb08465fe48b7af1782a7af96a45a86661a260cbae4d86afedc3c2d12b27"
+            },
+            {
+              "id": "config-config-swedish-v1.1",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-swedish-v1.1-r2/config-swedish-v1.1.json",
+              "local_name": "config-swedish-v1.1.json",
+              "format": "json",
+              "size": 2351,
+              "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f"
+            },
+            {
+              "id": "model-kokoro-swedish-v1.1",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-swedish-v1.1-r2/kokoro-swedish-v1.1.onnx",
+              "local_name": "kokoro-swedish-v1.1.onnx",
+              "format": "onnx",
+              "size": 325529497,
+              "sha256": "33b63b9606818e85da054735c8da1bb55c68decc5f28ceaff257a18b09b3d6e1",
+              "quality": "fp32"
+            },
+            {
+              "id": "voices-voices-swedish-v1.1",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-swedish-v1.1-r2/voices-swedish-v1.1.npz",
+              "local_name": "voices-swedish-v1.1.npz",
+              "format": "numpy-npz",
+              "size": 5224836,
+              "sha256": "7e6f98ad71ceca5b6eb187f1cde8c64af10614d42bed44004cf41f286979a526"
+            },
+            {
+              "id": "voices-voices-swedish-v1.1.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-swedish-v1.1-r2/voices-swedish-v1.1.raw.bin",
+              "local_name": "voices-swedish-v1.1.raw.bin",
+              "format": "raw-float32-le",
+              "size": 5222400,
+              "sha256": "d91053a2a96fbfd66887b7f1a9485d8cacb28edffcb5320f9201ecdfa2e948fb",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little"
+              }
+            }
+          ],
+          "provenance": {
+            "source_repository": "Joakim/kokoro-sv-voices",
+            "source_revision": "2c7968d59c2fda1667e9e3ff0dd9967150a53f74",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "de-thorsten": {
+      "model_version": "1.1.4",
+      "display_name": "Kokoro German Thorsten",
+      "runtime_available": true,
+      "language_codes": [
+        "de"
+      ],
+      "frontend": "kokorog2p-de-thorsten-v1",
+      "frontend_display_name": "German Kokoro G2P + Thorsten short-ü normalization",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "thorsten",
+        "voices": [
+          "thorsten"
+        ],
+        "voice_metadata": {
+          "thorsten": {
+            "gender": "male",
+            "language": "de",
+            "locale": "de",
+            "language_label": "German"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "Thorsten-Voice/Kokoro"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-german-thorsten-v1.1.4",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "de-thorsten",
+          "release_tag": "model-files-german-thorsten-v1.1.4",
+          "release_version": 1,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-thorsten-v1.1.4/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 46019,
+              "sha256": "25bff353a9a30fb8405333391c9affeceb2c4579c5dc5c1ee09c623e8252dc90"
+            },
+            {
+              "id": "config-config-german-thorsten-v1.1.4",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-thorsten-v1.1.4/config-german-thorsten-v1.1.4.json",
+              "local_name": "config-german-thorsten-v1.1.4.json",
+              "format": "json",
+              "size": 2351,
+              "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f"
+            },
+            {
+              "id": "model-kokoro-german-thorsten-v1.1.4",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-thorsten-v1.1.4/kokoro-german-thorsten-v1.1.4.onnx",
+              "local_name": "kokoro-german-thorsten-v1.1.4.onnx",
+              "format": "onnx",
+              "size": 325510011,
+              "sha256": "51bdee34625167ac7ec5d3224b97ff7cacbbe9aa8b67762088beebe44e338b04",
+              "quality": "fp32"
+            },
+            {
+              "id": "voices-voices-german-thorsten-v1.1.4",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-thorsten-v1.1.4/voices-german-thorsten-v1.1.4.npz",
+              "local_name": "voices-german-thorsten-v1.1.4.npz",
+              "format": "numpy-npz",
+              "size": 522510,
+              "sha256": "cebba0f7695cf7361cf87196c68d18af7b3aaf31460223a258491e34fc89db80"
+            },
+            {
+              "id": "voices-voices-german-thorsten-v1.1.4.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-thorsten-v1.1.4/voices-german-thorsten-v1.1.4.raw.bin",
+              "local_name": "voices-german-thorsten-v1.1.4.raw.bin",
+              "format": "raw-float32-le",
+              "size": 522240,
+              "sha256": "3195c20800f7684494a94b64f30928b9b22ffab1aa46175c784c93ba084e44c5",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little"
+              }
+            }
+          ],
+          "provenance": {
+            "source_repository": null,
+            "source_revision": null,
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "th-wayu": {
+      "model_version": "1",
+      "display_name": "th-wayu",
+      "runtime_available": true,
+      "language_codes": [
+        "th"
+      ],
+      "frontend": "kokorog2p-th-wayu-v1",
+      "frontend_display_name": "kokorog2p-th-wayu-v1",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "split-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "f_young_clear",
+        "voices": [
+          "f_teen_bright",
+          "f_young_bright",
+          "f_young_clear",
+          "f_young_warm",
+          "f_mid_clear",
+          "f_mid_warm",
+          "f_elderly_soft",
+          "f_elderly_low",
+          "m_teen_bright",
+          "m_young_clear",
+          "m_mid_warm",
+          "m_elderly_deep"
+        ],
+        "voice_metadata": {
+          "f_teen_bright": {
+            "gender": "female",
+            "language": "th",
+            "locale": "th",
+            "language_label": "Thai"
+          },
+          "f_young_bright": {
+            "gender": "female",
+            "language": "th",
+            "locale": "th",
+            "language_label": "Thai"
+          },
+          "f_young_clear": {
+            "gender": "female",
+            "language": "th",
+            "locale": "th",
+            "language_label": "Thai"
+          },
+          "f_young_warm": {
+            "gender": "female",
+            "language": "th",
+            "locale": "th",
+            "language_label": "Thai"
+          },
+          "f_mid_clear": {
+            "gender": "female",
+            "language": "th",
+            "locale": "th",
+            "language_label": "Thai"
+          },
+          "f_mid_warm": {
+            "gender": "female",
+            "language": "th",
+            "locale": "th",
+            "language_label": "Thai"
+          },
+          "f_elderly_soft": {
+            "gender": "female",
+            "language": "th",
+            "locale": "th",
+            "language_label": "Thai"
+          },
+          "f_elderly_low": {
+            "gender": "female",
+            "language": "th",
+            "locale": "th",
+            "language_label": "Thai"
+          },
+          "m_teen_bright": {
+            "gender": "male",
+            "language": "th",
+            "locale": "th",
+            "language_label": "Thai"
+          },
+          "m_young_clear": {
+            "gender": "male",
+            "language": "th",
+            "locale": "th",
+            "language_label": "Thai"
+          },
+          "m_mid_warm": {
+            "gender": "male",
+            "language": "th",
+            "locale": "th",
+            "language_label": "Thai"
+          },
+          "m_elderly_deep": {
+            "gender": "male",
+            "language": "th",
+            "locale": "th",
+            "language_label": "Thai"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "input_ids": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "component": "prosody",
+          "output": "pred_dur",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        },
+        "components": {
+          "prosody": {
+            "inputs": {
+              "input_ids": "int64",
+              "style_dur": "float32",
+              "speed": "float32"
+            },
+            "outputs": {
+              "pred_dur": "int64",
+              "d": "float32",
+              "t_en": "float32"
+            }
+          },
+          "curves": {
+            "inputs": {
+              "en": "float32",
+              "style_dur": "float32"
+            },
+            "outputs": {
+              "f0_curve": "float32",
+              "n_curve": "float32"
+            }
+          },
+          "decoder": {
+            "inputs": {
+              "asr": "float32",
+              "f0_curve": "float32",
+              "n_curve": "float32",
+              "style_acou": "float32",
+              "har": "float32"
+            },
+            "outputs": {
+              "audio": "float32"
+            }
+          }
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "kunato/wayu-kokoro-thai-v1"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-thai-wayu-v1",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "th-wayu",
+          "release_tag": "model-files-thai-wayu-v1",
+          "release_version": 1,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "model-kokoro-thai-wayu-v1-prosody-fp32",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-thai-wayu-v1/kokoro-thai-wayu-v1-prosody-fp32.onnx",
+              "local_name": "kokoro-thai-wayu-v1-prosody-fp32.onnx",
+              "format": "onnx",
+              "size": 78259639,
+              "sha256": "cab0963ab960a43e12cb2b2a232fd712bd5c0b369e86ad0c18090b81aa4eee35",
+              "quality": "fp32",
+              "component": "prosody"
+            },
+            {
+              "id": "model-kokoro-thai-wayu-v1-curves-fp32",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-thai-wayu-v1/kokoro-thai-wayu-v1-curves-fp32.onnx",
+              "local_name": "kokoro-thai-wayu-v1-curves-fp32.onnx",
+              "format": "onnx",
+              "size": 33721740,
+              "sha256": "bc7c0a7c4e1a44c301143f9d1d34686b9a73dff7e577284a8781b0e428b17d1d",
+              "quality": "fp32",
+              "component": "curves"
+            },
+            {
+              "id": "model-kokoro-thai-wayu-v1-decoder-fp32",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-thai-wayu-v1/kokoro-thai-wayu-v1-decoder-fp32.onnx",
+              "local_name": "kokoro-thai-wayu-v1-decoder-fp32.onnx",
+              "format": "onnx",
+              "size": 213445776,
+              "sha256": "e512c7e8cd05aefe1702b5f10581247a41b1c774a92c6a0d4538cad3a52d162b",
+              "quality": "fp32",
+              "component": "decoder"
+            },
+            {
+              "id": "config-onnx-manifest-thai-wayu-v1",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-thai-wayu-v1/onnx-manifest-thai-wayu-v1.json",
+              "local_name": "onnx-manifest-thai-wayu-v1.json",
+              "format": "json",
+              "size": 1309,
+              "sha256": "fe7b451284fe52449e45241c87b3306cd7a0f5169c58ac345e1eb6e912417910"
+            },
+            {
+              "id": "metadata-source-params-thai-wayu-v1",
+              "role": "metadata",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-thai-wayu-v1/source-params-thai-wayu-v1.npz",
+              "local_name": "source-params-thai-wayu-v1.npz",
+              "format": "numpy-npz",
+              "size": 870,
+              "sha256": "9e820cc13e81d378c47e55e87382e7cd5579b50f5d9bbdf19663e721b5b1f1cc"
+            },
+            {
+              "id": "metadata-styles-thai-wayu-v1",
+              "role": "metadata",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-thai-wayu-v1/styles-thai-wayu-v1.npz",
+              "local_name": "styles-thai-wayu-v1.npz",
+              "format": "numpy-npz",
+              "size": 15122,
+              "sha256": "25eeaf8e886ac969c0b87b7be7f717e6f5a6a0fa42ad3dacbd379bfe310c495d"
+            },
+            {
+              "id": "voices-voices-thai-wayu-v1",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-thai-wayu-v1/voices-thai-wayu-v1.npz",
+              "local_name": "voices-thai-wayu-v1.npz",
+              "format": "numpy-npz",
+              "size": 6294562,
+              "sha256": "4a75ac3a5f25d2cffdd5272192e898ea2f23da6b3895650f19d95abd8fe32c5f"
+            }
+          ],
+          "provenance": {
+            "source_repository": "kunato/wayu-kokoro-thai-v1",
+            "source_revision": "50d7f60e41ac118e5bb92b0ba52c30bb7830103c",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "kk-anuarsv": {
+      "model_version": "1",
+      "display_name": "Kokoro Kazakh (AnuarSv km_m1)",
+      "runtime_available": true,
+      "language_codes": [
+        "kk"
+      ],
+      "frontend": "kokorog2p-kk-v1",
+      "frontend_display_name": "kokorog2p Kazakh",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "km_m1",
+        "voices": [
+          "km_m1"
+        ],
+        "voice_metadata": {
+          "km_m1": {
+            "gender": "male",
+            "language": "kk",
+            "locale": "kk",
+            "language_label": "Kazakh"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "AnuarSv/kokoro-tts-kazakh"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-kazakh-anuarsv-v1",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "kk-anuarsv",
+          "release_tag": "model-files-kazakh-anuarsv-v1",
+          "release_version": 1,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "model-kokoro-kazakh-anuarsv-v1",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-kazakh-anuarsv-v1/kokoro-kazakh-anuarsv-v1.onnx",
+              "local_name": "kokoro-kazakh-anuarsv-v1.onnx",
+              "format": "onnx",
+              "size": 325662871,
+              "sha256": "a7f4c6c84cf280655a1dd3e8d5da011ba6fb34ecadb0ba047a8e469d42b94e87",
+              "quality": "fp32"
+            },
+            {
+              "id": "voices-voices-kazakh-anuarsv-v1",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-kazakh-anuarsv-v1/voices-kazakh-anuarsv-v1.npz",
+              "local_name": "voices-kazakh-anuarsv-v1.npz",
+              "format": "numpy-npz",
+              "size": 522504,
+              "sha256": "7ad3f00b5f81206459d6b74f98dfb7bf2b799400d2a35bd4306e7ad8ee3d3a77"
+            },
+            {
+              "id": "voices-voices-kazakh-anuarsv-v1.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-kazakh-anuarsv-v1/voices-kazakh-anuarsv-v1.raw.bin",
+              "local_name": "voices-kazakh-anuarsv-v1.raw.bin",
+              "format": "raw-float32-le",
+              "size": 522240,
+              "sha256": "e1cdc89c1d0abcfdbc189fce73a074dfa50b34d08321f9fe20126b8317c9b8f0",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little",
+                "voice_count": 1
+              }
+            },
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-kazakh-anuarsv-v1/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 2259,
+              "sha256": "bb80a1c060ae4c868a96fd0c7b1fc61fd03afff388d28f11ca038b79f34a831b"
+            },
+            {
+              "id": "config-config-kazakh-anuarsv-v1",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-kazakh-anuarsv-v1/config-kazakh-anuarsv-v1.json",
+              "local_name": "config-kazakh-anuarsv-v1.json",
+              "format": "json",
+              "size": 2351,
+              "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f"
+            }
+          ],
+          "provenance": {
+            "source_repository": null,
+            "source_revision": null,
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "ru-zaakirio-base": {
+      "model_version": "2",
+      "display_name": "Kokoro Russian (Zaakirio base)",
+      "runtime_available": true,
+      "language_codes": [
+        "ru"
+      ],
+      "frontend": "kokorog2p-ru-v1",
+      "frontend_display_name": "Zaakirio Russian stress-aware G2P",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "sveta",
+        "voices": [
+          "sveta",
+          "masha"
+        ],
+        "voice_metadata": {
+          "sveta": {
+            "gender": "female",
+            "language": "ru",
+            "locale": "ru",
+            "language_label": "Russian"
+          },
+          "masha": {
+            "gender": "female",
+            "language": "ru",
+            "locale": "ru",
+            "language_label": "Russian"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "OpenRAIL model weights; Apache-2.0 code",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "zaakirio/kokoro-ru"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-russian-zaakirio-base-v2",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "ru-zaakirio-base",
+          "release_tag": "model-files-russian-zaakirio-base-v2",
+          "release_version": 1,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-russian-zaakirio-base-v2/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 64354,
+              "sha256": "0f20a6f803636ff6158a33b81e56763a85f103eb836142c395910c53acf4de3d"
+            },
+            {
+              "id": "config-config-russian-zaakirio-base-v2",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-russian-zaakirio-base-v2/config-russian-zaakirio-base-v2.json",
+              "local_name": "config-russian-zaakirio-base-v2.json",
+              "format": "json",
+              "size": 2542,
+              "sha256": "e4da95d48ae0f937adeda8dd99a804941913327e6d7607a7a15de11abb69a120"
+            },
+            {
+              "id": "model-kokoro-russian-zaakirio-base-v2",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-russian-zaakirio-base-v2/kokoro-russian-zaakirio-base-v2.onnx",
+              "local_name": "kokoro-russian-zaakirio-base-v2.onnx",
+              "format": "onnx",
+              "size": 325510090,
+              "sha256": "1b25e548050d16cf06723726fd0d55bff1ea1beec3e60d68ba92c76d02406d53",
+              "quality": "fp32"
+            },
+            {
+              "id": "voices-voices-russian-zaakirio-base-v2",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-russian-zaakirio-base-v2/voices-russian-zaakirio-base-v2.npz",
+              "local_name": "voices-russian-zaakirio-base-v2.npz",
+              "format": "numpy-npz",
+              "size": 1044986,
+              "sha256": "277eeb7926f09bfd91a64bee5e3cc745eb839ebc142e2e56de827ca5afc92e4d"
+            },
+            {
+              "id": "voices-voices-russian-zaakirio-base-v2.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-russian-zaakirio-base-v2/voices-russian-zaakirio-base-v2.raw.bin",
+              "local_name": "voices-russian-zaakirio-base-v2.raw.bin",
+              "format": "raw-float32-le",
+              "size": 1044480,
+              "sha256": "614473e5650e2eaceec2459471cd0cd9ac3431ff2bde7c84cb4bdacef9f00916",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little"
+              }
+            }
+          ],
+          "provenance": {
+            "source_repository": "zaakirio/kokoro-ru",
+            "source_revision": "d649c57b239b18c4c384378127cbf01dba039bc1",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "ru-zaakirio-dima": {
+      "model_version": "2",
+      "display_name": "Kokoro Russian (Zaakirio Dima)",
+      "runtime_available": true,
+      "language_codes": [
+        "ru"
+      ],
+      "frontend": "kokorog2p-ru-v1",
+      "frontend_display_name": "Zaakirio Russian stress-aware G2P",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "dima",
+        "voices": [
+          "dima"
+        ],
+        "voice_metadata": {
+          "dima": {
+            "gender": "male",
+            "language": "ru",
+            "locale": "ru",
+            "language_label": "Russian"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "OpenRAIL model weights; Apache-2.0 code",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "zaakirio/kokoro-ru"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-russian-zaakirio-dima-v2",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "ru-zaakirio-dima",
+          "release_tag": "model-files-russian-zaakirio-dima-v2",
+          "release_version": 1,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-russian-zaakirio-dima-v2/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 64957,
+              "sha256": "b632c2ce04b65da525ec4d168fae640670378bfd364fcaa2352fd1838f68d9be"
+            },
+            {
+              "id": "config-config-russian-zaakirio-dima-v2",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-russian-zaakirio-dima-v2/config-russian-zaakirio-dima-v2.json",
+              "local_name": "config-russian-zaakirio-dima-v2.json",
+              "format": "json",
+              "size": 2542,
+              "sha256": "e4da95d48ae0f937adeda8dd99a804941913327e6d7607a7a15de11abb69a120"
+            },
+            {
+              "id": "model-kokoro-russian-zaakirio-dima-v2",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-russian-zaakirio-dima-v2/kokoro-russian-zaakirio-dima-v2.onnx",
+              "local_name": "kokoro-russian-zaakirio-dima-v2.onnx",
+              "format": "onnx",
+              "size": 325510063,
+              "sha256": "639c178e19c001336154b29c39a41cd1b3d38d58d55c6cb3940708d7c449f3db",
+              "quality": "fp32"
+            },
+            {
+              "id": "voices-voices-russian-zaakirio-dima-v2",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-russian-zaakirio-dima-v2/voices-russian-zaakirio-dima-v2.npz",
+              "local_name": "voices-russian-zaakirio-dima-v2.npz",
+              "format": "numpy-npz",
+              "size": 522502,
+              "sha256": "1f72ab156a48ab2bb9605d69e8ba3854be0d4757210380c79254ab1a19a6e825"
+            },
+            {
+              "id": "voices-voices-russian-zaakirio-dima-v2.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-russian-zaakirio-dima-v2/voices-russian-zaakirio-dima-v2.raw.bin",
+              "local_name": "voices-russian-zaakirio-dima-v2.raw.bin",
+              "format": "raw-float32-le",
+              "size": 522240,
+              "sha256": "e774e8859604164aa27c393fa4393c3a4ff2162d37911a39574551edbc801dcb",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little"
+              }
+            }
+          ],
+          "provenance": {
+            "source_repository": "zaakirio/kokoro-ru",
+            "source_revision": "d649c57b239b18c4c384378127cbf01dba039bc1",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "pt-eu-logus2k": {
+      "model_version": "1.0",
+      "display_name": "Kokoro European Portuguese (logus2k)",
+      "runtime_available": true,
+      "language_codes": [
+        "pt-pt"
+      ],
+      "frontend": "tts-eu-pt-v1",
+      "frontend_display_name": "European Portuguese via KokoroG2P + Lexphon",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "pt_eu",
+        "voices": [
+          "pt_eu"
+        ],
+        "voice_metadata": {
+          "pt_eu": {
+            "gender": "female",
+            "language": "pt",
+            "locale": "pt-PT",
+            "language_label": "European Portuguese"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "logus2k/kokoro_tts_eu_pt"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-portuguese-eu-pt-v1.0-r3",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "pt-eu-logus2k",
+          "release_tag": "model-files-portuguese-eu-pt-v1.0-r3",
+          "release_version": 3,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "attribution-UPSTREAM_README",
+              "role": "attribution",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-portuguese-eu-pt-v1.0-r3/UPSTREAM_README.md",
+              "local_name": "UPSTREAM_README.md",
+              "format": "markdown",
+              "size": 6776,
+              "sha256": "84188e1eef74f126114a7bc99bf8751fae7de5db9d7bb70e4c01e2a486c0281a"
+            },
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-portuguese-eu-pt-v1.0-r3/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 94385,
+              "sha256": "a47f0468def114deccd7a5505a027ee4f74f0a0c7de7f7b63984cb76454f6700"
+            },
+            {
+              "id": "config-config-portuguese-eu-pt-v1.0",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-portuguese-eu-pt-v1.0-r3/config-portuguese-eu-pt-v1.0.json",
+              "local_name": "config-portuguese-eu-pt-v1.0.json",
+              "format": "json",
+              "size": 2351,
+              "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f"
+            },
+            {
+              "id": "model-kokoro-portuguese-eu-pt-v1.0",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-portuguese-eu-pt-v1.0-r3/kokoro-portuguese-eu-pt-v1.0.onnx",
+              "local_name": "kokoro-portuguese-eu-pt-v1.0.onnx",
+              "format": "onnx",
+              "size": 325510089,
+              "sha256": "05c232c1a5c294afebb23656cef11d2c35e08191ce36a5904d72938e8b213ba8",
+              "quality": "fp32"
+            },
+            {
+              "id": "voices-voices-portuguese-eu-pt-v1.0",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-portuguese-eu-pt-v1.0-r3/voices-portuguese-eu-pt-v1.0.npz",
+              "local_name": "voices-portuguese-eu-pt-v1.0.npz",
+              "format": "numpy-npz",
+              "size": 522504,
+              "sha256": "dc75a534f1b6256e4f2f0cf45a3595a16f7974893e103151fe7329eb3cf93120"
+            },
+            {
+              "id": "voices-voices-portuguese-eu-pt-v1.0.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-portuguese-eu-pt-v1.0-r3/voices-portuguese-eu-pt-v1.0.raw.bin",
+              "local_name": "voices-portuguese-eu-pt-v1.0.raw.bin",
+              "format": "raw-float32-le",
+              "size": 522240,
+              "sha256": "6b91a570c1fe57d4af8ddde39a37d0fb3ebfcdfad7a8621ca0479ae18f53e3c3",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little"
+              }
+            }
+          ],
+          "provenance": {
+            "source_repository": "logus2k/kokoro_tts_eu_pt",
+            "source_revision": "dcf0404a6552e0cc2485446724091b4cd9b4cbae",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "de-anna": {
+      "model_version": "1",
+      "display_name": "Kokoro German Anna",
+      "runtime_available": true,
+      "language_codes": [
+        "de"
+      ],
+      "frontend": "german-ipa-v1",
+      "frontend_display_name": "German IPA via kokorog2p",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "df_anna",
+        "voices": [
+          "df_anna"
+        ],
+        "voice_metadata": {
+          "df_anna": {
+            "gender": "female",
+            "language": "de",
+            "locale": "de",
+            "language_label": "German"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "software-mansion/react-native-executorch-kokoro"
+      },
+      "mirror_policy": "preferred",
+      "distributions": [
+        {
+          "id": "github-model-files-german-software-mansion-anna-v1",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "de-anna",
+          "release_tag": "model-files-german-software-mansion-anna-v1",
+          "release_version": 1,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-software-mansion-anna-v1/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 39114,
+              "sha256": "18b6bdce6a347cb8ffe206931e2a3736c44bb65aab9769f1a686ecf40b485afe"
+            },
+            {
+              "id": "config-config-german-software-mansion-anna-v1",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-software-mansion-anna-v1/config-german-software-mansion-anna-v1.json",
+              "local_name": "config-german-software-mansion-anna-v1.json",
+              "format": "json",
+              "size": 2351,
+              "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f"
+            },
+            {
+              "id": "model-kokoro-german-software-mansion-anna-v1",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-software-mansion-anna-v1/kokoro-german-software-mansion-anna-v1.onnx",
+              "local_name": "kokoro-german-software-mansion-anna-v1.onnx",
+              "format": "onnx",
+              "size": 325510049,
+              "sha256": "71f176c8c8e7b1aefeaee63e7094bf20e83b76c83f4427c0c4fe0d4c8f2a5db0",
+              "quality": "fp32"
+            },
+            {
+              "id": "voices-voices-german-software-mansion-anna-v1",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-software-mansion-anna-v1/voices-german-software-mansion-anna-v1.npz",
+              "local_name": "voices-german-software-mansion-anna-v1.npz",
+              "format": "numpy-npz",
+              "size": 522508,
+              "sha256": "b16d3894d2a2d1af07170096e02da77473d0b5dee9e8ff67497b2ef2222ae37e"
+            },
+            {
+              "id": "voices-voices-german-software-mansion-anna-v1.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-german-software-mansion-anna-v1/voices-german-software-mansion-anna-v1.raw.bin",
+              "local_name": "voices-german-software-mansion-anna-v1.raw.bin",
+              "format": "raw-float32-le",
+              "size": 522240,
+              "sha256": "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little"
+              }
+            }
+          ],
+          "provenance": {
+            "source_repository": "software-mansion/react-native-executorch-kokoro",
+            "source_revision": "9a8b5878012e01a26dad2618068dc61215994785",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "pl-mateusz": {
+      "model_version": "1",
+      "display_name": "Kokoro Polish (Software Mansion Mateusz)",
+      "runtime_available": false,
+      "language_codes": [
+        "pl"
+      ],
+      "frontend": "phonemis-pl-v1",
+      "frontend_display_name": "Software Mansion Phonemis Polish",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "pm_mateusz",
+        "voices": [
+          "pm_mateusz"
+        ]
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "software-mansion/react-native-executorch-kokoro"
+      },
+      "mirror_policy": "preferred",
+      "distributions": []
+    },
+    "en-oddadmix-7m-distill": {
+      "model_version": "1.0",
+      "display_name": "en-oddadmix-7m-distill",
+      "runtime_available": true,
+      "language_codes": [
+        "en"
+      ],
+      "frontend": "pykokoro-native-v1",
+      "frontend_display_name": "pykokoro-native-v1",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "single-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "af_msa",
+        "voices": [
+          "af_msa"
+        ]
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "oddadmix/Kokoro-7M-Distill"
+      },
+      "mirror_policy": "optional",
+      "distributions": [
+        {
+          "id": "github-model-files-english-oddadmix-7m-distill-v2",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "en-oddadmix-7m-distill",
+          "release_tag": "model-files-english-oddadmix-7m-distill-v2",
+          "release_version": 2,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-english-oddadmix-7m-distill-v2/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 51141,
+              "sha256": "4aab3a4412fb09ca6023200c2fad21a60c543b868a182df88f1aec0f12a7df7e"
+            },
+            {
+              "id": "config-config-english-oddadmix-7m-distill-v1",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-english-oddadmix-7m-distill-v2/config-english-oddadmix-7m-distill-v1.json",
+              "local_name": "config-english-oddadmix-7m-distill-v1.json",
+              "format": "json",
+              "size": 2155,
+              "sha256": "4e203206481813c0d3cb9e1b8c308d54c10f9e416dd6931036deb2c7e03b241e"
+            },
+            {
+              "id": "model-kokoro-english-oddadmix-7m-distill-v1",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-english-oddadmix-7m-distill-v2/kokoro-english-oddadmix-7m-distill-v1.onnx",
+              "local_name": "kokoro-english-oddadmix-7m-distill-v1.onnx",
+              "format": "onnx",
+              "size": 30549683,
+              "sha256": "a0ef1ee6b848f8f0bae9d8e6dd17a24defb6a0922094129c2a0c9f73d4224216",
+              "quality": "fp32"
+            },
+            {
+              "id": "attribution-upstream-README",
+              "role": "attribution",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-english-oddadmix-7m-distill-v2/upstream-README.md",
+              "local_name": "upstream-README.md",
+              "format": "markdown",
+              "size": 3709,
+              "sha256": "8a7cf4764f6bb9ae9287d7a08ac8477f6411422dcd9dc10362a0e124c38a226a"
+            },
+            {
+              "id": "attribution-upstream-load_model",
+              "role": "attribution",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-english-oddadmix-7m-distill-v2/upstream-load_model.py",
+              "local_name": "upstream-load_model.py",
+              "format": "python",
+              "size": 1661,
+              "sha256": "8238a00f90822a7b73e2196922aa833f646183883cbfc16cc99bf6a0d94a17d6"
+            },
+            {
+              "id": "voices-voices-english-oddadmix-7m-distill-v1",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-english-oddadmix-7m-distill-v2/voices-english-oddadmix-7m-distill-v1.npz",
+              "local_name": "voices-english-oddadmix-7m-distill-v1.npz",
+              "format": "numpy-npz",
+              "size": 522506,
+              "sha256": "fbf92738b310d04cdba81d30084fad295590ce3809de1cf8998d9c85491e412e"
+            },
+            {
+              "id": "voices-voices-english-oddadmix-7m-distill-v1.raw",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-english-oddadmix-7m-distill-v2/voices-english-oddadmix-7m-distill-v1.raw.bin",
+              "local_name": "voices-english-oddadmix-7m-distill-v1.raw.bin",
+              "format": "raw-float32-le",
+              "size": 522240,
+              "sha256": "129d447a7c9bdce1d5b6cb5ecb789bbfd9f427b7775131a97dfa5638583b3b92",
+              "handling": {
+                "dtype": "float32",
+                "shape": [
+                  510,
+                  256
+                ],
+                "endianness": "little"
+              }
+            }
+          ],
+          "provenance": {
+            "source_repository": "oddadmix/Kokoro-7M-Distill",
+            "source_revision": "2ef3dfc29bb8db3d796b98a5cff0dbaef76f54cf",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "en-akinvox-cloning-v1": {
+      "model_version": "1.0.1",
+      "display_name": "AkinVox Kokoro Cloning v1",
+      "runtime_available": true,
+      "language_codes": [
+        "en"
+      ],
+      "frontend": "pykokoro-native-v1",
+      "frontend_display_name": "pykokoro-native-v1",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "cloning-onnx-v1",
+        "voice_mode": "reference",
+        "max_tokens": 510,
+        "speed_supported": false,
+        "style_dimensions": {
+          "acoustic": 128,
+          "duration": 128
+        },
+        "reference": {
+          "format": "akinvox-cloning-reference-v1",
+          "sample_rate": 24000,
+          "identity_sample_rate": 16000,
+          "min_seconds": 3.0,
+          "max_seconds": 30.0,
+          "memory_width": 192,
+          "style_width": 256
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "reference": "reference-conditioned"
+        },
+        "outputs": {
+          "audio": "float32"
+        },
+        "max_tokens": 510,
+        "components": {
+          "reference_wavlm": {
+            "inputs": {
+              "input_values": "float32"
+            },
+            "outputs": {
+              "wavlm": "float32"
+            }
+          },
+          "reference_encoders": {
+            "inputs": {
+              "mel": "float32"
+            },
+            "outputs": {
+              "raw_sdec": "float32",
+              "raw_spred": "float32"
+            }
+          },
+          "reference_mapper": {
+            "inputs": {
+              "mel": "float32",
+              "mel_lengths": "int64",
+              "reference_ids": "int64",
+              "reference_lengths": "int64",
+              "wavlm": "float32",
+              "raw_sdec": "float32",
+              "raw_spred": "float32"
+            },
+            "outputs": {
+              "style": "float32",
+              "reference_memory": "float32",
+              "reference_mask": "bool"
+            }
+          },
+          "prosody": {
+            "inputs": {
+              "input_ids": "int64",
+              "style_dur": "float32",
+              "reference_memory": "float32",
+              "reference_mask": "bool"
+            },
+            "outputs": {
+              "pred_dur": "int64",
+              "d": "float32",
+              "t_en": "float32"
+            }
+          },
+          "curves": {
+            "inputs": {
+              "en": "float32",
+              "style_dur": "float32"
+            },
+            "outputs": {
+              "f0_curve": "float32",
+              "n_curve": "float32"
+            }
+          },
+          "decoder": {
+            "inputs": {
+              "asr": "float32",
+              "f0_curve": "float32",
+              "n_curve": "float32",
+              "style_acou": "float32",
+              "har": "float32"
+            },
+            "outputs": {
+              "audio": "float32"
+            }
+          }
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0 for AkinVox code and weights, including commercial use; third-party components retain their own terms",
+        "redistribution": "publication approved with upstream component notices preserved",
+        "source_repository": "AKinvox/kokoro-cloning-v1"
+      },
+      "mirror_policy": "optional",
+      "distributions": [
+        {
+          "id": "github-model-files-en-akinvox-cloning-v1-r2",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "en-akinvox-cloning-v1",
+          "release_tag": "model-files-en-akinvox-cloning-v1-r2",
+          "release_version": 2,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "license-AkinVox-LICENSE",
+              "role": "license",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/AkinVox-LICENSE.txt",
+              "local_name": "AkinVox-LICENSE.txt",
+              "format": "text",
+              "size": 11358,
+              "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+              "component": "akinvox"
+            },
+            {
+              "id": "attribution-AkinVox-NOTICE",
+              "role": "attribution",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/AkinVox-NOTICE.txt",
+              "local_name": "AkinVox-NOTICE.txt",
+              "format": "text",
+              "size": 574,
+              "sha256": "8cbf60b9ed04b2e900b83daacc15d5e83e694031820429953984a93d49cde0bb",
+              "component": "akinvox"
+            },
+            {
+              "id": "attribution-AkinVox-THIRD_PARTY_LICENSES",
+              "role": "attribution",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/AkinVox-THIRD_PARTY_LICENSES.md",
+              "local_name": "AkinVox-THIRD_PARTY_LICENSES.md",
+              "format": "markdown",
+              "size": 2285,
+              "sha256": "f2dd3b0063c681b08586b548bcffd00ac2ef3153fe2632dc6bc0a54c89438f28",
+              "component": "akinvox"
+            },
+            {
+              "id": "license-Kokoro-LICENSE",
+              "role": "license",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/Kokoro-LICENSE.txt",
+              "local_name": "Kokoro-LICENSE.txt",
+              "format": "text",
+              "size": 11357,
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+              "component": "kokoro"
+            },
+            {
+              "id": "attribution-LICENSE_NOTICES",
+              "role": "attribution",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/LICENSE_NOTICES.md",
+              "local_name": "LICENSE_NOTICES.md",
+              "format": "markdown",
+              "size": 1534,
+              "sha256": "439809522015aa98efa86e88774f962e70ac18921092bbae6cda7d590cd2cb85",
+              "component": "license-notices"
+            },
+            {
+              "id": "license-StyleTTS2-LICENSE",
+              "role": "license",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/StyleTTS2-LICENSE.txt",
+              "local_name": "StyleTTS2-LICENSE.txt",
+              "format": "text",
+              "size": 1075,
+              "sha256": "7f023c12a1d6b25583506f6fc77f5287c7c71b65c0f886922f14153bcc07dfa9",
+              "component": "styletts2"
+            },
+            {
+              "id": "license-WavLM-CC-BY-SA-3.0",
+              "role": "license",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/WavLM-CC-BY-SA-3.0.txt",
+              "local_name": "WavLM-CC-BY-SA-3.0.txt",
+              "format": "text",
+              "size": 21153,
+              "sha256": "74295d561f60f770a4aa7525b71c0d119ec70422e9f5c601ee3c77e1b7822c91",
+              "component": "wavlm"
+            },
+            {
+              "id": "attribution-WavLM-MODEL_CARD",
+              "role": "attribution",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/WavLM-MODEL_CARD.md",
+              "local_name": "WavLM-MODEL_CARD.md",
+              "format": "markdown",
+              "size": 4052,
+              "sha256": "97f5513cde351b3adb4e182b60ec23154dadba7ca83e667ceace237177855b8e",
+              "component": "wavlm"
+            },
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 20485,
+              "sha256": "10a554610bc3846d3581115e589b0bdc782b32128babd3345905ac801ffd7c5f"
+            },
+            {
+              "id": "config-kokoro-akinvox-cloning-config-v1.0.1",
+              "role": "config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/kokoro-akinvox-cloning-config-v1.0.1.json",
+              "local_name": "kokoro-akinvox-cloning-config-v1.0.1.json",
+              "format": "json",
+              "size": 56733,
+              "sha256": "a5ef3fa79ab3125b61f606c2a0260ef7bb04ef714cdf9bf0260b9864b2630ea0"
+            },
+            {
+              "id": "model-kokoro-akinvox-cloning-curves-v1.0.1",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/kokoro-akinvox-cloning-curves-v1.0.1.onnx",
+              "local_name": "kokoro-akinvox-cloning-curves-v1.0.1.onnx",
+              "format": "onnx",
+              "size": 33721745,
+              "sha256": "ff8355b85e909ff4c59dd0dbc712b082b4d85b49aab1ce1f7e879cb5aadc5619",
+              "quality": "fp32",
+              "component": "curves"
+            },
+            {
+              "id": "model-kokoro-akinvox-cloning-decoder-v1.0.1",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/kokoro-akinvox-cloning-decoder-v1.0.1.onnx",
+              "local_name": "kokoro-akinvox-cloning-decoder-v1.0.1.onnx",
+              "format": "onnx",
+              "size": 213343523,
+              "sha256": "911822229be884f03799ac6bb232c78e4a5b4a0846c968190bea2431826a45c5",
+              "quality": "fp32",
+              "component": "decoder"
+            },
+            {
+              "id": "model-kokoro-akinvox-cloning-prosody-v1.0.1",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/kokoro-akinvox-cloning-prosody-v1.0.1.onnx",
+              "local_name": "kokoro-akinvox-cloning-prosody-v1.0.1.onnx",
+              "format": "onnx",
+              "size": 81045718,
+              "sha256": "7ff56c6a918803d5319939a80421e8c3f66d444913056ca6ce6b3ca63372ad76",
+              "quality": "fp32",
+              "component": "prosody"
+            },
+            {
+              "id": "model-kokoro-akinvox-cloning-reference-encoders-v1.0.1",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/kokoro-akinvox-cloning-reference-encoders-v1.0.1.onnx",
+              "local_name": "kokoro-akinvox-cloning-reference-encoders-v1.0.1.onnx",
+              "format": "onnx",
+              "size": 110790858,
+              "sha256": "5453c1f60777a5fb7af98e3009fff9737a9a0b5c77fe40391f1540ed59d7903a",
+              "quality": "fp32",
+              "component": "reference_encoders"
+            },
+            {
+              "id": "model-kokoro-akinvox-cloning-reference-mapper-v1.0.1",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/kokoro-akinvox-cloning-reference-mapper-v1.0.1.onnx",
+              "local_name": "kokoro-akinvox-cloning-reference-mapper-v1.0.1.onnx",
+              "format": "onnx",
+              "size": 18751277,
+              "sha256": "baeff0df966c119a27953b32feaa28968c6bd70fcf431f51bb111c305a22e98d",
+              "quality": "fp32",
+              "component": "reference_mapper"
+            },
+            {
+              "id": "model-kokoro-akinvox-cloning-reference-wavlm-v1.0.1",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/kokoro-akinvox-cloning-reference-wavlm-v1.0.1.onnx",
+              "local_name": "kokoro-akinvox-cloning-reference-wavlm-v1.0.1.onnx",
+              "format": "onnx",
+              "size": 401532758,
+              "sha256": "94c542bcfaf735be3290dbd9c1b3f77c81ab7583a8ca2f6bfc4dbf2dc894368c",
+              "quality": "fp32",
+              "component": "reference_wavlm"
+            },
+            {
+              "id": "metadata-kokoro-akinvox-cloning-source-params-v1.0.1",
+              "role": "metadata",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-en-akinvox-cloning-v1-r2/kokoro-akinvox-cloning-source-params-v1.0.1.npz",
+              "local_name": "kokoro-akinvox-cloning-source-params-v1.0.1.npz",
+              "format": "numpy-npz",
+              "size": 870,
+              "sha256": "9e820cc13e81d378c47e55e87382e7cd5579b50f5d9bbdf19663e721b5b1f1cc",
+              "component": "source_params"
+            }
+          ],
+          "provenance": {
+            "source_repository": "AKinvox/kokoro-cloning-v1",
+            "source_revision": "0094666f0a9038ce49789446eb8dd3ddfc848b43",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    },
+    "akinvox-multispeaker-v1": {
+      "model_version": "2026.10.07",
+      "display_name": "akinvox-multispeaker-v1",
+      "runtime_available": true,
+      "language_codes": [
+        "en",
+        "de"
+      ],
+      "frontend": "akinvox-multispeaker-v1",
+      "frontend_display_name": "akinvox-multispeaker-v1",
+      "sample_rate": 24000,
+      "runtime": {
+        "layout": "language-router-onnx-v1",
+        "max_tokens": 510,
+        "default_voice": "AV_ariala",
+        "voices": [
+          "AV_ariala",
+          "AV_brody",
+          "AV_david",
+          "AV_elliott",
+          "AV_ralph",
+          "AV_cori",
+          "AV_phil",
+          "AV_helen",
+          "AV_thorsten",
+          "AV_bernd",
+          "AV_eva_k",
+          "AV_karlsson",
+          "AV_kerstin",
+          "AV_mucky",
+          "AV_hokuspokus",
+          "AV_julia"
+        ],
+        "voice_mode": "static",
+        "language_codes": [
+          "en",
+          "de"
+        ],
+        "language_models": {
+          "en": "model_en",
+          "de": "model_de"
+        },
+        "voice_metadata": {
+          "AV_ariala": {
+            "gender": "unknown",
+            "language": "en",
+            "locale": "en",
+            "language_label": "English"
+          },
+          "AV_brody": {
+            "gender": "unknown",
+            "language": "en",
+            "locale": "en",
+            "language_label": "English"
+          },
+          "AV_david": {
+            "gender": "unknown",
+            "language": "en",
+            "locale": "en",
+            "language_label": "English"
+          },
+          "AV_elliott": {
+            "gender": "unknown",
+            "language": "en",
+            "locale": "en",
+            "language_label": "English"
+          },
+          "AV_ralph": {
+            "gender": "unknown",
+            "language": "en",
+            "locale": "en",
+            "language_label": "English"
+          },
+          "AV_cori": {
+            "gender": "unknown",
+            "language": "en",
+            "locale": "en",
+            "language_label": "English"
+          },
+          "AV_phil": {
+            "gender": "unknown",
+            "language": "en",
+            "locale": "en",
+            "language_label": "English"
+          },
+          "AV_helen": {
+            "gender": "unknown",
+            "language": "en",
+            "locale": "en",
+            "language_label": "English"
+          },
+          "AV_thorsten": {
+            "gender": "unknown",
+            "language": "de",
+            "locale": "de",
+            "language_label": "German"
+          },
+          "AV_bernd": {
+            "gender": "unknown",
+            "language": "de",
+            "locale": "de",
+            "language_label": "German"
+          },
+          "AV_eva_k": {
+            "gender": "unknown",
+            "language": "de",
+            "locale": "de",
+            "language_label": "German"
+          },
+          "AV_karlsson": {
+            "gender": "unknown",
+            "language": "de",
+            "locale": "de",
+            "language_label": "German"
+          },
+          "AV_kerstin": {
+            "gender": "unknown",
+            "language": "de",
+            "locale": "de",
+            "language_label": "German"
+          },
+          "AV_mucky": {
+            "gender": "unknown",
+            "language": "de",
+            "locale": "de",
+            "language_label": "German"
+          },
+          "AV_hokuspokus": {
+            "gender": "unknown",
+            "language": "de",
+            "locale": "de",
+            "language_label": "German"
+          },
+          "AV_julia": {
+            "gender": "unknown",
+            "language": "de",
+            "locale": "de",
+            "language_label": "German"
+          }
+        }
+      },
+      "onnx_contract": {
+        "inputs": {
+          "tokens": "int64",
+          "style": "float32",
+          "speed": "float32"
+        },
+        "outputs": {
+          "audio": "float32",
+          "duration": "int64"
+        },
+        "max_tokens": 510,
+        "timing": {
+          "kind": "token-duration-v1",
+          "output": "duration",
+          "unit": "frame",
+          "samples_per_frame": 600,
+          "includes_boundary_tokens": true
+        },
+        "components": {
+          "model_en": {
+            "inputs": {
+              "tokens": "int64",
+              "style": "float32",
+              "speed": "float32"
+            },
+            "outputs": {
+              "audio": "float32",
+              "duration": "int64"
+            }
+          },
+          "model_de": {
+            "inputs": {
+              "tokens": "int64",
+              "style": "float32",
+              "speed": "float32"
+            },
+            "outputs": {
+              "audio": "float32",
+              "duration": "int64"
+            }
+          }
+        }
+      },
+      "license": {
+        "declared": "Apache-2.0 for AkinVox adapter/exported weights; preserve bundled NOTICE and third-party attribution terms",
+        "redistribution": "allowed-with-upstream-terms",
+        "source_repository": "AKinvox/kokoro-multispeaker"
+      },
+      "mirror_policy": "optional",
+      "distributions": [
+        {
+          "id": "github-model-files-akinvox-multispeaker-v2026.10.07",
+          "provider": "github-release",
+          "transport": "https",
+          "release_key": "akinvox-multispeaker-v1",
+          "release_tag": "model-files-akinvox-multispeaker-v2026.10.07",
+          "release_version": 1,
+          "runtime_ready": true,
+          "artifacts": [
+            {
+              "id": "license-LICENSE",
+              "role": "license",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-akinvox-multispeaker-v2026.10.07/LICENSE",
+              "local_name": "LICENSE",
+              "format": "text",
+              "size": 11358,
+              "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+            },
+            {
+              "id": "attribution-NOTICE",
+              "role": "attribution",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-akinvox-multispeaker-v2026.10.07/NOTICE",
+              "local_name": "NOTICE",
+              "format": "text",
+              "size": 824,
+              "sha256": "59527eeb5f5893a041bb18e18d953b71ee4b86b142828ba327764e7358c283b0"
+            },
+            {
+              "id": "license-StyleTTS2-MIT",
+              "role": "license",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-akinvox-multispeaker-v2026.10.07/StyleTTS2-MIT.txt",
+              "local_name": "StyleTTS2-MIT.txt",
+              "format": "text",
+              "size": 1075,
+              "sha256": "7f023c12a1d6b25583506f6fc77f5287c7c71b65c0f886922f14153bcc07dfa9",
+              "component": "styletts2"
+            },
+            {
+              "id": "attribution-THIRD_PARTY",
+              "role": "attribution",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-akinvox-multispeaker-v2026.10.07/THIRD_PARTY.md",
+              "local_name": "THIRD_PARTY.md",
+              "format": "markdown",
+              "size": 3317,
+              "sha256": "c5cf7ecdea69bcd55cd46a9fdf427cd30e0ecc658974166be1a48e5ede989adf"
+            },
+            {
+              "id": "bundle-bundle",
+              "role": "bundle",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-akinvox-multispeaker-v2026.10.07/bundle.json",
+              "local_name": "bundle.json",
+              "format": "json",
+              "size": 153866,
+              "sha256": "102d40aa49fbbaecc035d83389433996f6bb97eccc2a955cd8f2a083bf64c0bc"
+            },
+            {
+              "id": "runtime-config-config-akinvox-multispeaker-v2026.10.07",
+              "role": "runtime-config",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-akinvox-multispeaker-v2026.10.07/config-akinvox-multispeaker-v2026.10.07.json",
+              "local_name": "config-akinvox-multispeaker-v2026.10.07.json",
+              "format": "json",
+              "size": 4370,
+              "sha256": "a906458489234730b3e7f24cd84c980e212cfee742e37869fa64302344254c74"
+            },
+            {
+              "id": "model-kokoro-akinvox-multispeaker-de-v2026.10.07",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-akinvox-multispeaker-v2026.10.07/kokoro-akinvox-multispeaker-de-v2026.10.07.onnx",
+              "local_name": "kokoro-akinvox-multispeaker-de-v2026.10.07.onnx",
+              "format": "onnx",
+              "size": 325511348,
+              "sha256": "96786492590a26c2538a175ebc2d5d6ff5d7d4f6ce83cae57ec0df8f804ecf26",
+              "quality": "fp32",
+              "component": "model_de"
+            },
+            {
+              "id": "model-kokoro-akinvox-multispeaker-en-v2026.10.07",
+              "role": "model",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-akinvox-multispeaker-v2026.10.07/kokoro-akinvox-multispeaker-en-v2026.10.07.onnx",
+              "local_name": "kokoro-akinvox-multispeaker-en-v2026.10.07.onnx",
+              "format": "onnx",
+              "size": 325511348,
+              "sha256": "236ab8c697cff92615121f786e7cd8f2c701577a2fdeb7677161237b049d1dcc",
+              "quality": "fp32",
+              "component": "model_en"
+            },
+            {
+              "id": "attribution-source-catalog-akinvox-multispeaker-v2026.10.07",
+              "role": "attribution",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-akinvox-multispeaker-v2026.10.07/source-catalog-akinvox-multispeaker-v2026.10.07.json",
+              "local_name": "source-catalog-akinvox-multispeaker-v2026.10.07.json",
+              "format": "json",
+              "size": 1016,
+              "sha256": "0645bf599c6b55e5354191de58d8f4e48f9b9c41b13cd13e22b7d43a2b1c7a08"
+            },
+            {
+              "id": "voices-voices-akinvox-multispeaker-v2026.10.07",
+              "role": "voices",
+              "url": "https://github.com/buchwandler/kokoro-onnx-models/releases/download/model-files-akinvox-multispeaker-v2026.10.07/voices-akinvox-multispeaker-v2026.10.07.npz",
+              "local_name": "voices-akinvox-multispeaker-v2026.10.07.npz",
+              "format": "numpy-npz",
+              "size": 8359858,
+              "sha256": "6e615f68961a8a7bd3ddbaa87949e4d1e2cbbab93d18ade3fa6a8a8951e282c7"
+            }
+          ],
+          "provenance": {
+            "source_repository": "AKinvox/kokoro-multispeaker",
+            "source_revision": "2b3fa45b39256382872823562da36d371a808e5a",
+            "transform": null,
+            "source_manifest": null
+          }
+        }
+      ]
+    }
+  }
+}

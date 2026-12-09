@@ -1,0 +1,672 @@
+{
+  "artifacts": [
+    {
+      "component": null,
+      "filename": "kokoro-v1.0.onnx",
+      "format": "onnx",
+      "metadata": {
+        "handling": null,
+        "id": "model-kokoro-v1.0"
+      },
+      "quality": "fp32",
+      "role": "model",
+      "sha256": "651ea8291843a92276a4a003581a215cb07d15e47dde6fcfb1b768f9a1682054",
+      "size": 325532171
+    },
+    {
+      "component": null,
+      "filename": "vocab-v1.0.json",
+      "format": "json",
+      "metadata": {
+        "handling": null,
+        "id": "vocab-vocab-v1.0"
+      },
+      "quality": null,
+      "role": "vocab",
+      "sha256": "f7fbd75b0e0a176525e3f233a8d21fa9a45f3bbc9dda6205c58a97c9fa0d5b3a",
+      "size": 1385
+    },
+    {
+      "component": null,
+      "filename": "voices-v1.0.npz",
+      "format": "numpy-npz",
+      "metadata": {
+        "handling": {
+          "dtype": "float32",
+          "members": [
+            "af_alloy",
+            "af_aoede",
+            "af_bella",
+            "af_heart",
+            "af_jessica",
+            "af_kore",
+            "af_nicole",
+            "af_nova",
+            "af_river",
+            "af_sarah",
+            "af_sky",
+            "am_adam",
+            "am_echo",
+            "am_eric",
+            "am_fenrir",
+            "am_liam",
+            "am_michael",
+            "am_onyx",
+            "am_puck",
+            "am_santa",
+            "bf_alice",
+            "bf_emma",
+            "bf_isabella",
+            "bf_lily",
+            "bm_daniel",
+            "bm_fable",
+            "bm_george",
+            "bm_lewis",
+            "ef_dora",
+            "em_alex",
+            "em_santa",
+            "ff_siwis",
+            "hf_alpha",
+            "hf_beta",
+            "hm_omega",
+            "hm_psi",
+            "if_sara",
+            "im_nicola",
+            "jf_alpha",
+            "jf_gongitsune",
+            "jf_nezumi",
+            "jf_tebukuro",
+            "jm_kumo",
+            "pf_dora",
+            "pm_alex",
+            "pm_santa",
+            "zf_xiaobei",
+            "zf_xiaoni",
+            "zf_xiaoxiao",
+            "zf_xiaoyi",
+            "zm_yunjian",
+            "zm_yunxi",
+            "zm_yunxia",
+            "zm_yunyang",
+            "af_ameliaearhart",
+            "af_libritts5338",
+            "am_libritts1272",
+            "am_libritts6241",
+            "am_vincentprice",
+            "bf_janegoodall",
+            "bm_davidattenborough"
+          ],
+          "rows": 510,
+          "style_width": 256,
+          "voice_count": 61
+        },
+        "id": "voices-voices-v1.0"
+      },
+      "quality": null,
+      "role": "voices",
+      "sha256": "701e76d5b9164d8ebbfca40c86f7ba4b4f862dfaf41beec2099a7b782f9bdea6",
+      "size": 27633375
+    },
+    {
+      "component": null,
+      "filename": "source-assets.json",
+      "format": "json",
+      "metadata": {
+        "handling": null,
+        "id": "metadata-source-assets"
+      },
+      "quality": null,
+      "role": "metadata",
+      "sha256": "55389162982141939bb0ddbe19044a18f421c5258ec93852e6700ca6875bbe27",
+      "size": 25267
+    }
+  ],
+  "default_voice": "af_heart",
+  "id": "v1.0",
+  "kind": "model",
+  "metadata": {
+    "cache_id": "v1.0--sel-31fac92aae0cf14b",
+    "distribution_choices": [
+      "github-model-files-v1.0-timestamped-r4"
+    ],
+    "distribution_id": "github-model-files-v1.0-timestamped-r4",
+    "frontend": "pykokoro-native-v1",
+    "language_codes": [
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "pt",
+      "zh"
+    ],
+    "model_version": "1.0",
+    "onnx_contract": {
+      "inputs": {
+        "input_ids": "int64",
+        "speed": "float32",
+        "style": "float32"
+      },
+      "max_tokens": 510,
+      "outputs": {
+        "durations": "float32",
+        "waveform": "float32"
+      },
+      "timing": {
+        "includes_boundary_tokens": true,
+        "kind": "token-duration-v1",
+        "output": "durations",
+        "samples_per_frame": 600,
+        "unit": "frame"
+      }
+    },
+    "release_tag": "model-files-v1.0-timestamped-r4",
+    "runtime": {
+      "default_voice": "af_heart",
+      "layout": "single-onnx-v1",
+      "max_tokens": 510,
+      "timings_output": "durations",
+      "voice_metadata": {
+        "af_alloy": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "af_ameliaearhart": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "af_aoede": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "af_bella": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "af_heart": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "af_jessica": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "af_kore": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "af_libritts5338": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "af_nicole": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "af_nova": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "af_river": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "af_sarah": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "af_sky": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "am_adam": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "am_echo": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "am_eric": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "am_fenrir": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "am_liam": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "am_libritts1272": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "am_libritts6241": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "am_michael": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "am_onyx": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "am_puck": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "am_santa": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "am_vincentprice": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "American English",
+          "locale": "en-US"
+        },
+        "bf_alice": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "British English",
+          "locale": "en-GB"
+        },
+        "bf_emma": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "British English",
+          "locale": "en-GB"
+        },
+        "bf_isabella": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "British English",
+          "locale": "en-GB"
+        },
+        "bf_janegoodall": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "British English",
+          "locale": "en-GB"
+        },
+        "bf_lily": {
+          "gender": "female",
+          "language": "en",
+          "language_label": "British English",
+          "locale": "en-GB"
+        },
+        "bm_daniel": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "British English",
+          "locale": "en-GB"
+        },
+        "bm_davidattenborough": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "British English",
+          "locale": "en-GB"
+        },
+        "bm_fable": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "British English",
+          "locale": "en-GB"
+        },
+        "bm_george": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "British English",
+          "locale": "en-GB"
+        },
+        "bm_lewis": {
+          "gender": "male",
+          "language": "en",
+          "language_label": "British English",
+          "locale": "en-GB"
+        },
+        "ef_dora": {
+          "gender": "female",
+          "language": "es",
+          "language_label": "Spanish",
+          "locale": "es"
+        },
+        "em_alex": {
+          "gender": "male",
+          "language": "es",
+          "language_label": "Spanish",
+          "locale": "es"
+        },
+        "em_santa": {
+          "gender": "male",
+          "language": "es",
+          "language_label": "Spanish",
+          "locale": "es"
+        },
+        "ff_siwis": {
+          "gender": "female",
+          "language": "fr",
+          "language_label": "French",
+          "locale": "fr"
+        },
+        "hf_alpha": {
+          "gender": "female",
+          "language": "hi",
+          "language_label": "Hindi",
+          "locale": "hi"
+        },
+        "hf_beta": {
+          "gender": "female",
+          "language": "hi",
+          "language_label": "Hindi",
+          "locale": "hi"
+        },
+        "hm_omega": {
+          "gender": "male",
+          "language": "hi",
+          "language_label": "Hindi",
+          "locale": "hi"
+        },
+        "hm_psi": {
+          "gender": "male",
+          "language": "hi",
+          "language_label": "Hindi",
+          "locale": "hi"
+        },
+        "if_sara": {
+          "gender": "female",
+          "language": "it",
+          "language_label": "Italian",
+          "locale": "it"
+        },
+        "im_nicola": {
+          "gender": "male",
+          "language": "it",
+          "language_label": "Italian",
+          "locale": "it"
+        },
+        "jf_alpha": {
+          "gender": "female",
+          "language": "ja",
+          "language_label": "Japanese",
+          "locale": "ja"
+        },
+        "jf_gongitsune": {
+          "gender": "female",
+          "language": "ja",
+          "language_label": "Japanese",
+          "locale": "ja"
+        },
+        "jf_nezumi": {
+          "gender": "female",
+          "language": "ja",
+          "language_label": "Japanese",
+          "locale": "ja"
+        },
+        "jf_tebukuro": {
+          "gender": "female",
+          "language": "ja",
+          "language_label": "Japanese",
+          "locale": "ja"
+        },
+        "jm_kumo": {
+          "gender": "male",
+          "language": "ja",
+          "language_label": "Japanese",
+          "locale": "ja"
+        },
+        "pf_dora": {
+          "gender": "female",
+          "language": "pt",
+          "language_label": "Portuguese",
+          "locale": "pt"
+        },
+        "pm_alex": {
+          "gender": "male",
+          "language": "pt",
+          "language_label": "Portuguese",
+          "locale": "pt"
+        },
+        "pm_santa": {
+          "gender": "male",
+          "language": "pt",
+          "language_label": "Portuguese",
+          "locale": "pt"
+        },
+        "zf_xiaobei": {
+          "gender": "female",
+          "language": "zh",
+          "language_label": "Chinese",
+          "locale": "zh"
+        },
+        "zf_xiaoni": {
+          "gender": "female",
+          "language": "zh",
+          "language_label": "Chinese",
+          "locale": "zh"
+        },
+        "zf_xiaoxiao": {
+          "gender": "female",
+          "language": "zh",
+          "language_label": "Chinese",
+          "locale": "zh"
+        },
+        "zf_xiaoyi": {
+          "gender": "female",
+          "language": "zh",
+          "language_label": "Chinese",
+          "locale": "zh"
+        },
+        "zm_yunjian": {
+          "gender": "male",
+          "language": "zh",
+          "language_label": "Chinese",
+          "locale": "zh"
+        },
+        "zm_yunxi": {
+          "gender": "male",
+          "language": "zh",
+          "language_label": "Chinese",
+          "locale": "zh"
+        },
+        "zm_yunxia": {
+          "gender": "male",
+          "language": "zh",
+          "language_label": "Chinese",
+          "locale": "zh"
+        },
+        "zm_yunyang": {
+          "gender": "male",
+          "language": "zh",
+          "language_label": "Chinese",
+          "locale": "zh"
+        }
+      },
+      "voices": [
+        "af_alloy",
+        "af_aoede",
+        "af_bella",
+        "af_heart",
+        "af_jessica",
+        "af_kore",
+        "af_nicole",
+        "af_nova",
+        "af_river",
+        "af_sarah",
+        "af_sky",
+        "am_adam",
+        "am_echo",
+        "am_eric",
+        "am_fenrir",
+        "am_liam",
+        "am_michael",
+        "am_onyx",
+        "am_puck",
+        "am_santa",
+        "bf_alice",
+        "bf_emma",
+        "bf_isabella",
+        "bf_lily",
+        "bm_daniel",
+        "bm_fable",
+        "bm_george",
+        "bm_lewis",
+        "ef_dora",
+        "em_alex",
+        "em_santa",
+        "ff_siwis",
+        "hf_alpha",
+        "hf_beta",
+        "hm_omega",
+        "hm_psi",
+        "if_sara",
+        "im_nicola",
+        "jf_alpha",
+        "jf_gongitsune",
+        "jf_nezumi",
+        "jf_tebukuro",
+        "jm_kumo",
+        "pf_dora",
+        "pm_alex",
+        "pm_santa",
+        "zf_xiaobei",
+        "zf_xiaoni",
+        "zf_xiaoxiao",
+        "zf_xiaoyi",
+        "zm_yunjian",
+        "zm_yunxi",
+        "zm_yunxia",
+        "zm_yunyang",
+        "af_ameliaearhart",
+        "af_libritts5338",
+        "am_libritts1272",
+        "am_libritts6241",
+        "am_vincentprice",
+        "bf_janegoodall",
+        "bm_davidattenborough"
+      ]
+    },
+    "selected_distribution": "github-model-files-v1.0-timestamped-r4",
+    "selected_quality": "fp32"
+  },
+  "sample_rate": 24000,
+  "schema": 3,
+  "storage_id": "v1.0--sel-31fac92aae0cf14b",
+  "system": "kokoro",
+  "voices": [
+    "af_alloy",
+    "af_aoede",
+    "af_bella",
+    "af_heart",
+    "af_jessica",
+    "af_kore",
+    "af_nicole",
+    "af_nova",
+    "af_river",
+    "af_sarah",
+    "af_sky",
+    "am_adam",
+    "am_echo",
+    "am_eric",
+    "am_fenrir",
+    "am_liam",
+    "am_michael",
+    "am_onyx",
+    "am_puck",
+    "am_santa",
+    "bf_alice",
+    "bf_emma",
+    "bf_isabella",
+    "bf_lily",
+    "bm_daniel",
+    "bm_fable",
+    "bm_george",
+    "bm_lewis",
+    "ef_dora",
+    "em_alex",
+    "em_santa",
+    "ff_siwis",
+    "hf_alpha",
+    "hf_beta",
+    "hm_omega",
+    "hm_psi",
+    "if_sara",
+    "im_nicola",
+    "jf_alpha",
+    "jf_gongitsune",
+    "jf_nezumi",
+    "jf_tebukuro",
+    "jm_kumo",
+    "pf_dora",
+    "pm_alex",
+    "pm_santa",
+    "zf_xiaobei",
+    "zf_xiaoni",
+    "zf_xiaoxiao",
+    "zf_xiaoyi",
+    "zm_yunjian",
+    "zm_yunxi",
+    "zm_yunxia",
+    "zm_yunyang",
+    "af_ameliaearhart",
+    "af_libritts5338",
+    "am_libritts1272",
+    "am_libritts6241",
+    "am_vincentprice",
+    "bf_janegoodall",
+    "bm_davidattenborough"
+  ]
+}

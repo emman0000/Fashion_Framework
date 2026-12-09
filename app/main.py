@@ -1,20 +1,46 @@
 import logging
 from contextlib import asynccontextmanager
+from threading import Lock, Thread
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import CORS_ORIGINS, llm_is_configured
 from app.api.routes import router
+from app.services.voice_service import VoiceServiceError, warm_local_voice
 
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("stockline")
+_kokoro_warm_lock = Lock()
+_kokoro_warm_started = False
+
+
+def _warm_kokoro_in_background() -> None:
+    """Best-effort local speech warm-up; text and API startup stay independent."""
+
+    try:
+        warm_local_voice()
+        logger.info("Local Kokoro voice is ready.")
+    except VoiceServiceError as exc:
+        logger.warning("Local Kokoro warm-up was skipped: %s", exc)
+
+
+def _start_kokoro_warmup_once() -> None:
+    """Avoid duplicate warm-ups across development reloads and test clients."""
+
+    global _kokoro_warm_started
+    with _kokoro_warm_lock:
+        if _kokoro_warm_started:
+            return
+        _kokoro_warm_started = True
+    Thread(target=_warm_kokoro_in_background, name="stockline-kokoro-warmup", daemon=True).start()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Stockline backend initialised.")
+    _start_kokoro_warmup_once()
 
     yield
 

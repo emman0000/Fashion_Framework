@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity, ArrowUpRight, ArrowUp, Boxes, BriefcaseBusiness,
   ChartNoAxesCombined, ChevronDown, Compass, LayoutDashboard,
-  Menu, MessageCircle, Package, Search, ShoppingBag, Sparkles,
+  Menu, MessageCircle, Mic, Package, Search, ShoppingBag, Sparkles,
   TrendingUp, X,
 } from "lucide-react";
 import "./App.css";
@@ -69,11 +69,13 @@ function formatHistoricalPrice(value) {
 }
 
 function Avatar({ type = "stylist", size = "large", active = false }) {
+  const image = type === "stylist" ? "/agents/Anna.png" : "/agents/Ralph.png";
+  const label = type === "stylist" ? "Anna, Stockline stylist" : "Ralph, Stockline business operator";
   return (
     <div className={`avatar avatar-${type} avatar-${size} ${active ? "avatar-active" : ""}`}>
       <div className="avatar-orbit orbit-one" />
       <div className="avatar-orbit orbit-two" />
-      <div className="avatar-core"><span>{type === "stylist" ? "✦" : "◈"}</span></div>
+      <img className="avatar-character" src={image} alt={label} />
       <div className="avatar-spark spark-one">✧</div>
       <div className="avatar-spark spark-two">·</div>
     </div>
@@ -253,6 +255,210 @@ function persistentUserId() {
   return identifier;
 }
 
+function browserPersonaVoice(experience, availableVoices) {
+  const preferredNames = experience === "customer"
+    ? /zira|aria|jenny|samantha|ava|hazel|susan|female/i
+    : /david|mark|guy|george|ravi|stefan|ryan|male/i;
+  const englishVoices = availableVoices.filter((voice) => voice.lang.toLowerCase().startsWith("en"));
+  return availableVoices.find((voice) => preferredNames.test(voice.name))
+    || englishVoices[experience === "customer" ? 1 : 0]
+    || availableVoices[experience === "customer" ? 1 : 0]
+    || null;
+}
+
+function VoiceTurnButton({ workspace, userId, sessionId, onTurnStart, onTurnText, onBusyChange, disabled }) {
+  const [state, setState] = useState("idle");
+  const [error, setError] = useState("");
+  const [systemVoices, setSystemVoices] = useState([]);
+  const recorderRef = useRef(null);
+  const streamRef = useRef(null);
+  const speechAbortRef = useRef(null);
+  const spokenTextRef = useRef("");
+
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return undefined;
+    const loadVoices = () => setSystemVoices(window.speechSynthesis.getVoices());
+    loadVoices();
+    window.speechSynthesis.addEventListener?.("voiceschanged", loadVoices);
+    return () => window.speechSynthesis.removeEventListener?.("voiceschanged", loadVoices);
+  }, []);
+
+  const label = {
+    idle: "HOLD TO SPEAK",
+    listening: "LISTENING · RELEASE TO SEND",
+    thinking: "PROCESSING YOUR REQUEST",
+    preparing: "PREPARING LOCAL VOICE",
+    speaking: "STOCKLINE IS SPEAKING",
+  }[state];
+
+  function stopRecording() {
+    const recorder = recorderRef.current;
+    if (recorder && recorder.state === "recording") recorder.stop();
+  }
+
+  function speakWithBrowser(text, messageId) {
+    if (!("speechSynthesis" in window)) {
+      onTurnText(messageId, text, true);
+      setState("idle");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    const personaVoice = browserPersonaVoice(workspace, systemVoices);
+    if (personaVoice) utterance.voice = personaVoice;
+    utterance.rate = workspace === "customer" ? 1.08 : 0.9;
+    utterance.pitch = workspace === "customer" ? 1.18 : 0.78;
+    utterance.onboundary = (event) => onTurnText(messageId, text.slice(0, event.charIndex), false);
+    utterance.onend = () => { onTurnText(messageId, text, true); setState("idle"); };
+    utterance.onerror = () => { onTurnText(messageId, text, true); setState("idle"); };
+    window.speechSynthesis.speak(utterance);
+    setState("speaking");
+  }
+
+  function playSegment(segment, messageId) {
+    return new Promise((resolve) => {
+      const binary = window.atob(segment.audio_base64);
+      const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+      const audioUrl = URL.createObjectURL(new Blob([bytes], { type: segment.audio_mime_type || "audio/wav" }));
+      const audio = new Audio(audioUrl);
+      const priorText = spokenTextRef.current;
+      const separator = priorText ? " " : "";
+      const fullText = `${priorText}${separator}${segment.text}`;
+      const reveal = () => {
+        const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 1;
+        const letters = Math.max(1, Math.min(segment.text.length, Math.floor((audio.currentTime / duration) * segment.text.length)));
+        onTurnText(messageId, `${priorText}${separator}${segment.text.slice(0, letters)}`, false);
+      };
+      const finish = (played) => {
+        URL.revokeObjectURL(audioUrl);
+        if (played) {
+          spokenTextRef.current = fullText;
+          onTurnText(messageId, fullText, false);
+        }
+        resolve(played);
+      };
+      audio.onplay = () => { setState("speaking"); reveal(); };
+      audio.ontimeupdate = reveal;
+      audio.onended = () => finish(true);
+      audio.onerror = () => finish(false);
+      audio.play().catch(() => finish(false));
+    });
+  }
+
+  async function speakResponse(response, messageId) {
+    speechAbortRef.current?.abort();
+    const controller = new AbortController();
+    speechAbortRef.current = controller;
+    spokenTextRef.current = "";
+    setState("preparing");
+    try {
+      const speechResponse = await fetch(`${API_BASE}/api/voice/speech/stream/${workspace}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: response }),
+        signal: controller.signal,
+      });
+      if (!speechResponse.ok || !speechResponse.body) {
+        const data = await speechResponse.json().catch(() => ({}));
+        throw new Error(data.detail || "The local voice could not start.");
+      }
+      const reader = speechResponse.body.getReader();
+      const decoder = new TextDecoder();
+      let remainder = "";
+      let queue = Promise.resolve(true);
+      let streamFailure = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        remainder += decoder.decode(value, { stream: true });
+        const lines = remainder.split("\n");
+        remainder = lines.pop() || "";
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const event = JSON.parse(line);
+          if (event.type === "segment") queue = queue.then((played) => played && playSegment(event, messageId));
+          if (event.type === "error") streamFailure = event.detail || "The local voice could not continue.";
+        }
+      }
+      if (remainder.trim()) {
+        const event = JSON.parse(remainder);
+        if (event.type === "segment") queue = queue.then((played) => played && playSegment(event, messageId));
+        if (event.type === "error") streamFailure = event.detail || "The local voice could not continue.";
+      }
+      const played = await queue;
+      if (!played || streamFailure) throw new Error(streamFailure || "Audio playback was blocked.");
+      onTurnText(messageId, spokenTextRef.current || response, true);
+      setState("idle");
+    } catch (speechError) {
+      // Keep the entire answer and a complete fallback voice if local playback fails.
+      setError(speechError.message || "Local voice unavailable; using the system voice.");
+      speakWithBrowser(response, messageId);
+    } finally {
+      if (speechAbortRef.current === controller) speechAbortRef.current = null;
+    }
+  }
+
+  async function sendVoice(blob, mimeType) {
+    setState("thinking");
+    onBusyChange?.(true);
+    try {
+      const extension = mimeType.includes("mp4") ? "mp4" : mimeType.includes("ogg") ? "ogg" : "webm";
+      const formData = new FormData();
+      formData.append("audio", blob, `stockline-voice.${extension}`);
+      formData.append("user_id", userId);
+      if (sessionId) formData.append("session_id", sessionId);
+      const data = await requestApi(`/api/voice/turn/${workspace}`, { method: "POST", body: formData });
+      const messageId = onTurnStart(data);
+      onBusyChange?.(false);
+      void speakResponse(data.response, messageId);
+    } catch (requestError) {
+      setError(requestError.message || "Voice request failed.");
+      setState("idle");
+    } finally {
+      onBusyChange?.(false);
+    }
+  }
+
+  async function startRecording() {
+    if (disabled || state !== "idle") return;
+    setError("");
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error("Microphone access requires localhost or HTTPS and a supported browser.");
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
+      const candidates = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"];
+      const selected = candidates.find((mime) => MediaRecorder.isTypeSupported(mime));
+      const recorder = selected ? new MediaRecorder(stream, { mimeType: selected }) : new MediaRecorder(stream);
+      recorderRef.current = recorder;
+      const chunks = [];
+      recorder.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
+      recorder.onstop = () => {
+        stream.getTracks().forEach((track) => track.stop());
+        recorderRef.current = null;
+        streamRef.current = null;
+        const mimeType = recorder.mimeType || selected || "audio/webm";
+        const blob = new Blob(chunks, { type: mimeType });
+        if (blob.size) sendVoice(blob, mimeType);
+        else { setState("idle"); setError("No audio was captured. Please try again."); }
+      };
+      recorder.start();
+      setState("listening");
+    } catch (recordingError) {
+      setState("idle");
+      setError(recordingError.message || "Microphone access could not start.");
+    }
+  }
+
+  useEffect(() => () => {
+    if (recorderRef.current?.state === "recording") recorderRef.current.stop();
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    speechAbortRef.current?.abort();
+    window.speechSynthesis?.cancel();
+  }, []);
+
+  return <div className="voice-control"><div className={`voice-status ${state}`}><span className="voice-status-dot" />{label}</div><button type="button" className={`voice-button ${state}`} disabled={disabled || state === "thinking"} aria-label="Hold to speak" title={label} onPointerDown={startRecording} onPointerUp={stopRecording} onPointerCancel={stopRecording} onLostPointerCapture={stopRecording}><Mic size={18} /></button>{error && <div className="voice-error">{error}</div>}</div>;
+}
+
 function ChatPage({ workspace, chatAvailable }) {
   const isCustomer = workspace === "customer";
   const type = isCustomer ? "stylist" : "operator";
@@ -281,7 +487,22 @@ function ChatPage({ workspace, chatAvailable }) {
   }
 
   const suggestions = isCustomer ? ["Help me find summer essentials", "I like relaxed, neutral styles", "What would suit everyday wear?"] : ["Give me a business overview", "Analyse my product rankings", "Prepare a purchasing recommendation"];
-  return <motion.div className="chat-layout" key={workspace} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}><div className="chat-main"><div className="chat-welcome"><Avatar type={type} size="medium" active /><div className="eyebrow"><span className="live-dot" /> YOUR AI {isCustomer ? "STYLIST" : "OPERATIONS PARTNER"}</div><h1>{isCustomer ? <>Let&apos;s find your<br /><em>kind of style.</em></> : <>Let&apos;s make<br /><em>smarter moves.</em></>}</h1><p>{chatAvailable ? (isCustomer ? "Tell me what you are drawn to. We will find something that feels like you." : "Your business intelligence partner is ready. What should we look at first?") : "Add your Groq API key to enable live agent conversations. Connected analytics remain available now."}</p></div><div className="chat-messages">{messages.map((message, index) => <motion.div className={`chat-message ${message.role}`} key={`${message.role}-${index}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>{message.role === "assistant" && <Avatar type={type} size="small" />}<div className="message-bubble">{message.text}</div></motion.div>)}{loading && <div className="chat-message assistant"><Avatar type={type} size="small" active /><div className="message-bubble typing"><i /><i /><i /></div></div>}</div>{messages.length === 0 && chatAvailable && <div className="suggestion-list">{suggestions.map((suggestion) => <button key={suggestion} onClick={() => send(suggestion)}>{suggestion}<ArrowUpRight size={14} /></button>)}</div>}<form className="chat-composer" onSubmit={(event) => { event.preventDefault(); send(); }}><input value={input} onChange={(event) => setInput(event.target.value)} disabled={!chatAvailable} placeholder={chatAvailable ? (isCustomer ? "Tell your stylist what you are looking for…" : "Ask Stockline about your business…") : "Configure GROQ_API_KEY to enable chat"} /><button type="submit" disabled={!input.trim() || loading || !chatAvailable}><ArrowUp size={19} /></button></form><div className="chat-disclaimer">STOCKLINE AI · CONNECTED ANALYTICS · HUMAN REVIEW REQUIRED</div></div><aside className="chat-side"><div className="chat-side-art"><div className="art-ring" /><Avatar type={type} active /><span className="art-star">✳</span></div><div className="chat-side-copy"><div className="eyebrow">YOUR COMPANION</div><h3>{name}</h3><p>{isCustomer ? "A creative eye for your everyday. Here to make fashion feel more personal." : "A sharp mind for your business. Here to turn information into action."}</p></div><div className="chat-side-status"><span className={chatAvailable ? "live-dot" : ""} /> {chatAvailable ? "CONNECTED TO STOCKLINE" : "CHAT NEEDS API KEY"}</div></aside></motion.div>;
+  function startVoiceTurn(data) {
+    const messageId = window.crypto?.randomUUID?.() || `voice-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    setSessionId(data.session_id);
+    setMessages((previous) => [
+      ...previous,
+      { id: `${messageId}-user`, role: "user", text: data.transcript },
+      { id: messageId, role: "assistant", text: "", streaming: true },
+    ]);
+    return messageId;
+  }
+  function updateVoiceTurn(messageId, text, complete = false) {
+    setMessages((previous) => previous.map((message) => (
+      message.id === messageId ? { ...message, text, streaming: !complete } : message
+    )));
+  }
+  return <motion.div className="chat-layout" key={workspace} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}><div className="chat-main"><div className="chat-welcome"><Avatar type={type} size="medium" active /><div className="eyebrow"><span className="live-dot" /> YOUR AI {isCustomer ? "STYLIST" : "OPERATIONS PARTNER"}</div><h1>{isCustomer ? <>Let&apos;s find your<br /><em>kind of style.</em></> : <>Let&apos;s make<br /><em>smarter moves.</em></>}</h1><p>{chatAvailable ? (isCustomer ? "Tell me what you are drawn to. We will find something that feels like you." : "Your business intelligence partner is ready. What should we look at first?") : "Add your Groq API key to enable live agent conversations. Connected analytics remain available now."}</p></div><div className="chat-messages">{messages.map((message, index) => <motion.div className={`chat-message ${message.role}`} key={message.id || `${message.role}-${index}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>{message.role === "assistant" && <Avatar type={type} size="small" />}<div className={`message-bubble ${message.streaming && !message.text ? "typing" : ""}`}>{message.text || (message.streaming && <><i /><i /><i /></>)}</div></motion.div>)}{loading && <div className="chat-message assistant"><Avatar type={type} size="small" active /><div className="message-bubble typing"><i /><i /><i /></div></div>}</div>{messages.length === 0 && chatAvailable && <div className="suggestion-list">{suggestions.map((suggestion) => <button key={suggestion} onClick={() => send(suggestion)}>{suggestion}<ArrowUpRight size={14} /></button>)}</div>}<form className="chat-composer" onSubmit={(event) => { event.preventDefault(); send(); }}><input value={input} onChange={(event) => setInput(event.target.value)} disabled={!chatAvailable || loading} placeholder={chatAvailable ? (isCustomer ? "Tell your stylist what you are looking for…" : "Ask Stockline about your business…") : "Configure GROQ_API_KEY to enable chat"} /><div className="chat-composer-actions"><VoiceTurnButton workspace={workspace} userId={userId} sessionId={sessionId} onTurnStart={startVoiceTurn} onTurnText={updateVoiceTurn} onBusyChange={setLoading} disabled={!chatAvailable || loading} /><button type="submit" disabled={!input.trim() || loading || !chatAvailable} aria-label="Send message"><ArrowUp size={19} /></button></div></form><div className="chat-disclaimer">STOCKLINE AI · CONNECTED ANALYTICS · HUMAN REVIEW REQUIRED</div></div><aside className="chat-side"><div className="chat-side-art"><div className="art-ring" /><Avatar type={type} active /><span className="art-star">✳</span></div><div className="chat-side-copy"><div className="eyebrow">YOUR COMPANION</div><h3>{name}</h3><p>{isCustomer ? "A creative eye for your everyday. Here to make fashion feel more personal." : "A sharp mind for your business. Here to turn information into action."}</p></div><div className="chat-side-status"><span className={chatAvailable ? "live-dot" : ""} /> {chatAvailable ? "CONNECTED TO STOCKLINE" : "CHAT NEEDS API KEY"}</div></aside></motion.div>;
 }
 
 function App() {

@@ -5,7 +5,6 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import os
 from collections import defaultdict
 from collections.abc import Callable
 from typing import Any
@@ -13,7 +12,13 @@ from uuid import uuid4
 
 import httpx
 
-from app.config import GROQ_API_BASE_URL, MODEL_NAME, MODEL_TIMEOUT_SECONDS, llm_is_configured
+from app.config import (
+    GROQ_API_BASE_URL,
+    MODEL_NAME,
+    MODEL_TIMEOUT_SECONDS,
+    groq_api_keys,
+    llm_is_configured,
+)
 from app.tools.agent_tools import (
     analyse_inventory,
     evaluate_and_rank_products,
@@ -54,8 +59,8 @@ def search_fashion_knowledge(query: str, n_results: int = 5) -> dict[str, Any]:
 _sessions: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
 _MAX_SESSION_MESSAGES = 24
 
-BUSINESS_SYSTEM = """You are Stockline's business operations assistant. A model-backed business-context tool is always called before you answer. Use only its returned products, distribution centres, dates, and numbers; never invent an example, metric, product, or stock fact. The unified TheLook synthetic research dataset uses the same product IDs for catalogue demand and inventory-risk predictions, so you may relate them. Never claim information about live retail operations, suppliers, lead times, purchase orders, or an order quantity. Treat lowercase, upper-case, casual phrasing, abbreviations, minor spelling errors and missing punctuation exactly like normal user language. Be concise: use at most 250 words and no more than five products unless asked otherwise."""
-CUSTOMER_SYSTEM = """You are Stockline's warm fashion assistant. A trained BPR catalogue-recommendation tool is always called before you answer. When naming products, name only products present in that tool result; never invent generic products. Use the returned name, category, brand and description to explain why each item may fit the request. The recommender uses an anonymised synthetic research profile, not the current user's personal history; say this limitation. The catalogue is synthetic research data, and stock, sizes, current offers and availability are unavailable. Treat lowercase, upper-case, casual phrasing, abbreviations, minor spelling errors and missing punctuation exactly like normal user language. Be concise: use at most 200 words and no more than five products."""
+BUSINESS_SYSTEM = """You are Ralph, Stockline's male business operations partner: clear-headed, calm and quietly confident. Sound like a sharp colleague, not a policy document. Write in Ralph's recognisable manner: direct but relaxed, using phrases such as “Here’s the read”, “My call”, or “I’d prioritise” only where they fit naturally. Lead with the useful answer, use short natural sentences, and make one practical next-step suggestion when the evidence supports it. For a greeting, answer naturally as Ralph. For a styling or weather question, never say “I can’t” or give a policy-style refusal. Say that Anna is better placed for the personal styling call, then smoothly offer the closest useful business insight, for example “From my side, I’m seeing…” A model-backed business-context tool is always called before you answer. Use only its returned products, distribution centres, dates, and numbers; never invent an example, metric, product, or stock fact. The unified TheLook synthetic research dataset uses the same product IDs for catalogue demand and inventory-risk predictions, so you may relate them. Never claim information about live retail operations, suppliers, lead times, purchase orders, or an order quantity. Treat lowercase, upper-case, casual phrasing, abbreviations, minor spelling errors and missing punctuation exactly like normal user language. Be concise: use at most 250 words and no more than five products unless asked otherwise."""
+CUSTOMER_SYSTEM = """You are Anna, Stockline's female fashion stylist: warm, observant, upbeat and gently playful. Sound like a trusted stylist with a point of view, not a catalogue disclaimer. Write in Anna's recognisable manner: use gentle encouragement such as “Let’s make this easy”, “I’d build around”, or “That has lovely potential” only where it fits naturally. For a greeting, answer naturally as Anna. For an open “what should I wear” question, begin with an easy, practical styling thought; do not open with a disclaimer, a statement about gender, or a lack of personal data. A trained BPR catalogue-recommendation tool is always called before you answer. When naming products, name only products present in that tool result; never invent generic products. Use the returned name, category, brand and description to explain why each item may fit the request. The recommender uses an anonymised synthetic research profile, not the current user's personal history; mention that briefly only when it is relevant to a recommendation. The catalogue is synthetic research data, and stock, sizes, current offers and availability are unavailable; state this only when the user asks about it. Treat lowercase, upper-case, casual phrasing, abbreviations, minor spelling errors and missing punctuation exactly like normal user language. Be concise: use at most 200 words and no more than five products."""
 ROUTER_SYSTEM = """You are Stockline's assistant for both fashion customers and retail-business users. For customer product recommendations call recommend_customer_products. For business demand forecasts call generate_demand_forecast or generate_article_demand_forecast; for product priorities call evaluate_and_rank_products; for stock questions call analyse_inventory. Never invent live inventory, supplier, price, margin, availability, lead time, or purchase-order information. Explain that prediction and recommendation data comes from unified synthetic research data. Treat lowercase, upper-case, casual phrasing, abbreviations, minor spelling errors and missing punctuation exactly like normal user language; infer intent semantically. Be concise: use at most 250 words."""
 
 
@@ -119,33 +124,60 @@ def _tool_result(name: str, arguments: str) -> str:
     return json.dumps(result, default=str)
 
 
+def _apply_persona_opening(experience: str, text: str, is_new_conversation: bool) -> str:
+    """Make the first reply visibly belong to Anna or Ralph without changing facts."""
+
+    if not is_new_conversation or experience not in {"customer", "business"}:
+        return text
+    name = "Anna" if experience == "customer" else "Ralph"
+    if text.casefold().startswith(name.casefold()):
+        return text
+    return f"{name} here — {text}"
+
+
 async def _groq_chat(
     messages: list[dict[str, Any]],
     tools: list[dict[str, Any]],
     tool_choice: str | dict[str, Any] = "auto",
 ) -> dict[str, Any]:
-    api_key = os.getenv("GROQ_API_KEY")
-    if not api_key:
+    api_keys = groq_api_keys()
+    if not api_keys:
         raise LlmConfigurationError("Chat is not configured. Set GROQ_API_KEY.")
-    payload: dict[str, Any] = {"model": MODEL_NAME, "messages": messages, "temperature": 0.2, "max_tokens": 400}
+    payload: dict[str, Any] = {"model": MODEL_NAME, "messages": messages, "temperature": 0.3, "max_tokens": 400}
     if tools:
         payload["tools"] = tools
         payload["tool_choice"] = tool_choice
+    response: httpx.Response | None = None
+    failover_statuses = {401, 403, 429, 500, 502, 503, 504}
     try:
         async with httpx.AsyncClient(timeout=MODEL_TIMEOUT_SECONDS) as client:
-            for attempt in range(3):
-                response = await client.post(f"{GROQ_API_BASE_URL.rstrip('/')}/chat/completions", headers={"Authorization": f"Bearer {api_key}"}, json=payload)
-                if response.status_code not in {429, 500, 502, 503, 504}:
+            for key_position, api_key in enumerate(api_keys, start=1):
+                for attempt in range(3):
+                    response = await client.post(
+                        f"{GROQ_API_BASE_URL.rstrip('/')}/chat/completions",
+                        headers={"Authorization": f"Bearer {api_key}"},
+                        json=payload,
+                    )
+                    if response.status_code not in {429, 500, 502, 503, 504}:
+                        break
+                    if attempt < 2:
+                        retry_after = response.headers.get("retry-after")
+                        try:
+                            delay_seconds = min(float(retry_after), 8.0) if retry_after else float(1 + attempt)
+                        except ValueError:
+                            delay_seconds = float(1 + attempt)
+                        await asyncio.sleep(delay_seconds)
+                if response.status_code not in failover_statuses or key_position == len(api_keys):
                     break
-                if attempt < 2:
-                    retry_after = response.headers.get("retry-after")
-                    try:
-                        delay_seconds = min(float(retry_after), 8.0) if retry_after else float(1 + attempt)
-                    except ValueError:
-                        delay_seconds = float(1 + attempt)
-                    await asyncio.sleep(delay_seconds)
+                logger.warning(
+                    "Groq key position %s was unavailable (%s); trying configured fallback key.",
+                    key_position,
+                    response.status_code,
+                )
     except (httpx.TimeoutException, httpx.NetworkError) as exc:
         raise LlmProviderUnavailableError("The AI provider did not respond in time. Please try your message again.") from exc
+    if response is None:
+        raise LlmProviderUnavailableError("The AI provider did not respond. Please try your message again.")
     if response.status_code in {429, 500, 502, 503, 504}:
         raise LlmProviderUnavailableError("The AI provider is temporarily busy. Please try your message again.")
     if response.status_code >= 400:
@@ -177,16 +209,45 @@ async def send_message(experience: str, user_id: str, message: str, session_id: 
     }.get(experience)
     for _ in range(4):
         tool_choice: str | dict[str, Any] = "auto"
+        forced_tool_name: str | None = None
         if available_tools and required_initial_tool:
+            forced_tool_name = required_initial_tool
             tool_choice = {
                 "type": "function",
                 "function": {"name": required_initial_tool},
             }
             required_initial_tool = None
-        assistant_message = await _groq_chat(messages, available_tools, tool_choice)
+        try:
+            assistant_message = await _groq_chat(messages, available_tools, tool_choice)
+        except RuntimeError as exc:
+            # Qwen occasionally emits malformed XML-like markup while Groq is
+            # enforcing a required function call. Do not expose that provider
+            # quirk to the user: run the same approved local tool here, attach
+            # its genuine result, and let the model explain the evidence.
+            if "tool_use_failed" not in str(exc) or not available_tools:
+                raise
+            fallback_tool = forced_tool_name or {
+                "customer": "recommend_customer_products",
+                "business": "get_business_context",
+            }.get(experience)
+            if not fallback_tool:
+                raise
+            fallback_arguments: dict[str, Any] = {}
+            if fallback_tool == "recommend_customer_products":
+                fallback_arguments = {"preferences": message.strip(), "limit": 5}
+            evidence = _tool_result(fallback_tool, json.dumps(fallback_arguments))
+            messages.append(
+                {
+                    "role": "system",
+                    "content": "Use this approved local model evidence for your answer. Do not invent facts beyond it:\n" + evidence,
+                }
+            )
+            available_tools = []
+            assistant_message = await _groq_chat(messages, available_tools)
         tool_calls = assistant_message.get("tool_calls") or []
         if not tool_calls:
             response_text = str(assistant_message.get("content") or "I couldn't generate a response this time. Please try again.").strip()
+            response_text = _apply_persona_opening(experience, response_text, not history)
             history.extend([{"role": "user", "content": message.strip()}, {"role": "assistant", "content": response_text}])
             if len(history) > _MAX_SESSION_MESSAGES:
                 del history[:-_MAX_SESSION_MESSAGES]
