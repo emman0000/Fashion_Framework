@@ -185,10 +185,22 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outl
 .suggestion-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: auto 0 17px; }
 .suggestion-list button { border: 1px solid var(--line); border-radius: 20px; padding: 9px 12px; background: #1c201b; color: #b8beb0; font-size: 9px; display: flex; align-items: center; gap: 7px; }
 .suggestion-list button:hover { border-color: var(--lime); color: var(--lime); }
-.chat-composer { display: flex; gap: 8px; padding: 8px; border: 1px solid #777e684a; border-radius: 9px; background: #10130f; margin-top: auto; }
+.chat-composer { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid #777e684a; border-radius: 9px; background: #10130f; margin-top: auto; }
 .chat-composer input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: white; padding: 9px; font-size: 11px; }
 .chat-composer button { border: 0; background: var(--lime); color: #172012; border-radius: 6px; width: 36px; height: 36px; display: grid; place-items: center; }
 .chat-composer button:disabled { opacity: .4; cursor: not-allowed; }
+.chat-composer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.trend-controls { display: inline-flex; gap: 6px; padding: 4px; margin: 2px 0 8px; border: 1px solid var(--line); border-radius: 8px; background: #151914; }
+.trend-controls button { border: 1px solid transparent; border-radius: 5px; padding: 8px 12px; background: #20251e; color: #b9c0af; font-size: 10px; font-weight: 600; transition: .18s; }
+.trend-controls button:hover { border-color: #c8f16955; color: #eef6dd; background: #293020; }
+.trend-controls button.active { border-color: #c8f16970; background: #c8f1691d; color: var(--lime); }
+
+.catalogue-search { max-width: 760px; }
+.catalogue-search-input { display: flex; align-items: center; gap: 9px; width: 100%; max-width: 480px; padding: 10px 12px; border: 1px solid #59644a; border-radius: 8px; background: #151914; color: var(--lime); }
+.catalogue-search-input:focus-within { border-color: var(--lime); box-shadow: 0 0 0 3px #c8f16914; }
+.catalogue-search-input input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #f4f0e9; font-size: 12px; }
+.catalogue-search-input input::placeholder { color: #8f968a; opacity: 1; }
 .chat-disclaimer { text-align: center; color: #6d7568; font-size: 7px; margin-top: 12px; }
 .chat-side { background: linear-gradient(155deg,#242b1e,#1a1d19); border-left: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 25px; position: relative; overflow: hidden; }
 .chat-side:before { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #c8f16916; filter: blur(65px); top: 20%; }
@@ -387,6 +399,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outl
    STOCKLINE VOICE EXPERIENCE
 ========================================= */
 
+.voice-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
 .chat-composer .voice-button {
   width: 36px;
   height: 36px;
@@ -430,15 +449,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outl
   pointer-events: none;
 }
 .voice-status {
-  min-height: 17px;
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 7px;
-  margin-top: 9px;
   color: #777f72;
   font: 8px var(--mono);
   letter-spacing: 1px;
+  white-space: nowrap;
 }
 
 .voice-status-dot {
@@ -476,17 +493,28 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outl
 }
 
 .voice-error {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid #ffac7844;
+  border-radius: 6px;
+  background: #1c1815;
   color: #ffac78;
   font-size: 10px;
-  text-align: center;
-  margin-top: 8px;
+  text-align: right;
   line-height: 1.5;
 }
 
 .voice-audio-player {
-  width: 100%;
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 230px;
   height: 36px;
-  margin-top: 10px;
   accent-color: var(--lime);
 }
 
@@ -594,4 +622,84 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outl
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+
+/* STOCKLINE FINAL POLISH — access gate + editorial mannequin carousel */
+.login-screen {
+  min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(390px, .88fr);
+  background: #10110f; color: #f4f0e9;
+}
+.login-editorial {
+  min-height: 100vh; padding: 42px 6vw; display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(145deg, rgba(16,17,15,.16), rgba(16,17,15,.88)), url('/mannequins/look-02.png') center 28% / cover;
+  border-right: 1px solid #ffffff12;
+}
+.login-brand { display: flex; align-items: center; gap: 13px; font: 600 22px 'DM Sans', sans-serif; letter-spacing: -1px; }
+.login-brand sup { font-size: 9px; margin-left: 2px; }
+.login-brand .brand-symbol { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #c8f16977; color: var(--lime); font: 25px 'Playfair Display',serif; }
+.login-editorial-bottom { max-width: 590px; padding-bottom: 4vh; }
+.login-editorial-bottom h1 { margin: 19px 0; font: 500 clamp(46px,6vw,82px)/.98 'Playfair Display',serif; letter-spacing: -2.5px; }
+.login-editorial-bottom h1 em, .login-form h2 em { color: var(--lime); font-weight: 400; }
+.login-editorial-bottom p { color: #c2c4ba; font-size: 13px; }
+.login-edition { display: block; margin-top: 55px; color: #c8f169; font: 9px var(--mono); letter-spacing: 1.6px; }
+.login-panel { min-height: 100vh; padding: 38px clamp(28px,6vw,90px); display: flex; flex-direction: column; justify-content: space-between; }
+.login-panel-top { display: flex; justify-content: space-between; color: #899080; font: 9px var(--mono); letter-spacing: 1.4px; }
+.login-panel-top svg { color: var(--lime); }
+.login-form { width: 100%; max-width: 390px; margin: auto; }
+.login-form h2 { margin: 14px 0; font: 500 49px/.98 'Playfair Display',serif; letter-spacing: -1.5px; }
+.login-form > p { color: #92988c; font-size: 11px; line-height: 1.7; margin-bottom: 35px; }
+.login-form label { display: block; margin: 19px 0; color: #aab09f; font: 9px var(--mono); letter-spacing: 1.2px; }
+.login-form input { display: block; width: 100%; box-sizing: border-box; margin-top: 9px; padding: 14px 13px; border: 1px solid #3c4434; border-radius: 5px; outline: 0; background: #171a16; color: #f4f0e9; font: 12px 'DM Sans',sans-serif; letter-spacing: 0; }
+.login-form input:focus { border-color: var(--lime); box-shadow: 0 0 0 3px #c8f16912; }
+.login-submit { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 15px 16px; margin-top: 26px; border: 0; border-radius: 5px; background: var(--lime); color: #171a12; font-size: 11px; font-weight: 700; cursor: pointer; }
+.login-submit:hover { filter: brightness(1.08); }
+.login-error { color: #ffac78; font-size: 10px; }
+.login-security-note { margin-top: 19px; color: #747b6f; font: 8px var(--mono); letter-spacing: .6px; line-height: 1.6; }
+.login-panel-footer { color: #666d61; font: 8px var(--mono); letter-spacing: 1px; }
+
+.fashion-showcase {
+  min-height: 340px; margin: 27px 0 28px; display: grid; grid-template-columns: .82fr 1.18fr; overflow: hidden;
+  border: 1px solid #d8cdbb22; border-radius: 11px; background: linear-gradient(110deg,#e9e1d4 0%,#d8cbbb 100%);
+  color: #202019; position: relative;
+}
+.fashion-showcase-copy { padding: 33px 34px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; position: relative; z-index: 2; }
+.fashion-showcase-copy .eyebrow { color: #68705a; font-size: 8px; letter-spacing: 1.4px; }
+.fashion-showcase-copy h2 { margin: 18px 0 12px; font: 500 clamp(28px,3.2vw,43px)/.98 'Playfair Display',serif; letter-spacing: -1px; }
+.fashion-showcase-copy h2 em { color: #69764c; font-weight: 400; }
+.fashion-showcase-copy > p { max-width: 240px; color: #66665d; font-size: 10px; line-height: 1.7; }
+.fashion-look-meta { display: flex; flex-direction: column; gap: 5px; margin-top: 27px; }
+.fashion-look-meta span { color: #7e806f; font: 8px var(--mono); letter-spacing: 1px; }
+.fashion-look-meta strong { font: 600 10px 'DM Sans',sans-serif; letter-spacing: 1.2px; }
+.fashion-look-meta small { color: #77776d; font-size: 9px; }
+.fashion-dots { display: flex; gap: 7px; margin-top: 20px; }
+.fashion-dots button { width: 19px; height: 3px; padding: 0; border: 0; background: #aaa797; cursor: pointer; transition: width .25s, background .25s; }
+.fashion-dots button.active { width: 36px; background: #53613b; }
+.fashion-stage { min-height: 340px; position: relative; display: flex; align-items: flex-end; justify-content: center; perspective: 1000px; overflow: hidden; }
+.fashion-stage-glow { position: absolute; width: 75%; height: 75%; bottom: -15%; border-radius: 50%; background: #fff9; filter: blur(45px); }
+.fashion-mannequin { position: relative; z-index: 1; display: block; height: 325px; width: min(100%, 440px); object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; filter: drop-shadow(0 13px 14px #514b3c22); }
+.fashion-stage-index { position: absolute; right: 17px; top: 17px; z-index: 2; color: #777567; font: 8px var(--mono); letter-spacing: 1.2px; }
+.logout-button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 5px; padding: 8px 10px; background: transparent; color: #aab09f; cursor: pointer; font: 8px var(--mono); letter-spacing: .7px; }
+.logout-button:hover { color: var(--lime); border-color: #c8f16966; }
+
+@media(max-width:760px) {
+  .login-screen { grid-template-columns: 1fr; }
+  .login-editorial { min-height: 37vh; padding: 23px 25px; background-position: center 37%; }
+  .login-editorial-bottom { padding: 55px 0 12px; }
+  .login-editorial-bottom h1 { font-size: 43px; }
+  .login-editorial-bottom p, .login-edition { display: none; }
+  .login-panel { min-height: 63vh; padding: 25px; }
+  .login-form { margin: 40px auto; }
+  .login-form h2 { font-size: 42px; }
+  .fashion-showcase { grid-template-columns: 1fr; }
+  .fashion-showcase-copy { padding: 25px 24px 15px; }
+  .fashion-showcase-copy h2 { font-size: 34px; }
+  .fashion-look-meta { margin-top: 16px; }
+  .fashion-dots { margin-top: 13px; }
+  .fashion-stage { min-height: 290px; }
+  .fashion-mannequin { height: 285px; }
+  .logout-button span { display: none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .fashion-dots button { transition: none; }
 }
